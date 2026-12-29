@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Writes plan.json, the schematic plan (units of 50 mil). Checked with kicad_edit plan_check against nets.txt."""
+import json,os
+R="Resistor_SMD:R_0603_1608Metric";C="Capacitor_SMD:C_0603_1608Metric"
+P={ # value key: (value, footprint, mpn, manufacturer, stock code)
+'10k':("10k",R,"0603WAF1002T5E","UNI-ROYAL","C25804"),'1k':("1k",R,"0603WAF1001T5E","UNI-ROYAL","C21190"),
+'27':("27",R,"0603WAF270JT5E","UNI-ROYAL","C25190"),'5k1':("5.1k",R,"0603WAF5101T5E","UNI-ROYAL","C23186"),
+'100k':("100k",R,"0603WAF1003T5E","UNI-ROYAL","C25803"),'22k':("22k",R,"0603WAF2202T5E","UNI-ROYAL","C31850"),
+'220':("220",R,"0603WAF2200T5E","UNI-ROYAL","C22962"),'68k':("68k",R,"0603WAF6802T5E","UNI-ROYAL","C23231"),
+'100n':("100nF",C,"CC0603KRX7R9BB104","YAGEO","C14663"),'1u':("1uF 50V",C,"CL10A105KB8NNNC","Samsung","C15849"),
+'15p':("15pF",C,"CL10C150JB8NNNC","Samsung","C1644"),
+'10u':("10uF 25V","Capacitor_SMD:C_0805_2012Metric","CL21A106KAYNNNE","Samsung","C15850"),
+'10u50':("10uF 50V","Capacitor_SMD:C_1206_3216Metric","CL31A106KBHNNNE","Samsung","C13585"),
+'100u':("100uF 25V","Capacitor_SMD:CP_Elec_6.3x7.7","RVT1E101M0607","Honor Elec","C3338"),
+'rp':("RP2040","Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm","RP2040","Raspberry Pi","C2040"),
+'flash':("W25Q128JVSIQ","Package_SO:SOIC-8_5.3x5.3mm_P1.27mm","W25Q128JVSIQ","Winbond","C97521"),
+'xtal':("12MHz","Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm","ABM8-272-T3","Abracon","C20625731"),
+'ldo':("AP2112K-3.3","Package_TO_SOT_SMD:SOT-23-5","AP2112K-3.3TRG1","Diodes Incorporated","C51118"),
+'esd':("USBLC6-2SC6","Package_TO_SOT_SMD:SOT-23-6","USBLC6-2SC6","STMicroelectronics","C7519"),
+'usb':("USB-C","Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12","TYPE-C-31-M-12","Korean Hroparts","C165948"),
+'jack':("12V DC IN","Connector_BarrelJack:BarrelJack_Horizontal","DC-005-5A-2.0","XKB Connection","C381116"),
+'fuse':("2A 16V","Fuse:Fuse_1812_4532Metric","SMD1812P200TF/16","PTTC","C545213"),
+'pfet':("AO3401A","Package_TO_SOT_SMD:SOT-23","AO3401A","Alpha & Omega","C15127"),
+'tvs':("SMBJ15A","Diode_SMD:D_SMB","SMBJ15A","Littelfuse","C83846"),
+'drv':("DRV8871","Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias","DRV8871DDAR","Texas Instruments","C75864"),
+'opto':("ITR9608-F","OptoDevice:Everlight_ITR9608-F","ITR9608-F","Everlight","C3656393"),
+'xh2':("","Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical","B2B-XH-A(LF)(SN)","JST","C158012"),
+'xh4':("","Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical","B4B-XH-A(LF)(SN)","JST","C144395"),
+'sw':("","Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A","TS-1187A-B-A-B","XKB Connection","C318884"),
+'led':("RED","LED_SMD:LED_0603_1608Metric","KT-0603R","Hubei KENTO","C2286"),
+}
+L={'R':"Device:R_Small_US",'C':"Device:C_Small"}
+def p(ref,key,at,lib=None,value=None,**k):
+    v,fp,mpn,mf,lc=P[key]
+    d=dict(ref=ref,lib=lib or L[ref[0]],value=value or v,at=at,fp=fp,mpn=mpn,fields={"Manufacturer":mf,"LCSC":lc});d.update(k);return d
+B=[]
+def blk(title,color,parts,wires=(),power=(),labels=(),nc=(),flags=()):
+    pw=[dict(zip(("pin" if isinstance(a[0],str) else "at","net"),a[:2]),**(a[2] if len(a)>2 else {})) for a in power]
+    lb=[dict(zip(("pin" if isinstance(a[0],str) else "at","net"),a[:2]),**(a[2] if len(a)>2 else {})) for a in labels]
+    B.append(dict(title=title,color=color,parts=list(parts),wires=[list(w) for w in wires],power=pw,labels=lb,nc=list(nc),flags=[list(f) for f in flags]))
+G="GND"
+# 12 V input
+blk("12 V MOTOR INPUT","red",[
+ p("J2",'jack',[0,0],"Connector:Barrel_Jack_Switch",text="above"),p("F1",'fuse',[14,-2],"Device:Polyfuse_Small",rot=90),
+ p("Q1",'pfet',[26,0],"Transistor_FET:AO3401A",rot=90,text="above"),p("R1",'100k',[26,10],text="left"),p("R2",'100k',[34,2]),
+ p("D1",'tvs',[44,2],"Device:D_Zener_Small",rot=270,text="right"),p("C1",'100u',[56,2],"Device:C_Polarized_Small",text="right"),
+ p("R3",'100k',[70,2]),p("R4",'22k',[70,10]),p("C2",'100n',[78,10])],
+ [["J2.1","F1.1"],["F1.2","Q1.3"],["Q1.1",[26,4],"R1.1"],["R2.2",[34,6],[26,6]],["Q1.2",[34,-2],"R2.1"],[[34,-2],[44,-2],"D1.1"],[[44,-2],[56,-2],"C1.1"],[[56,-2],[70,-2],"R3.1"],
+  ["R3.2","R4.1"],[[70,6],[78,6],"C2.1"],[[78,6],[82,6]],["J2.3",[10,0],[10,2]],["J2.2",[10,2]],[[10,2],[10,6]]],
+ [([50,-2],"+12V"),("R1.2",G),("D1.2",G),("C1.2",G),("R4.2",G),("C2.2",G),([10,6],G)],[([82,6],"VM_SENSE",{"dir":"right"})],flags=[[62,-2]])
+# USB
+blk("USB-C","orange",[
+ p("J1",'usb',[0,0],"Connector:USB_C_Receptacle_USB2.0_16P"),p("R6",'5k1',[26,-2]),p("R5",'5k1',[34,-2]),
+ p("U2",'esd',[60,-2],"Power_Protection:USBLC6-2SC6"),p("R7",'27',[72,-6],rot=90,text="above"),p("R8",'27',[72,4],rot=90,text="below")],
+ [["J1.A5",[34,-8],"R5.1"],["J1.B5",[26,-6],"R6.1"],["J1.A7",[16,-2],[16,0],"J1.B7"],["J1.A6",[16,2],[16,4],"J1.B6"],
+  ["U2.6",[66,-2],[66,-6],"R7.1"],["U2.4",[66,0],[66,4],"R8.1"],["J1.SH",[-6,20],[0,20]],["J1.A1",[0,20]]],
+ [("J1.A4","VBUS"),("R5.2",G),("R6.2",G),("U2.5","VBUS"),("U2.2",G),([0,20],G)],
+ [([16,-2],"USB_CN_N",{"dir":"right"}) if 0 else ([16,0],"USB_CN_N",{"dir":"right"}),([16,4],"USB_CN_P",{"dir":"right"}),("U2.1","USB_CN_P"),("U2.3","USB_CN_N"),("R7.2","USB_DP"),("R8.2","USB_DM")],
+ ["J1.A8","J1.B8"])
+# LDO
+blk("3.3 V SUPPLY","red",[p("U3",'ldo',[0,0],"Regulator_Linear:AP2112K-3.3"),p("C3",'10u',[-18,2],text="left"),p("C4",'10u',[16,2])],
+ [["C3.1",[-18,-2],"U3.1"],[[-10,-2],[-10,0],"U3.3"],["U3.5",[16,-2],"C4.1"],["C3.2",[-18,8]],["U3.2",[0,8],[-18,8]],["C4.2",[16,8],[0,8]]],
+ [([-18,-2],"VBUS"),([16,-2],"+3V3"),([0,8],G)],flags=[[-10,-2],[-10,8]])
+# MCU
+gp={4:"M1_IN1",5:"M1_IN2",6:"M2_IN1",7:"M2_IN2",8:"M3_IN1",9:"M3_IN2",11:"SCAN_TX",12:"SCAN_RX",18:"BTN_START",37:"LED_STAT",38:"SNS_A",39:"SNS_B",40:"SNS_POCKET",41:"VM_SENSE",
+ 26:"RUN",46:"USB_DM",47:"USB_DP",56:"QSPI_SS",52:"QSPI_SCLK",53:"QSPI_SD0",55:"QSPI_SD1",54:"QSPI_SD2",51:"QSPI_SD3",24:"SWCLK",25:"SWDIO"}
+blk("RP2040 MICROCONTROLLER","blue",[p("U1",'rp',[0,0],"MCU_RaspberryPi:RP2040"),p("Y1",'xtal',[-34,16],"Device:Crystal_GND24_Small",rot=270,text="right"),
+ p("R11",'1k',[-26,20],rot=90,text="below"),p("C18",'15p',[-40,12],rot=90,text="above"),p("C19",'15p',[-40,20],rot=90,text="below")],
+ [["U1.20",[-34,12],"Y1.1"],["C18.2",[-34,12]],["U1.21","R11.2"],["R11.1",[-34,20],"Y1.3"],["C19.2",[-34,20]],["C18.1",[-46,12],[-46,20],"C19.1"],["Y1.2",[-46,16]],
+  ["U1.48",[-10,-38],[2,-38],"U1.44"],["U1.43",[-8,-38]],["U1.1",[-2,-38]],["U1.45",[6,-38],[10,-38],"U1.23"]],
+ [([-46,20],G),([-6,-38],"+3V3"),([8,-38],"+1V1"),("U1.57",G),("U1.19",G,{"stub":10})],
+ [("U1.%d"%k,v) for k,v in gp.items()],["U1.%d"%k for k in (2,3,13,14,15,16,17,27,28,29,30,31,32,34,35,36)])
+# decoupling
+cs=[("C5",'10u')]+[("C%d"%i,'100n') for i in range(6,13)]+[("C13",'1u')]
+parts=[p(r,k,[10*i,0]) for i,(r,k) in enumerate(cs)];n=len(cs)
+c2=[("C14",'1u'),("C15",'100n'),("C16",'100n')];x0=10*n+6
+parts+=[p(r,k,[x0+10*i,0]) for i,(r,k) in enumerate(c2)]
+w=[]
+for g in (cs,c2):
+    for a,b in zip(g,g[1:]): w+=[[a[0]+".1",b[0]+".1"],[a[0]+".2",b[0]+".2"]]
+blk("RP2040 DECOUPLING","blue",parts,w,[("C5.1","+3V3"),("C5.2",G),("C14.1","+1V1"),("C14.2",G)])
+# flash
+blk("16 MB FLASH","purple",[p("U4",'flash',[0,0],"Memory_Flash:W25Q128JVS"),p("C17",'100n',[18,-8]),p("R9",'10k',[-26,-10],text="left")],
+ [["U4.8",[0,-12],[18,-12],"C17.1"],["U4.1",[-26,-6],"R9.2"],[[-26,-6],[-30,-6]]],
+ [([10,-12],"+3V3"),("C17.2",G),("R9.1","+3V3"),("U4.4",G)],
+ [([-30,-6],"QSPI_SS",{"dir":"left"}),("U4.6","QSPI_SCLK"),("U4.5","QSPI_SD0"),("U4.2","QSPI_SD1"),("U4.3","QSPI_SD2"),("U4.7","QSPI_SD3")])
+# motors
+for i,(u,j,r,ca,cb,nm) in enumerate([("U5","J3","R17","C20","C21","SUPPLY REEL"),("U6","J4","R18","C22","C23","TAKE-UP REEL"),("U7","J5","R19","C24","C25","SPROCKET")],1):
+    blk("MOTOR %d: %s"%(i,nm),"green",[p(u,'drv',[0,0],"Driver_Motor:DRV8871DDA"),p(j,'xh2',[24,-4],"Connector_Generic:Conn_01x02","MOTOR %d"%i,text="below"),p(r,'68k',[14,8]),
+     p(ca,'100n',[8,-18]),p(cb,'10u50',[18,-18])],
+     [[u+".6",j+".1"],[u+".8",j+".2"],[u+".4",[14,4],r+".1"],[u+".5",[0,-20],ca+".1"],[ca+".1",cb+".1"],[ca+".2",cb+".2"]],
+     [([0,-20],"+12V"),(ca+".2",G),(u+".1",G),(r+".2",G)],[(u+".3","M%d_IN1"%i),(u+".2","M%d_IN2"%i)])
+# sensors
+for u,rl,rp,s in [("U8","R20","R22","A"),("U9","R21","R23","B")]:
+    blk("SPROCKET HOLE SENSOR "+s,"teal",[p(u,'opto',[0,0],"reel-counter:ITR9608-F",text="below"),p(rl,'220',[-14,-2],rot=90,text="above"),p(rp,'10k',[18,-2])],
+     [[rl+".2",u+".1"],[u+".3",[18,2],rp+".2"],[[18,2],[22,2]],[u+".4",[10,-2],[10,6]]],
+     [(rl+".1","VBUS",{"stub":2}),(u+".2",G),(rp+".1","+3V3"),([10,6],G)],[([22,2],"SNS_"+s,{"dir":"right"})])
+blk("POCKET SENSOR HEAD","teal",[p("J6",'xh4',[20,0],"Connector_Generic:Conn_01x04","POCKET HEAD",text="below"),p("R24",'220',[10,-2],rot=90,text="above"),p("R25",'10k',[-2,-2],text="left")],
+ [["R24.2","J6.1"],["J6.2",[-2,0],"R25.2"],[[-2,0],[-6,0]],["J6.3",[12,2],[12,4],"J6.4"],[[12,4],[12,6]]],
+ [([4,-2],"VBUS"),("R25.1","+3V3"),([12,6],G)],[([-6,0],"SNS_POCKET",{"dir":"left"})])
+B[-1]["wires"].append([[4,-2],"R24.1"])
+blk("BAG SCANNER PORT (OPTIONAL)","teal",[p("J7",'xh4',[20,0],"Connector_Generic:Conn_01x04","SCANNER",text="below"),p("R15",'1k',[4,4],rot=90,text="below")],
+ [["R15.2","J7.4"],["J7.1",[12,-2],[12,-6]],["J7.2",[8,0]],["J7.3",[0,2]]],[([12,-6],"VBUS"),([8,0],G)],
+ [("R15.1","SCAN_RX"),([0,2],"SCAN_TX",{"dir":"left"}),([10,4],"SCAN_RX_IN",{"dir":"bottom"})])
+# buttons + LEDs + test points
+S="Switch:SW_Push"
+blk("BUTTONS, LEDS, DEBUG","brown",[p("R10",'1k',[-12,0],rot=90,text="above"),p("SW1",'sw',[0,0],S,"BOOTSEL",text="above"),
+ p("R12",'10k',[-8,12],text="left"),p("SW2",'sw',[0,14],S,"RESET",text="above"),p("SW3",'sw',[0,24],S,"START",text="above"),
+ p("R13",'1k',[30,0],rot=90,text="above"),p("D2",'led',[42,0],"Device:LED_Small","PWR",rot=180,text="above"),p("R14",'1k',[30,14],rot=90,text="above"),p("D3",'led',[42,14],"Device:LED_Small","STATUS",rot=180,text="above"),
+ dict(ref="TP1",lib="Connector:TestPoint",value="SWCLK",at=[28,24],fp="TestPoint:TestPoint_Pad_D1.5mm",text="right",mpn="N/A"),dict(ref="TP2",lib="Connector:TestPoint",value="SWDIO",at=[42,24],fp="TestPoint:TestPoint_Pad_D1.5mm",text="right",mpn="N/A")],
+ [["R10.2","SW1.1"],["R12.2","SW2.1"],["R12.2",[-14,14]],["R13.2","D2.2"],["R14.2","D3.2"],["TP1.1",[28,28]],["TP2.1",[42,28]]],
+ [("SW1.2",G),("SW2.2",G),("SW3.2",G),("R12.1","+3V3"),("R13.1","+3V3"),("D2.1",G),("D3.1",G)],
+ [("R10.1","QSPI_SS"),([-14,14],"RUN",{"dir":"left"}),("SW3.1","BTN_START"),("R14.1","LED_STAT"),([28,28],"SWCLK",{"dir":"right"}),([42,28],"SWDIO",{"dir":"right"})])
+plan=dict(paper="A2",title="Reel Counter Controller",rev="A",comments=["RP2040, two sprocket-hole sensors, three brushed motor drivers, USB-C"],blocks=B,
+ netclasses=[dict(name="Motor 12V",color="red",nets=["+12V"]),dict(name="USB 5V",color="orange",nets=["VBUS"]),dict(name="3V3",color="magenta",nets=["+3V3"]),dict(name="USB data",color="green",nets=["USB_*"]),dict(name="Flash",color="purple",nets=["QSPI_*"]),dict(name="Sensors",color="teal",nets=["SNS_*"]),dict(name="Motor control",color="blue",nets=["M1_*","M2_*","M3_*"])],
+ notes=["1. USB powers logic and sensors, 12 V powers only the motors.","2. Motor current limit = 64 kV / 68 k = 0.94 A.","3. Sensors sit 13 mm apart (3.25 hole pitches) for quadrature.","4. Q1 blocks a reversed 12 V plug.","5. VM_SENSE = 12 V x 22/122 = 2.16 V.","6. DRV8871 inputs pull down, so motors stay off until firmware runs."])
+json.dump(plan,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"plan.json"),"w"),indent=1)
