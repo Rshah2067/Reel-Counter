@@ -38,6 +38,7 @@ for c in g(g(N,'components')[0],'comp'):
     for p in f.Pads():
         n=pinnet.get((ref,p.GetNumber()))
         if n:p.SetNet(nets[n])
+    f.SetDNP(any(g(x,'name')[0][1]=='dnp' for x in g(c,'property')))
     b.Add(f);F[ref]=f
 def pl(ref,x,y,rot=0,center=False):
     f=F[ref];f.SetOrientationDegrees(rot);f.SetPosition(P(x,y))

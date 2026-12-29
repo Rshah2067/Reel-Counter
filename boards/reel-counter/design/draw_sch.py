@@ -79,7 +79,7 @@ COL=dict(red="194 0 0 1",orange="204 102 0 1",yellow="180 150 0 1",green="0 132 
 pw=[0]
 def symbol(name,ref,value,x,y,r,props,fields,power=False):
     used[name]=1;e,pins,_=lib(name)
-    s='(symbol (lib_id %s) (at %s %s %d) (unit 1) (exclude_from_sim no) (in_bom %s) (on_board yes) (dnp no) (uuid "%s")'%(q(name),f(x*U),f(y*U),r,"no" if power or ref.startswith(("TP","H")) else "yes",uid("sym"+ref))
+    s='(symbol (lib_id %s) (at %s %s %d) (unit 1) (exclude_from_sim no) (in_bom %s) (on_board yes) (dnp %s) (uuid "%s")'%(q(name),f(x*U),f(y*U),r,"no" if power or ref.startswith(("TP","H")) else "yes","yes" if ref in plan["dnp"] else "no",uid("sym"+ref))
     for k,v,px,py,hide in fields:
         a=90 if r in(90,270) else 0
         s+='\n (property %s %s (at %s %s %d) %s)'%(q(k),q(v),f(px*U),f(py*U),a,text_eff(hide=hide))

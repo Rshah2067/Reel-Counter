@@ -1,4 +1,16 @@
 {
+ "dnp": [
+  "U5",
+  "U6",
+  "C20",
+  "C21",
+  "C22",
+  "C23",
+  "R17",
+  "R18",
+  "J3",
+  "J4"
+ ],
  "paper": "A2",
  "title": "Reel Counter Controller",
  "rev": "1",
@@ -1513,7 +1525,7 @@
    "flags": []
   },
   {
-   "title": "MOTOR 1: SUPPLY REEL",
+   "title": "MOTOR 1: SUPPLY REEL (NOT FITTED)",
    "color": "green",
    "parts": [
     {
@@ -1657,7 +1669,7 @@
    "flags": []
   },
   {
-   "title": "MOTOR 2: TAKE-UP REEL",
+   "title": "MOTOR 2: TAKE-UP REEL (NOT FITTED)",
    "color": "green",
    "parts": [
     {
