@@ -100,6 +100,12 @@ class HoleCounter:
             return SPACING if self.in_b else 0.0
         return SPACING + (self.end if self.end is not None else self.phase) - self.start
 
+    def position(self, mm):
+        """Like travelled, with the motor filling in the last millimetre or two since the last edge."""
+        if mm is None or self.last_mm is None or self.start is None or self.end is not None:
+            return self.travelled
+        return self.travelled + min(2.5, max(0.0, mm - self.last_mm))
+
     # --- input
     def feed(self, t, a, b, mm=None):
         """t: ms. a, b: True when that slot is open. mm: motor position, or None when the tape is fed by hand."""
@@ -266,8 +272,7 @@ class PocketCheck:
         self._cur = None
         self._i = None
         self.swings = 0
-        self._up = None
-        self._lo = self._hi = None
+        self._up, self._peak = False, None
 
     def feed(self, mm, raw):
         v = 65535 - raw
@@ -278,15 +283,18 @@ class PocketCheck:
             self._i, self._cur = i, v
         elif v > self._cur:
             self._cur = v
-        self._lo = v if self._lo is None else min(self._lo, v)
-        self._hi = v if self._hi is None else max(self._hi, v)
-        span = self._hi - self._lo
-        if span > self.min_span:
-            if self._up is not True and v > self._lo + 0.65 * span:
-                self._up = True
+        # count the bright spots: a rise and then a fall, each larger than the noise
+        if self._peak is None:
+            self._peak = v
+        if self._up:
+            self._peak = max(self._peak, v)
+            if v < self._peak - self.min_span:
+                self._up, self._peak = False, v
+        else:
+            self._peak = min(self._peak, v)
+            if v > self._peak + self.min_span:
+                self._up, self._peak = True, v
                 self.swings += 1
-            elif self._up is not False and v < self._lo + 0.35 * span:
-                self._up = False
 
     def finish(self):
         """Call once at the end, so the last pocket is included."""

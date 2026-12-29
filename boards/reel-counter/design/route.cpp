@@ -49,7 +49,7 @@ int main(int c,char**v){ifstream f(v[1]);ofstream o(v[2]);int maxit=atoi(v[3]);s
     for(int q=0;q<S;q++){hw[q]=a[q]!=-1&&a[q]!=n;hn[q]=b[q]!=-1&&b[q]!=n;}
     for(int q=0;q<NX*NY;q++){hv[q]=c[q]!=-1&&c[q]!=n;if(!hv[q]&&((M.plane==2&&v2[q])||(M.plane==3&&v3[q])))hv[q]=2;}}
    for(auto&i:it)if(i.net==n){if(i.kind==0){raster(i,vr+.05,[&](int x,int y){hv[y*NX+x]=1;});raster(i,2.2,[&](int x,int y){nearp[y*NX+x]=1;});}
-      if(i.kind==2)raster(i,.56,[&](int x,int y){hv[y*NX+x]=1;});if(i.kind==1)raster(i,1.2,[&](int x,int y){nearp[y*NX+x]=1;});}
+      if(i.kind==2)raster(i,.81,[&](int x,int y){hv[y*NX+x]=1;});if(i.kind==1)raster(i,1.2,[&](int x,int y){nearp[y*NX+x]=1;});}
    for(int m:order)if(m!=n)for(auto&i:rt[m].tr){double cl=clr2(M,m);for(int l=0;l<2;l++)if(i.layers>>l&1){raster(i,cl+M.w/2+MG,[&](int x,int y){sw[id(x,y,l)]+=1;});raster(i,cl+M.neck/2+MG,[&](int x,int y){sn[id(x,y,l)]+=1;});}
      raster(i,max(cl+vr,i.kind==2?.56:0)+MG,[&](int x,int y){sv[y*NX+x]+=1;});}
    // tree growth
@@ -83,9 +83,9 @@ int main(int c,char**v){ifstream f(v[1]);ofstream o(v[2]);int maxit=atoi(v[3]);s
        rt[n].tr.push_back({n,1<<(a/(NX*NY)),{pt(a),pt(p[j])},w/2,1,curk});i=j;}
      for(int u:p)tree.push_back(u);
      return true;};
-   if(M.plane){vector<char> done=planed;if(iter){for(int k=0;k<C;k++)if(!rc[n].count(k)&&!done[k])done[k]=1;for(auto&i:rt[n].tr){for(int l=0;l<2;l++)if(i.layers>>l&1)raster(i,0,[&](int x,int y){int&q=own[id(x,y,l)];if(q<0)q=i.cl;});if(i.kind==2)raster(i,.56,[&](int x,int y){hv[y*NX+x]=1;});}}rc[n].clear();for(int k=0;k<C;k++)if(!done[k]){curk=k;tree.clear();vector<int> src=cn[k];
+   if(M.plane){vector<char> done=planed;if(iter){for(int k=0;k<C;k++)if(!rc[n].count(k)&&!done[k])done[k]=1;for(auto&i:rt[n].tr){for(int l=0;l<2;l++)if(i.layers>>l&1)raster(i,0,[&](int x,int y){int&q=own[id(x,y,l)];if(q<0)q=i.cl;});if(i.kind==2)raster(i,.81,[&](int x,int y){hv[y*NX+x]=1;});}}rc[n].clear();for(int k=0;k<C;k++)if(!done[k]){curk=k;tree.clear();vector<int> src=cn[k];
        if(!run(src,[&](int u){return own[u]>=0&&own[u]!=k&&done[own[u]];},true)){fails++;bad[n]=1;rc[n].insert(k);if(iter==1||iter==maxit-1||iter%10==9)cerr<<"fail "<<M.name<<" cluster "<<k<<" at "<<it[M.cl[k][0]].p[0].x<<","<<it[M.cl[k][0]].p[0].y<<"\n";}
-       else{done[k]=1;dep[n].erase(k);for(int u:tree)if(own[u]>=0&&own[u]!=k)dep[n][k]=own[u];for(int u:tree)if(own[u]<0)own[u]=k;for(auto&i:rt[n].tr)if(i.kind==2)raster(i,.56,[&](int x,int y){hv[y*NX+x]=1;});}}}
+       else{done[k]=1;dep[n].erase(k);for(int u:tree)if(own[u]>=0&&own[u]!=k)dep[n][k]=own[u];for(int u:tree)if(own[u]<0)own[u]=k;for(auto&i:rt[n].tr)if(i.kind==2)raster(i,.81,[&](int x,int y){hv[y*NX+x]=1;});}}}
    else{addc(0);for(int s=1;s<C;s++){if(!run(tree,[&](int u){return own[u]>=0&&!in[own[u]];},false)){fails++;bad[n]=1;if(iter==1||iter==maxit-1||iter%10==9)cerr<<"fail "<<M.name<<"\n";break;}
        int k=own[tree.back()];for(int u:tree)if(own[u]>=0&&!in[own[u]]){k=own[u];break;}addc(k);}}
   }
@@ -94,7 +94,7 @@ int main(int c,char**v){ifstream f(v[1]);ofstream o(v[2]);int maxit=atoi(v[3]);s
   for(size_t a=0;a<order.size();a++)for(auto&i:rt[order[a]].tr){int n=order[a];for(size_t b=a+1;b<order.size();b++){int m=order[b];double cl=clr2(nets[n],m);for(auto&j:rt[m].tr){if(!(i.layers&j.layers))continue;
       double need=cl+i.r+j.r-.004;auto D=[&](const Item&A,const Item&B){double d=1e9;Item z=B;z.r=0;for(auto&q:A.p)d=min(d,dist(z,q));return d;};
       double d=min(D(i,j),D(j,i));if(i.p.size()==2&&j.p.size()==2){auto cr=[](Pt a,Pt b,Pt c){return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);};if(cr(i.p[0],i.p[1],j.p[0])*cr(i.p[0],i.p[1],j.p[1])<0&&cr(j.p[0],j.p[1],i.p[0])*cr(j.p[0],j.p[1],i.p[1])<0)d=0;}
-      if(i.kind==2&&j.kind==2)need=max(need,.55);
+      if(i.kind==2&&j.kind==2)need=max(need,.8);
       if(d<need){conf++;if(confl<8)cerr<<"  conflict "<<nets[n].name<<" "<<nets[m].name<<" at "<<i.p[0].x<<","<<i.p[0].y<<"\n";redo[n]=redo[m]=1;rc[n].insert(i.cl);rc[m].insert(j.cl);for(int l=0;l<2;l++)if(i.layers&j.layers&(1<<l)){Item z=i;raster(z,.2,[&](int x,int y){if(dist(j,{x*G,y*G})<.35)hit[id(x,y,l)]=1;});}}}}}
   for(int q=0;q<S;q++)if(hit[q])hist[q]+=.6;
   confl=conf;cerr<<clock()/1000000<<"s iter "<<iter<<" conflicts "<<conf<<" fails "<<fails<<"\n";

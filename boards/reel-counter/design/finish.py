@@ -90,7 +90,7 @@ def label(s,x,y,h=.9,rot=0,th=None):
     if r[0]<.3 or r[1]<.3 or r[2]>W-.3 or r[3]>H-.3:print("label",s,"near edge",r)
     hard.append(r)
 exec(open(__file__.replace("finish.py","labels.py")).read())
-SZ,TH=.8,.12
+SZ,TH=.8,.15
 todo=[]
 for r,f in F.items():
     t=f.Reference()

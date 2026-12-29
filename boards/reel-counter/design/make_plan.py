@@ -69,7 +69,7 @@ blk("3.3 V SUPPLY","red",[p("U3",'ldo',[0,0],"Regulator_Linear:AP2112K-3.3",text
  [["C3.1",[-18,-2],"U3.1"],[[-10,-2],[-10,0],"U3.3"],["U3.5",[16,-2],"C4.1"],["C3.2",[-18,8]],["U3.2",[0,8],[-18,8]],["C4.2",[16,8],[0,8]]],
  [([-18,-2],"VBUS"),([16,-2],"+3V3"),([0,8],G)],flags=[[-10,-2],[-10,8]])
 # MCU
-gp={31:"M1_IN1",32:"M1_IN2",33:"M2_IN1",34:"M2_IN2",35:"M3_STEP",36:"M3_DIR",18:"M3_EN",27:"TMC_TX",28:"TMC_RX",29:"M3_DIAG",12:"SCAN_TX",13:"SCAN_RX",19:"BTN_START",37:"LED_STAT",40:"SNS_A",41:"SNS_B",42:"SNS_POCKET",43:"VM_SENSE",
+gp={31:"M1_IN1",32:"M1_IN2",33:"M2_IN1",34:"M2_IN2",35:"M3_STEP",17:"M3_DIR",18:"M3_EN",27:"TMC_TX",28:"TMC_RX",29:"M3_DIAG",12:"SCAN_TX",13:"SCAN_RX",19:"BTN_START",37:"LED_STAT",40:"SNS_A",41:"SNS_B",42:"SNS_POCKET",43:"VM_SENSE",
  26:"RUN",51:"USB_DM",52:"USB_DP",60:"QSPI_SS",24:"SWCLK",25:"SWDIO"}
 blk("RP2354A MICROCONTROLLER (2 MB FLASH INSIDE)","blue",[p("U1",'rp',[0,0],"MCU_RaspberryPi:RP2354A"),p("Y1",'xtal',[-34,16],"Device:Crystal_GND24_Small",rot=270,text="right"),
  p("R11",'1k',[-26,20],rot=90,text="below"),p("C18",'15p',[-40,12],rot=90,text="above"),p("C19",'15p',[-40,20],rot=90,text="below"),
@@ -79,7 +79,7 @@ blk("RP2354A MICROCONTROLLER (2 MB FLASH INSIDE)","blue",[p("U1",'rp',[0,0],"MCU
   ["R16.2",[-26,-44],"C26.1"],[[-26,-44],[-14,-44],"U1.46"],["U1.48",[4,-44],"L1.2"],["L1.1",[16,-44]],[[16,-44],[26,-44],"C27.1"],[[16,-44],[16,-38],[10,-38]],[[10,-38],[6,-38],"U1.50"],["U1.6",[10,-38]],
   ["U1.47",[-2,38],[0,38]],["U1.61",[0,38]]],
  [([-46,20],G),([-6,-38],"+3V3"),("R16.1","+3V3"),("C26.2",G),("C27.2",G),([16,-44],"+1V1"),([0,38],G)],
- [("U1.%d"%k,v) for k,v in gp.items()],["U1.%d"%k for k in (2,3,4,5,7,8,9,10,14,15,16,17,55,56,57,58,59)],flags=[[22,-44],[-20,-44]])
+ [("U1.%d"%k,v) for k,v in gp.items()],["U1.%d"%k for k in (2,3,4,5,7,8,9,10,14,15,16,36,55,56,57,58,59)],flags=[[22,-44],[-20,-44]])
 # decoupling
 cs=[("C5",'4u7')]+[("C%d"%i,'100n') for i in range(6,14)]+[("C17",'100n')]
 parts=[p(r,k,[10*i,0]) for i,(r,k) in enumerate(cs)];n=len(cs)
