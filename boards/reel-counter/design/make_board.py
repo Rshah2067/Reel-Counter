@@ -119,11 +119,12 @@ tr("/USB_DM",[(58.2,30.45),(58.2,30.95),(59.05,31.8)],.15);tr("/USB_DP",[(58.6,3
 tr("/USB_DM",[(59.05,31.8),(59.05,33.5),(58.4,34.15),pad("R8","2")],.2);tr("/USB_DP",[(59.4,31.7),(59.4,35),(60.2,35.8),pad("R7","2")],.2)
 # 12 V input chain, wide
 nj,nq=net("J2","1"),net("F1","2")
-tr(nj,[pad("J2","1"),(20.6,48.3),(21.9,49.6),pad("F1","1")],2.0);tr(nq,[pad("F1","2"),pad("Q1","3")],1.2)
-S=pad("Q1","2")
-tr("+12V",[S,(33.4,S[1])],1.0);tr("+12V",[(33.4,S[1]),(35.2,S[1]+.2),pad("D1","1")],1.5);tr("+12V",[pad("D1","1"),(41.3,pad("D1","1")[1]),pad("C1","1")],1.5)
-for x in(37.9,38.9,39.9):
-    via("+12V",x,48.6,.8,.4);tr("+12V",[(x,48.6),(x,pad("D1","1")[1])],.8)
+for x in(38.3,39.2,40.1,41.0):
+    for y in(47.2,48.2):via("+12V",x,y,.8,.4)
+for q in("D1","C1"):
+    gx,gy=pad(q,"2")
+    for k in(-1,0,1):via("GND",gx+k*.8,gy+(2.0 if q=="D1" else 2.5),.8,.4)
+    tr("GND",[(gx-.8,gy+(2.0 if q=="D1" else 2.5)),(gx+.8,gy+(2.0 if q=="D1" else 2.5))],.8);tr("GND",[(gx,gy),(gx,gy+(2.0 if q=="D1" else 2.5))],1.5)
 # motor supply: pin 5 to both capacitors, then down to the 12 V plane
 for i,x in enumerate((9.5,22.5)):
     U,Ca,Cb="U%d"%(5+i),"C%d"%(20+2*i),"C%d"%(21+2*i)
@@ -163,6 +164,11 @@ def zone(net_,layers,pts,pri=0,name="",clr=.2,f=P,conn=None,minw=.2):
 e=.5;full=[(e,e),(W-e,e),(W-e,H-e),(e,H-e)]
 zone("GND",[pn.In1_Cu],full,0,"GND plane")
 zone("+3V3",[pn.In2_Cu],full,0,"3V3 plane")
+# 12 V input path as copper pours: jack, fuse, Q1, then D1, C1 and the vias to the inner 12 V plane
+FULL=pn.ZONE_CONNECTION_FULL
+zone(nj,[pn.F_Cu],[(10.9,46.3),(23.5,46.3),(23.5,51.9),(10.9,51.9)],5,"12V jack",clr=.25,conn=FULL)
+zone(nq,[pn.F_Cu],[(25.7,46.6),(30.95,46.6),(30.95,51.9),(25.7,51.9)],5,"12V fused",clr=.25,conn=FULL)
+zone("+12V",[pn.F_Cu],[(31.25,46.3),(44.4,46.3),(44.4,51.7),(34.8,51.7),(34.8,53.9),(32.2,53.9),(32.2,52.4),(33.1,52.4),(33.1,49.6),(31.25,49.2)],5,"12V input",clr=.25,conn=FULL)
 zone("+12V",[pn.In2_Cu],[(e,32.4),(40.8,32.4),(40.8,36),(48,36),(48,38.4),(41.5,38.4),(41.5,56),(21,56),(21,46),(e,46)],1,"12V plane",clr=.3)
 b.SetFileName(OUT)
 pn.SaveBoard(OUT,b)

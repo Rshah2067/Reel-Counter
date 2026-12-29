@@ -34,6 +34,9 @@ for f in b.GetFootprints():
 for t in b.GetTracks():
     if t.Type()==pn.PCB_VIA_T:items.append([ix[t.GetNetname()],3,2,pn.ToMM(t.GetWidth(pn.F_Cu))/2,[t.GetPosition()],t])
     else:items.append([ix[t.GetNetname()],1 if t.GetLayer()==pn.F_Cu else 2,1,pn.ToMM(t.GetWidth())/2,[t.GetStart(),t.GetEnd()],t])
+for z in b.Zones():
+    if z.IsOnLayer(pn.F_Cu) and z.GetNetname():
+        o=z.Outline().Outline(0);items.append([ix[z.GetNetname()],1,1,0,[pn.VECTOR2I(o.CPoint(i).x,o.CPoint(i).y) for i in range(o.PointCount())],z])
 # clusters: items of one net that already touch
 import math
 def ds(a,c,q):
