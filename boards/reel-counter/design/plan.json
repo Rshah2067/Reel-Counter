@@ -18,11 +18,10 @@
       0,
       0
      ],
-     "fp": "Connector_BarrelJack:BarrelJack_Horizontal",
-     "mpn": "DC-005-5A-2.0",
+     "fp": "Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal",
+     "mpn": "PJ-102AH",
      "fields": {
-      "Manufacturer": "XKB Connection",
-      "LCSC": "C381116"
+      "Manufacturer": "Same Sky"
      },
      "text": "above"
     },
@@ -35,10 +34,9 @@
       -2
      ],
      "fp": "Fuse:Fuse_1812_4532Metric",
-     "mpn": "SMD1812P200TF/16",
+     "mpn": "1812L200/16DR",
      "fields": {
-      "Manufacturer": "PTTC",
-      "LCSC": "C545213"
+      "Manufacturer": "Littelfuse"
      },
      "rot": 90
     },
@@ -53,8 +51,7 @@
      "fp": "Package_TO_SOT_SMD:SOT-23",
      "mpn": "AO3401A",
      "fields": {
-      "Manufacturer": "Alpha & Omega",
-      "LCSC": "C15127"
+      "Manufacturer": "Alpha & Omega"
      },
      "rot": 90,
      "text": "above"
@@ -68,10 +65,9 @@
       10
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1003T5E",
+     "mpn": "RC0603FR-07100KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C25803"
+      "Manufacturer": "YAGEO"
      },
      "text": "left"
     },
@@ -84,10 +80,9 @@
       2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF6802T5E",
+     "mpn": "RC0603FR-0768KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C23231"
+      "Manufacturer": "YAGEO"
      }
     },
     {
@@ -99,10 +94,9 @@
       2
      ],
      "fp": "Diode_SMD:D_SMB",
-     "mpn": "SMBJ15A",
+     "mpn": "SMBJ15A-13-F",
      "fields": {
-      "Manufacturer": "Littelfuse",
-      "LCSC": "C83846"
+      "Manufacturer": "Diodes Incorporated"
      },
      "rot": 270,
      "text": "right"
@@ -115,11 +109,10 @@
       56,
       2
      ],
-     "fp": "Capacitor_SMD:CP_Elec_6.3x7.7",
-     "mpn": "RVT1E101M0607",
+     "fp": "Capacitor_SMD:CP_Elec_6.3x5.8",
+     "mpn": "EEE-FT1E101AP",
      "fields": {
-      "Manufacturer": "Honor Elec",
-      "LCSC": "C3338"
+      "Manufacturer": "Panasonic"
      },
      "text": "right"
     },
@@ -132,10 +125,9 @@
       2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1003T5E",
+     "mpn": "RC0603FR-07100KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C25803"
+      "Manufacturer": "YAGEO"
      }
     },
     {
@@ -147,16 +139,15 @@
       10
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1002T5E",
+     "mpn": "RC0603FR-0710KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C25804"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C2",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       78,
       10
@@ -164,8 +155,7 @@
      "fp": "Capacitor_SMD:C_0603_1608Metric",
      "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "YAGEO"
      }
     }
    ],
@@ -358,11 +348,10 @@
       0,
       0
      ],
-     "fp": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
-     "mpn": "TYPE-C-31-M-12",
+     "fp": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+     "mpn": "USB4105-GF-A",
      "fields": {
-      "Manufacturer": "Korean Hroparts",
-      "LCSC": "C165948"
+      "Manufacturer": "GCT"
      }
     },
     {
@@ -374,10 +363,9 @@
       -2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF5101T5E",
+     "mpn": "RC0603FR-075K1L",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C23186"
+      "Manufacturer": "YAGEO"
      }
     },
     {
@@ -389,10 +377,9 @@
       -2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF5101T5E",
+     "mpn": "RC0603FR-075K1L",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C23186"
+      "Manufacturer": "YAGEO"
      }
     },
     {
@@ -406,8 +393,7 @@
      "fp": "Package_TO_SOT_SMD:SOT-23-6",
      "mpn": "USBLC6-2SC6",
      "fields": {
-      "Manufacturer": "STMicroelectronics",
-      "LCSC": "C7519"
+      "Manufacturer": "STMicroelectronics"
      }
     },
     {
@@ -419,10 +405,9 @@
       -6
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF270JT5E",
+     "mpn": "RC0603FR-0727RL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C25190"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "above"
@@ -436,10 +421,9 @@
       4
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF270JT5E",
+     "mpn": "RC0603FR-0727RL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C25190"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "below"
@@ -613,8 +597,7 @@
      "fp": "Package_TO_SOT_SMD:SOT-23-5",
      "mpn": "AP2112K-3.3TRG1",
      "fields": {
-      "Manufacturer": "Diodes Incorporated",
-      "LCSC": "C51118"
+      "Manufacturer": "Diodes Incorporated"
      },
      "text": "above"
     },
@@ -627,10 +610,9 @@
       2
      ],
      "fp": "Capacitor_SMD:C_0805_2012Metric",
-     "mpn": "CL21A106KAYNNNE",
+     "mpn": "GRM21BR61E106KA73L",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C15850"
+      "Manufacturer": "Murata"
      },
      "text": "left"
     },
@@ -643,10 +625,9 @@
       2
      ],
      "fp": "Capacitor_SMD:C_0805_2012Metric",
-     "mpn": "CL21A106KAYNNNE",
+     "mpn": "GRM21BR61E106KA73L",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C15850"
+      "Manufacturer": "Murata"
      }
     }
    ],
@@ -757,10 +738,9 @@
       0
      ],
      "fp": "Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_ThermalVias",
-     "mpn": "RP2354A",
+     "mpn": "SC1511-A4",
      "fields": {
-      "Manufacturer": "Raspberry Pi",
-      "LCSC": "C41378174"
+      "Manufacturer": "Raspberry Pi"
      }
     },
     {
@@ -774,8 +754,7 @@
      "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
      "mpn": "ABM8-272-T3",
      "fields": {
-      "Manufacturer": "Abracon",
-      "LCSC": "C20625731"
+      "Manufacturer": "Abracon"
      },
      "rot": 270,
      "text": "right"
@@ -789,10 +768,9 @@
       20
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1001T5E",
+     "mpn": "RC0603FR-071KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C21190"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "below"
@@ -806,10 +784,9 @@
       12
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CL10C150JB8NNNC",
+     "mpn": "CC0603JRNPO9BN150",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1644"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "above"
@@ -823,10 +800,9 @@
       20
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CL10C150JB8NNNC",
+     "mpn": "CC0603JRNPO9BN150",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1644"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "below"
@@ -840,10 +816,9 @@
       -44
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF330JT5E",
+     "mpn": "RC0603FR-0733RL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C23140"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "above"
@@ -857,10 +832,9 @@
       -42
      ],
      "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05A475MP5NRNC",
+     "mpn": "GRM155R60J475ME47D",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C23733"
+      "Manufacturer": "Murata"
      }
     },
     {
@@ -874,8 +848,7 @@
      "fp": "Inductor_SMD:L_Abracon_AOTA-B201610S",
      "mpn": "AOTA-B201610S3R3-101-T",
      "fields": {
-      "Manufacturer": "Abracon",
-      "LCSC": "C42411119"
+      "Manufacturer": "Abracon"
      },
      "rot": 270,
      "text": "above"
@@ -889,10 +862,9 @@
       -42
      ],
      "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05A475MP5NRNC",
+     "mpn": "GRM155R60J475ME47D",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C23733"
+      "Manufacturer": "Murata"
      }
     }
    ],
@@ -1262,190 +1234,177 @@
       0
      ],
      "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05A475MP5NRNC",
+     "mpn": "GRM155R60J475ME47D",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C23733"
+      "Manufacturer": "Murata"
      }
     },
     {
      "ref": "C6",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       10,
       0
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05B104KO5NNNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1525"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C7",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       20,
       0
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05B104KO5NNNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1525"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C8",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       30,
       0
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05B104KO5NNNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1525"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C9",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       40,
       0
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05B104KO5NNNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1525"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C10",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       50,
       0
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05B104KO5NNNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1525"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C11",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       60,
       0
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05B104KO5NNNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1525"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C12",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       70,
       0
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05B104KO5NNNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1525"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C13",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       80,
       0
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05B104KO5NNNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1525"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C17",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       90,
       0
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05B104KO5NNNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1525"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C14",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       106,
       0
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05B104KO5NNNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1525"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C15",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       116,
       0
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05B104KO5NNNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C1525"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C16",
      "lib": "Device:C_Small",
-     "value": "4.7uF",
+     "value": "4.7uF 16V",
      "at": [
       126,
       0
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05A475MP5NRNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "C1608X5R1C475K080AC",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C23733"
+      "Manufacturer": "TDK"
      }
     }
    ],
@@ -1574,10 +1533,9 @@
       0
      ],
      "fp": "Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias",
-     "mpn": "DRV8871DDAR",
+     "mpn": "DRV8871DDA",
      "fields": {
-      "Manufacturer": "Texas Instruments",
-      "LCSC": "C75864"
+      "Manufacturer": "Texas Instruments"
      }
     },
     {
@@ -1589,10 +1547,9 @@
       -4
      ],
      "fp": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-     "mpn": "B2B-XH-A(LF)(SN)",
+     "mpn": "B2B-XH-A",
      "fields": {
-      "Manufacturer": "JST",
-      "LCSC": "C158012"
+      "Manufacturer": "JST"
      },
      "text": "below"
     },
@@ -1605,16 +1562,15 @@
       8
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF8202T5E",
+     "mpn": "RC0603FR-0782KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C23254"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C20",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       8,
       -18
@@ -1622,8 +1578,7 @@
      "fp": "Capacitor_SMD:C_0603_1608Metric",
      "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "YAGEO"
      }
     },
     {
@@ -1635,10 +1590,9 @@
       -18
      ],
      "fp": "Capacitor_SMD:C_1206_3216Metric",
-     "mpn": "CL31A106KBHNNNE",
+     "mpn": "UMK316BBJ106KL-T",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C13585"
+      "Manufacturer": "Taiyo Yuden"
      }
     }
    ],
@@ -1723,10 +1677,9 @@
       0
      ],
      "fp": "Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias",
-     "mpn": "DRV8871DDAR",
+     "mpn": "DRV8871DDA",
      "fields": {
-      "Manufacturer": "Texas Instruments",
-      "LCSC": "C75864"
+      "Manufacturer": "Texas Instruments"
      }
     },
     {
@@ -1738,10 +1691,9 @@
       -4
      ],
      "fp": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-     "mpn": "B2B-XH-A(LF)(SN)",
+     "mpn": "B2B-XH-A",
      "fields": {
-      "Manufacturer": "JST",
-      "LCSC": "C158012"
+      "Manufacturer": "JST"
      },
      "text": "below"
     },
@@ -1754,16 +1706,15 @@
       8
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF8202T5E",
+     "mpn": "RC0603FR-0782KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C23254"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C22",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       8,
       -18
@@ -1771,8 +1722,7 @@
      "fp": "Capacitor_SMD:C_0603_1608Metric",
      "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "YAGEO"
      }
     },
     {
@@ -1784,10 +1734,9 @@
       -18
      ],
      "fp": "Capacitor_SMD:C_1206_3216Metric",
-     "mpn": "CL31A106KBHNNNE",
+     "mpn": "UMK316BBJ106KL-T",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C13585"
+      "Manufacturer": "Taiyo Yuden"
      }
     }
    ],
@@ -1874,8 +1823,7 @@
      "fp": "Package_DFN_QFN:VQFN-28-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias",
      "mpn": "TMC2209-LA-T",
      "fields": {
-      "Manufacturer": "Analog Devices",
-      "LCSC": "C2150710"
+      "Manufacturer": "Analog Devices"
      }
     },
     {
@@ -1887,17 +1835,16 @@
       4
      ],
      "fp": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-     "mpn": "B4B-XH-A(LF)(SN)",
+     "mpn": "B4B-XH-A",
      "fields": {
-      "Manufacturer": "JST",
-      "LCSC": "C144395"
+      "Manufacturer": "JST"
      },
      "text": "below"
     },
     {
      "ref": "C29",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       4,
       -26
@@ -1905,14 +1852,13 @@
      "fp": "Capacitor_SMD:C_0603_1608Metric",
      "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C24",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       16,
       -26
@@ -1920,8 +1866,7 @@
      "fp": "Capacitor_SMD:C_0603_1608Metric",
      "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "YAGEO"
      }
     },
     {
@@ -1933,16 +1878,15 @@
       -26
      ],
      "fp": "Capacitor_SMD:C_1206_3216Metric",
-     "mpn": "CL31A106KBHNNNE",
+     "mpn": "UMK316BBJ106KL-T",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C13585"
+      "Manufacturer": "Taiyo Yuden"
      }
     },
     {
      "ref": "C31",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "100nF 50V",
      "at": [
       -26,
       -22
@@ -1950,39 +1894,36 @@
      "fp": "Capacitor_SMD:C_0603_1608Metric",
      "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "YAGEO"
      },
      "text": "left"
     },
     {
      "ref": "C28",
      "lib": "Device:C_Small",
-     "value": "22nF",
+     "value": "22nF 50V",
      "at": [
       16,
       -6
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CL10B223KB8NNNC",
+     "mpn": "CC0603KRX7R9BB223",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C21122"
+      "Manufacturer": "YAGEO"
      }
     },
     {
      "ref": "C30",
      "lib": "Device:C_Small",
-     "value": "4.7uF",
+     "value": "4.7uF 16V",
      "at": [
       24,
       -14
      ],
-     "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05A475MP5NRNC",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "C1608X5R1C475K080AC",
      "fields": {
-      "Manufacturer": "Samsung",
-      "LCSC": "C23733"
+      "Manufacturer": "TDK"
      }
     },
     {
@@ -1994,10 +1935,9 @@
       4
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1002T5E",
+     "mpn": "RC0603FR-0710KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C25804"
+      "Manufacturer": "YAGEO"
      },
      "text": "left"
     },
@@ -2010,10 +1950,9 @@
       -10
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1001T5E",
+     "mpn": "RC0603FR-071KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C21190"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "above"
@@ -2027,10 +1966,9 @@
       14
      ],
      "fp": "Resistor_SMD:R_1206_3216Metric",
-     "mpn": "RTF06KR470FTG",
+     "mpn": "RL1206FR-070R47L",
      "fields": {
-      "Manufacturer": "Fenghua",
-      "LCSC": "C47119819"
+      "Manufacturer": "YAGEO"
      }
     },
     {
@@ -2042,10 +1980,9 @@
       16
      ],
      "fp": "Resistor_SMD:R_1206_3216Metric",
-     "mpn": "RTF06KR470FTG",
+     "mpn": "RL1206FR-070R47L",
      "fields": {
-      "Manufacturer": "Fenghua",
-      "LCSC": "C47119819"
+      "Manufacturer": "YAGEO"
      }
     }
    ],
@@ -2302,17 +2239,16 @@
    "parts": [
     {
      "ref": "U8",
-     "lib": "reel-counter:ITR9608-F",
-     "value": "ITR9608-F",
+     "lib": "reel-counter:EE-SX1041",
+     "value": "EE-SX1041",
      "at": [
       0,
       0
      ],
-     "fp": "OptoDevice:Everlight_ITR9608-F",
-     "mpn": "ITR9608-F",
+     "fp": "reel-counter:EE-SX1041",
+     "mpn": "EE-SX1041",
      "fields": {
-      "Manufacturer": "Everlight",
-      "LCSC": "C3656393"
+      "Manufacturer": "Omron"
      },
      "text": "below"
     },
@@ -2325,10 +2261,9 @@
       -2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF2200T5E",
+     "mpn": "RC0603FR-07220RL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C22962"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "above"
@@ -2342,10 +2277,9 @@
       -2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1002T5E",
+     "mpn": "RC0603FR-0710KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C25804"
+      "Manufacturer": "YAGEO"
      }
     }
    ],
@@ -2425,17 +2359,16 @@
    "parts": [
     {
      "ref": "U9",
-     "lib": "reel-counter:ITR9608-F",
-     "value": "ITR9608-F",
+     "lib": "reel-counter:EE-SX1041",
+     "value": "EE-SX1041",
      "at": [
       0,
       0
      ],
-     "fp": "OptoDevice:Everlight_ITR9608-F",
-     "mpn": "ITR9608-F",
+     "fp": "reel-counter:EE-SX1041",
+     "mpn": "EE-SX1041",
      "fields": {
-      "Manufacturer": "Everlight",
-      "LCSC": "C3656393"
+      "Manufacturer": "Omron"
      },
      "text": "below"
     },
@@ -2448,10 +2381,9 @@
       -2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF2200T5E",
+     "mpn": "RC0603FR-07220RL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C22962"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "above"
@@ -2465,10 +2397,9 @@
       -2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1002T5E",
+     "mpn": "RC0603FR-0710KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C25804"
+      "Manufacturer": "YAGEO"
      }
     }
    ],
@@ -2555,10 +2486,9 @@
       0
      ],
      "fp": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-     "mpn": "B4B-XH-A(LF)(SN)",
+     "mpn": "B4B-XH-A",
      "fields": {
-      "Manufacturer": "JST",
-      "LCSC": "C144395"
+      "Manufacturer": "JST"
      },
      "text": "below"
     },
@@ -2571,10 +2501,9 @@
       -2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF2200T5E",
+     "mpn": "RC0603FR-07220RL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C22962"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "above"
@@ -2588,10 +2517,9 @@
       -2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1002T5E",
+     "mpn": "RC0603FR-0710KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C25804"
+      "Manufacturer": "YAGEO"
      },
      "text": "left"
     }
@@ -2695,10 +2623,9 @@
       0
      ],
      "fp": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-     "mpn": "B4B-XH-A(LF)(SN)",
+     "mpn": "B4B-XH-A",
      "fields": {
-      "Manufacturer": "JST",
-      "LCSC": "C144395"
+      "Manufacturer": "JST"
      },
      "text": "below"
     },
@@ -2711,10 +2638,9 @@
       2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1001T5E",
+     "mpn": "RC0603FR-071KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C21190"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "below"
@@ -2797,10 +2723,9 @@
       0
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1001T5E",
+     "mpn": "RC0603FR-071KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C21190"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "above"
@@ -2813,11 +2738,10 @@
       0,
       0
      ],
-     "fp": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
-     "mpn": "TS-1187A-B-A-B",
+     "fp": "Button_Switch_SMD:SW_SPST_TL3342",
+     "mpn": "TL3342F160QG",
      "fields": {
-      "Manufacturer": "XKB Connection",
-      "LCSC": "C318884"
+      "Manufacturer": "E-Switch"
      },
      "text": "above"
     },
@@ -2830,10 +2754,9 @@
       12
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1002T5E",
+     "mpn": "RC0603FR-0710KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C25804"
+      "Manufacturer": "YAGEO"
      },
      "text": "left"
     },
@@ -2845,11 +2768,10 @@
       0,
       14
      ],
-     "fp": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
-     "mpn": "TS-1187A-B-A-B",
+     "fp": "Button_Switch_SMD:SW_SPST_TL3342",
+     "mpn": "TL3342F160QG",
      "fields": {
-      "Manufacturer": "XKB Connection",
-      "LCSC": "C318884"
+      "Manufacturer": "E-Switch"
      },
      "text": "above"
     },
@@ -2861,11 +2783,10 @@
       0,
       24
      ],
-     "fp": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
-     "mpn": "TS-1187A-B-A-B",
+     "fp": "Button_Switch_SMD:SW_SPST_TL3342",
+     "mpn": "TL3342F160QG",
      "fields": {
-      "Manufacturer": "XKB Connection",
-      "LCSC": "C318884"
+      "Manufacturer": "E-Switch"
      },
      "text": "above"
     },
@@ -2878,10 +2799,9 @@
       0
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1001T5E",
+     "mpn": "RC0603FR-071KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C21190"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "above"
@@ -2895,10 +2815,9 @@
       0
      ],
      "fp": "LED_SMD:LED_0603_1608Metric",
-     "mpn": "KT-0603R",
+     "mpn": "LTST-C191KRKT",
      "fields": {
-      "Manufacturer": "Hubei KENTO",
-      "LCSC": "C2286"
+      "Manufacturer": "Lite-On"
      },
      "rot": 180,
      "text": "above"
@@ -2912,10 +2831,9 @@
       14
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1001T5E",
+     "mpn": "RC0603FR-071KL",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C21190"
+      "Manufacturer": "YAGEO"
      },
      "rot": 90,
      "text": "above"
@@ -2929,10 +2847,9 @@
       14
      ],
      "fp": "LED_SMD:LED_0603_1608Metric",
-     "mpn": "KT-0603R",
+     "mpn": "LTST-C191KRKT",
      "fields": {
-      "Manufacturer": "Hubei KENTO",
-      "LCSC": "C2286"
+      "Manufacturer": "Lite-On"
      },
      "rot": 180,
      "text": "above"

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "reel-counter")(type "KiCad")(uri "${KIPRJMOD}/reel-counter.pretty")(options "")(descr "Project footprints"))
+)

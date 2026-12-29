@@ -3,3 +3,7 @@
 (rule "Core regulator"
   (constraint clearance (min 0.1mm))
   (condition "A.insideCourtyard('L1') || A.insideCourtyard('C5') || A.insideCourtyard('C27') || A.insideCourtyard('U1')"))
+# The USB connector maker's own land pattern puts its end pads 0.19 mm from the locating holes.
+(rule "USB connector locating holes"
+  (constraint hole_clearance (min 0.19mm))
+  (condition "A.memberOfFootprint('J1') && B.memberOfFootprint('J1')"))

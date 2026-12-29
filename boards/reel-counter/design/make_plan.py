@@ -2,43 +2,43 @@
 """Writes plan.json, the schematic plan (units of 50 mil). Checked with kicad_edit plan_check against nets.txt."""
 import json,os
 R="Resistor_SMD:R_0603_1608Metric";C="Capacitor_SMD:C_0603_1608Metric"
-P={ # value key: (value, footprint, mpn, manufacturer, stock code)
-'10k':("10k",R,"0603WAF1002T5E","UNI-ROYAL","C25804"),'1k':("1k",R,"0603WAF1001T5E","UNI-ROYAL","C21190"),
-'27':("27",R,"0603WAF270JT5E","UNI-ROYAL","C25190"),'5k1':("5.1k",R,"0603WAF5101T5E","UNI-ROYAL","C23186"),
-'100k':("100k",R,"0603WAF1003T5E","UNI-ROYAL","C25803"),
-'220':("220",R,"0603WAF2200T5E","UNI-ROYAL","C22962"),'68k':("68k",R,"0603WAF6802T5E","UNI-ROYAL","C23231"),
-'100n':("100nF",C,"CC0603KRX7R9BB104","YAGEO","C14663"),'1u':("1uF 50V",C,"CL10A105KB8NNNC","Samsung","C15849"),
-'15p':("15pF",C,"CL10C150JB8NNNC","Samsung","C1644"),
-'10u':("10uF 25V","Capacitor_SMD:C_0805_2012Metric","CL21A106KAYNNNE","Samsung","C15850"),
-'10u50':("10uF 50V","Capacitor_SMD:C_1206_3216Metric","CL31A106KBHNNNE","Samsung","C13585"),
-'100u':("100uF 25V","Capacitor_SMD:CP_Elec_6.3x7.7","RVT1E101M0607","Honor Elec","C3338"),
-'rp':("RP2354A","Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_ThermalVias","RP2354A","Raspberry Pi","C41378174"),
-'ind':("3.3uH","Inductor_SMD:L_Abracon_AOTA-B201610S","AOTA-B201610S3R3-101-T","Abracon","C42411119"),
-'33':("33",R,"0603WAF330JT5E","UNI-ROYAL","C23140"),
-'4u7':("4.7uF","Capacitor_SMD:C_0402_1005Metric","CL05A475MP5NRNC","Samsung","C23733"),
-'100n4':("100nF","Capacitor_SMD:C_0402_1005Metric","CL05B104KO5NNNC","Samsung","C1525"),
-'xtal':("12MHz","Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm","ABM8-272-T3","Abracon","C20625731"),
-'ldo':("AP2112K-3.3","Package_TO_SOT_SMD:SOT-23-5","AP2112K-3.3TRG1","Diodes Incorporated","C51118"),
-'esd':("USBLC6-2SC6","Package_TO_SOT_SMD:SOT-23-6","USBLC6-2SC6","STMicroelectronics","C7519"),
-'usb':("USB-C","Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12","TYPE-C-31-M-12","Korean Hroparts","C165948"),
-'jack':("12V DC IN","Connector_BarrelJack:BarrelJack_Horizontal","DC-005-5A-2.0","XKB Connection","C381116"),
-'fuse':("2A 16V","Fuse:Fuse_1812_4532Metric","SMD1812P200TF/16","PTTC","C545213"),
-'pfet':("AO3401A","Package_TO_SOT_SMD:SOT-23","AO3401A","Alpha & Omega","C15127"),
-'tvs':("SMBJ15A","Diode_SMD:D_SMB","SMBJ15A","Littelfuse","C83846"),
-'drv':("DRV8871","Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias","DRV8871DDAR","Texas Instruments","C75864"),
-'opto':("ITR9608-F","OptoDevice:Everlight_ITR9608-F","ITR9608-F","Everlight","C3656393"),
-'82k':("82k",R,"0603WAF8202T5E","UNI-ROYAL","C23254"),'22n':("22nF",C,"CL10B223KB8NNNC","Samsung","C21122"),
-'r47':("0.47",R.replace("0603_1608","1206_3216"),"RTF06KR470FTG","Fenghua","C47119819"),
-'tmc':("TMC2209","Package_DFN_QFN:VQFN-28-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias","TMC2209-LA-T","Analog Devices","C2150710"),
-'xh2':("","Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical","B2B-XH-A(LF)(SN)","JST","C158012"),
-'xh4':("","Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical","B4B-XH-A(LF)(SN)","JST","C144395"),
-'sw':("","Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A","TS-1187A-B-A-B","XKB Connection","C318884"),
-'led':("RED","LED_SMD:LED_0603_1608Metric","KT-0603R","Hubei KENTO","C2286"),
+P={ # value key: (value, footprint, mpn, manufacturer). Chosen for DigiKey/Mouser stock and hand assembly.
+'10k':("10k",R,"RC0603FR-0710KL","YAGEO"),'1k':("1k",R,"RC0603FR-071KL","YAGEO"),
+'27':("27",R,"RC0603FR-0727RL","YAGEO"),'5k1':("5.1k",R,"RC0603FR-075K1L","YAGEO"),
+'100k':("100k",R,"RC0603FR-07100KL","YAGEO"),
+'220':("220",R,"RC0603FR-07220RL","YAGEO"),'68k':("68k",R,"RC0603FR-0768KL","YAGEO"),
+'100n':("100nF 50V",C,"CC0603KRX7R9BB104","YAGEO"),
+'15p':("15pF",C,"CC0603JRNPO9BN150","YAGEO"),
+'10u':("10uF 25V","Capacitor_SMD:C_0805_2012Metric","GRM21BR61E106KA73L","Murata"),
+'10u50':("10uF 50V","Capacitor_SMD:C_1206_3216Metric","UMK316BBJ106KL-T","Taiyo Yuden"),
+'100u':("100uF 25V","Capacitor_SMD:CP_Elec_6.3x5.8","EEE-FT1E101AP","Panasonic"),
+'rp':("RP2354A","Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_ThermalVias","SC1511-A4","Raspberry Pi"),
+'ind':("3.3uH","Inductor_SMD:L_Abracon_AOTA-B201610S","AOTA-B201610S3R3-101-T","Abracon"),
+'33':("33",R,"RC0603FR-0733RL","YAGEO"),
+'4u7':("4.7uF","Capacitor_SMD:C_0402_1005Metric","GRM155R60J475ME47D","Murata"),
+'4u7b':("4.7uF 16V",C,"C1608X5R1C475K080AC","TDK"),
+'xtal':("12MHz","Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm","ABM8-272-T3","Abracon"),
+'ldo':("AP2112K-3.3","Package_TO_SOT_SMD:SOT-23-5","AP2112K-3.3TRG1","Diodes Incorporated"),
+'esd':("USBLC6-2SC6","Package_TO_SOT_SMD:SOT-23-6","USBLC6-2SC6","STMicroelectronics"),
+'usb':("USB-C","Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal","USB4105-GF-A","GCT"),
+'jack':("12V DC IN","Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal","PJ-102AH","Same Sky"),
+'fuse':("2A 16V","Fuse:Fuse_1812_4532Metric","1812L200/16DR","Littelfuse"),
+'pfet':("AO3401A","Package_TO_SOT_SMD:SOT-23","AO3401A","Alpha & Omega"),
+'tvs':("SMBJ15A","Diode_SMD:D_SMB","SMBJ15A-13-F","Diodes Incorporated"),
+'drv':("DRV8871","Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias","DRV8871DDA","Texas Instruments"),
+'opto':("EE-SX1041","reel-counter:EE-SX1041","EE-SX1041","Omron"),
+'82k':("82k",R,"RC0603FR-0782KL","YAGEO"),'22n':("22nF 50V",C,"CC0603KRX7R9BB223","YAGEO"),
+'r47':("0.47",R.replace("0603_1608","1206_3216"),"RL1206FR-070R47L","YAGEO"),
+'tmc':("TMC2209","Package_DFN_QFN:VQFN-28-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias","TMC2209-LA-T","Analog Devices"),
+'xh2':("","Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical","B2B-XH-A","JST"),
+'xh4':("","Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical","B4B-XH-A","JST"),
+'sw':("","Button_Switch_SMD:SW_SPST_TL3342","TL3342F160QG","E-Switch"),
+'led':("RED","LED_SMD:LED_0603_1608Metric","LTST-C191KRKT","Lite-On"),
 }
 L={'R':"Device:R_Small_US",'C':"Device:C_Small"}
 def p(ref,key,at,lib=None,value=None,**k):
-    v,fp,mpn,mf,lc=P[key]
-    d=dict(ref=ref,lib=lib or L[ref[0]],value=value or v,at=at,fp=fp,mpn=mpn,fields={"Manufacturer":mf,"LCSC":lc});d.update(k);return d
+    v,fp,mpn,mf=P[key]
+    d=dict(ref=ref,lib=lib or L[ref[0]],value=value or v,at=at,fp=fp,mpn=mpn,fields={"Manufacturer":mf});d.update(k);return d
 B=[]
 def blk(title,color,parts,wires=(),power=(),labels=(),nc=(),flags=()):
     pw=[dict(zip(("pin" if isinstance(a[0],str) else "at","net"),a[:2]),**(a[2] if len(a)>2 else {})) for a in power]
@@ -80,9 +80,9 @@ blk("RP2354A MICROCONTROLLER (2 MB FLASH INSIDE)","blue",[p("U1",'rp',[0,0],"MCU
  [([-46,20],G),([-6,-38],"+3V3"),("R16.1","+3V3"),("C26.2",G),("C27.2",G),([16,-44],"+1V1"),([0,38],G)],
  [("U1.%d"%k,v) for k,v in gp.items()],["U1.%d"%k for k in (2,3,4,5,7,8,9,10,14,15,16,17,55,56,57,58,59)],flags=[[22,-44],[-20,-44]])
 # decoupling
-cs=[("C5",'4u7')]+[("C%d"%i,'100n4') for i in range(6,14)]+[("C17",'100n4')]
+cs=[("C5",'4u7')]+[("C%d"%i,'100n') for i in range(6,14)]+[("C17",'100n')]
 parts=[p(r,k,[10*i,0]) for i,(r,k) in enumerate(cs)];n=len(cs)
-c2=[("C14",'100n4'),("C15",'100n4'),("C16",'4u7')];x0=10*n+6
+c2=[("C14",'100n'),("C15",'100n'),("C16",'4u7b')];x0=10*n+6
 parts+=[p(r,k,[x0+10*i,0]) for i,(r,k) in enumerate(c2)]
 w=[]
 for g in (cs,c2):
@@ -95,7 +95,7 @@ for i,(u,j,r,ca,cb,nm) in enumerate([("U5","J3","R17","C20","C21","SUPPLY REEL")
      [[u+".6",j+".1"],[u+".8",j+".2"],[u+".4",[14,4],r+".1"],[u+".5",[0,-20],ca+".1"],[ca+".1",cb+".1"],[ca+".2",cb+".2"]],
      [([0,-20],"+12V"),(ca+".2",G),(u+".1",G),(r+".2",G)],[(u+".3","M%d_IN1"%i),(u+".2","M%d_IN2"%i)])
 blk("MOTOR 3: SPROCKET STEPPER","green",[p("U7",'tmc',[0,0],"Driver_Motor:TMC2209-LA"),p("J5",'xh4',[34,4],"Connector_Generic:Conn_01x04","STEPPER",text="below"),
-  p("C29",'100n',[4,-26]),p("C24",'100n',[16,-26]),p("C25",'10u50',[26,-26]),p("C31",'100n',[-26,-22],text="left"),p("C28",'22n',[16,-6]),p("C30",'4u7',[24,-14]),
+  p("C29",'100n',[4,-26]),p("C24",'100n',[16,-26]),p("C25",'10u50',[26,-26]),p("C31",'100n',[-26,-22],text="left"),p("C28",'22n',[16,-6]),p("C30",'4u7b',[24,-14]),
   p("R27",'10k',[-24,4],text="left"),p("R28",'1k',[-20,-10],rot=90,text="above"),p("R19",'r47',[26,14]),p("R26",'r47',[16,16])],
  [["U7.22",[0,-28]],[[0,-28],"C29.1"],["C29.1","C24.1"],["C24.1","C25.1"],["U7.6","C29.2"],["C24.2","C25.2"],["U7.15",[-2,-24],"C31.1"],["U7.4","C28.1"],["U7.5","C28.2"],["U7.8",[24,-16],"C30.1"],
   ["U7.24",[26,0],[26,4],"J5.2"],["U7.21","J5.1"],["U7.26","J5.3"],["U7.1","J5.4"],["U7.23","R19.1"],["U7.27","R26.1"],
@@ -104,7 +104,7 @@ blk("MOTOR 3: SPROCKET STEPPER","green",[p("U7",'tmc',[0,0],"Driver_Motor:TMC220
  [("U7.16","M3_STEP"),("U7.19","M3_DIR"),([-32,-6],"TMC_RX",{"dir":"left"}),("R28.1","TMC_TX"),([-32,6],"M3_EN",{"dir":"left"}),("U7.11","M3_DIAG")],["U7.9","U7.10","U7.7","U7.20","U7.12","U7.17"])
 # sensors
 for u,rl,rp,s in [("U8","R20","R22","A"),("U9","R21","R23","B")]:
-    blk("SPROCKET HOLE SENSOR "+s,"teal",[p(u,'opto',[0,0],"reel-counter:ITR9608-F",text="below"),p(rl,'220',[-14,-2],rot=90,text="above"),p(rp,'10k',[18,-2])],
+    blk("SPROCKET HOLE SENSOR "+s,"teal",[p(u,'opto',[0,0],"reel-counter:EE-SX1041",text="below"),p(rl,'220',[-14,-2],rot=90,text="above"),p(rp,'10k',[18,-2])],
      [[rl+".2",u+".1"],[u+".3",[18,2],rp+".2"],[[18,2],[22,2]],[u+".4",[10,-2],[10,6]]],
      [(rl+".1","VBUS",{"stub":2}),(u+".2",G),(rp+".1","+3V3"),([10,6],G)],[([22,2],"SNS_"+s,{"dir":"right"})])
 blk("POCKET SENSOR HEAD","teal",[p("J6",'xh4',[20,0],"Connector_Generic:Conn_01x04","POCKET HEAD",text="below"),p("R24",'220',[10,-2],rot=90,text="above"),p("R25",'10k',[-2,-2],text="left")],

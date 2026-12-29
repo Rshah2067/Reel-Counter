@@ -2,7 +2,7 @@
 	(version 20251024)
 	(generator "kicad_symbol_editor")
 	(generator_version "10.0")
-	(symbol "ITR9608-F"
+	(symbol "EE-SX1041"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -19,7 +19,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ITR9608-F"
+		(property "Value" "EE-SX1041"
 			(at 0 -5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29,7 +29,7 @@
 				)
 			)
 		)
-		(property "Footprint" "OptoDevice:Everlight_ITR9608-F"
+		(property "Footprint" "reel-counter:EE-SX1041"
 			(at 0 -6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41,7 +41,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.everlighteurope.com/custom/files/datasheets/DRX-0000076.pdf"
+		(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ee_sx1041.pdf"
 			(at -1.27 6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52,7 +52,7 @@
 				)
 			)
 		)
-		(property "Description" "Photointerrupter infrared LED with photo IC, -25 to +85 degree Celsius"
+		(property "Description" "Slotted photointerrupter, infrared LED and phototransistor, 5 mm slot, 0.5 mm aperture, -25 to +95 degree Celsius"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -74,7 +74,7 @@
 				)
 			)
 		)
-		(property "ki_fp_filters" "*ITR9608*"
+		(property "ki_fp_filters" "*EE-SX1041*"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -85,7 +85,7 @@
 				)
 			)
 		)
-		(symbol "ITR9608-F_0_0"
+		(symbol "EE-SX1041_0_0"
 			(text "A"
 				(at -4.445 3.175 0)
 				(effects
@@ -119,7 +119,7 @@
 				)
 			)
 		)
-		(symbol "ITR9608-F_0_1"
+		(symbol "EE-SX1041_0_1"
 			(polyline
 				(pts
 					(xy -5.08 3.81) (xy -5.08 -3.81) (xy 5.08 -3.81) (xy 5.08 3.81) (xy 1.27 3.81) (xy 1.27 -1.27)
@@ -291,7 +291,7 @@
 				)
 			)
 		)
-		(symbol "ITR9608-F_1_1"
+		(symbol "EE-SX1041_1_1"
 			(pin passive line
 				(at -7.62 2.54 0)
 				(length 2.54)

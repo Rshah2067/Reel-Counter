@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Places the board and draws the tracks that must not be left to the autorouter. Usage: make_board.py netlist out.kicad_pcb
 Board X = machine x + 40, board Y = 107 - machine z. (0,0) is the top left corner seen from the operator."""
-import pcbnew as pn,sys,re
+import pcbnew as pn,sys,re,os
 from pcbnew import FromMM as mm,VECTOR2I as V
-NET,OUT=sys.argv[1:3]
+NET,OUT=sys.argv[1:3];HERE=os.path.dirname(os.path.abspath(__file__))
 OX,OY=100,60; W,H=80,62
 def P(x,y):return V(mm(OX+x),mm(OY+y))
 # --- netlist
@@ -27,7 +27,7 @@ for n in g(g(N,'nets')[0],'net'):
 F={}
 for c in g(g(N,'components')[0],'comp'):
     ref=g(c,'ref')[0][1];lib,fp=g(c,'footprint')[0][1].split(':')
-    f=pn.FootprintLoad("/usr/share/kicad/footprints/%s.pretty"%lib,fp)
+    f=pn.FootprintLoad(os.path.join(HERE,"..","reel-counter.pretty") if lib=="reel-counter" else "/usr/share/kicad/footprints/%s.pretty"%lib,fp)
     f.SetFPID(pn.LIB_ID(lib,fp));f.SetReference(ref);f.SetValue(g(c,'value')[0][1])
     f.SetPath(pn.KIID_PATH(g(g(c,'sheetpath')[0:1][0],'tstamps')[0][1]+g(c,'tstamps')[0][1]))
     for x in g(g(c,'fields')[0],'field') if g(c,'fields') else []:
@@ -45,8 +45,8 @@ def pl(ref,x,y,rot=0,center=False):
         c=f.GetCourtyard(pn.F_CrtYd).BBox().GetCenter();q=P(x,y);f.Move(V(q.x-c.x,q.y-c.y))
 # --- fixed by the mechanics
 for r,x in(("U8",33.5),("U9",46.5)):
-    f=F[r];f.SetOrientationDegrees(90);f.SetPosition(P(x-1.27,12+5))
-pl("J2",13,48.3,90);pl("J1",58.4,58.35)
+    f=F[r];f.SetOrientationDegrees(90);f.SetPosition(P(x-1.27,12+4.5))
+pl("J2",13,48.3,0);pl("J1",58.4,58.35)
 holes=[(4,4),(76,4),(4,58),(76,58)]
 for i,(x,y) in enumerate(holes):
     f=pn.FootprintLoad("/usr/share/kicad/footprints/MountingHole.pretty","MountingHole_3.2mm_M3");f.SetFPID(pn.LIB_ID("MountingHole","MountingHole_3.2mm_M3"))
@@ -57,9 +57,9 @@ UX,UY=59,27
 pl("U1",UX,UY,180)
 def u(ref,x,y,rot):pl(ref,UX-x,UY-y,(rot+180)%360)   # x,y as in the reference layout
 u("C5",2.0,-4.61,0);u("C27",2.0,-5.55,0);u("L1",2.0,-7.2,0);u("C26",4.2,-5.05,270);u("R16",4.2,-7.6,270)
-u("C6",-6.485,-3.4,180);u("C7",-6.485,1.4,180);u("C8",-1.8,6.08,270);u("C9",5.685,4.0,0);u("C10",7.085,.45,0)
-u("C11",6.485,-3.0,0);u("C17",6.485,-4.1,0);u("C12",-1.3,-5.6,90);u("C13",-2.4,-5.6,90)
-u("C14",-6.48,-1.0,180);u("C15",7.08,-.6,0);u("C16",.95,6.9,270)
+u("C6",-6.7,-3.4,180);u("C7",-6.7,1.4,180);u("C8",-2.0,6.0,270);u("C9",6.1,4.0,0);u("C10",6.4,.95,0)
+u("C11",6.4,-2.5,0);u("C17",6.4,-4.15,0);u("C12",-1.0,-5.75,90);u("C13",-2.55,-5.75,90)
+u("C14",-6.7,-1.0,180);u("C15",6.4,-.75,0);u("C16",1.2,6.9,270)
 u("R11",-.4,7.2,90);u("Y1",-1.0,11.2,0);u("C18",-4.7,12.05,0);u("C19",2.75,10.35,180)
 # --- USB and 3.3 V
 pl("R7",60.2,39.3,90);pl("R8",58.4,39.3,90);pl("U2",58.4,46,90);pl("R5",54.9,50.4,90);pl("R6",62,50.4,90)
@@ -72,15 +72,15 @@ for i,x in enumerate((9.5,22.5)):
 SX,SY=36.5,29.5
 def s(ref,x,y,rot=0,center=False):pl(ref,SX+x,SY+y,rot,center)
 s("U7",0,0,180);pl("J5",SX,42.6,0,True);s("R19",-2.2,7.2,270);s("R26",2.2,7.2,270)
-s("C24",-2.75,4.0,180);s("C25",-7.2,4.6,270);s("C28",4.6,-.25,90);s("C29",4.6,-3.4,90);s("C30",1.6,-4.6,180)
-s("C31",-4.5,-2.7,180);s("R27",6.3,-.25,90);s("R28",-1.0,-4.6,180)
+s("C24",-2.75,4.0,180);s("C25",-7.2,4.6,270);s("C28",4.6,-.25,90);s("C29",4.6,-3.4,90);s("C30",1.65,-4.6,180)
+s("C31",-4.5,-2.7,180);s("R27",6.3,-.25,90);s("R28",-1.5,-4.6,180)
 # --- 12 V input
 pl("F1",24.6,49.6);pl("Q1",31,49.6,180);pl("R1",28.6,53.2,0);pl("R2",32,53.2,180);pl("D1",36.5,52.4,270);pl("C1",43,51.1,270)
 pl("R3",46,37.2,180);pl("R4",46,34.8,0);pl("C2",46,32.6,0)
 # --- sensors, connectors, buttons, LEDs
 pl("R20",27.7,17);pl("R22",40,7,180);pl("R21",40,17);pl("R23",52.4,7,180)
 pl("J6",72,38.2,0,True);pl("R25",69.5,31.6,180);pl("R24",73.8,31.6,180);pl("J7",72,46.2,0,True);pl("R15",63.6,45,90)
-pl("SW1",47.6,43.4,90);pl("SW2",49.7,52,90);pl("SW3",27.8,58,0);pl("R10",52.6,42.8,90);pl("R12",55,42.8,90)
+pl("SW1",47.6,43.0,90);pl("SW2",49.7,52,90);pl("SW3",27.8,58,0);pl("R10",52.6,42.8,90);pl("R12",55,42.8,90)
 pl("D3",48.8,58.6,180);pl("R14",48.8,60.3);pl("D2",42.6,58.6,180);pl("R13",42.6,60.3)
 pl("TP1",67.5,20);pl("TP2",70.5,20)
 # --- outline
