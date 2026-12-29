@@ -4,15 +4,15 @@
  "source": "tape_guide.step",
  "qty": 1,
  "options": {
-  "process": "mjf",
-  "material": "pa12",
+  "process": "fdm",
+  "material": "pla",
   "color": "black"
  },
  "features": {
-  "volume_cm3": 17.255,
-  "area_cm2": 118.3,
+  "volume_cm3": 20.064,
+  "area_cm2": 133.39,
   "size_x_mm": 128.32,
   "size_y_mm": 52.0,
-  "size_z_mm": 36.0
+  "size_z_mm": 45.0
  }
 }

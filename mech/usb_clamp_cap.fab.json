@@ -1,0 +1,18 @@
+{
+ "kind": "3dp",
+ "name": "USB clamp cap",
+ "source": "usb_clamp_cap.step",
+ "qty": 1,
+ "options": {
+  "process": "fdm",
+  "material": "pla",
+  "color": "black"
+ },
+ "features": {
+  "volume_cm3": 1.795,
+  "area_cm2": 12.65,
+  "size_x_mm": 28.0,
+  "size_y_mm": 14.0,
+  "size_z_mm": 5.0
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "kind": "3dp",
+ "name": "Board spacer",
+ "source": "board_spacer.step",
+ "qty": 4,
+ "options": {
+  "process": "fdm",
+  "material": "pla",
+  "color": "black"
+ },
+ "features": {
+  "volume_cm3": 0.1,
+  "area_cm2": 1.7,
+  "size_x_mm": 7.0,
+  "size_y_mm": 7.0,
+  "size_z_mm": 3.4
+ }
+}

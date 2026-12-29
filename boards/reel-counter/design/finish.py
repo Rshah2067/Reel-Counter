@@ -92,8 +92,14 @@ def label(s,x,y,h=.9,rot=0,th=None):
 exec(open(__file__.replace("finish.py","labels.py")).read())
 SZ,TH=.8,.15
 todo=[]
+FIXED={"C27":(58.85,32.6,.65),"L1":(57.0,36.05,SZ)}      # names that must sit beside their own part: x, y, height
 for r,f in F.items():
     t=f.Reference()
+    if r in FIXED:
+        x,y,h=FIXED[r];t.SetLayer(S);t.SetVisible(True);t.SetTextSize(V(mm(h),mm(h)));t.SetTextThickness(mm(TH));t.SetHorizJustify(0);t.SetVertJustify(0);t.SetTextAngleDegrees(0);t.SetPosition(P(x,y));hard.append(rect(t,.05))
+for r,f in F.items():
+    t=f.Reference()
+    if r in FIXED:continue
     if r.startswith("H") or r.startswith("LOGO"):t.SetVisible(False);continue
     t.SetLayer(S);t.SetVisible(True);t.SetTextSize(V(mm(SZ),mm(SZ)));t.SetTextThickness(mm(TH));t.SetHorizJustify(0);t.SetVertJustify(0);t.SetKeepUpright(True)
     xs=[rect(p) for p in f.Pads()]+[rect(d) for d in f.GraphicalItems() if d.GetLayer()==S]

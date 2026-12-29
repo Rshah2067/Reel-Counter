@@ -1,11 +1,11 @@
 {
  "kind": "3dp",
- "name": "Reel clamp",
+ "name": "Reel clamp (reel kit)",
  "source": "reel_clamp.step",
  "qty": 2,
  "options": {
-  "process": "mjf",
-  "material": "pa12",
+  "process": "fdm",
+  "material": "pla",
   "color": "black"
  },
  "features": {
@@ -14,5 +14,6 @@
   "size_x_mm": 34.0,
   "size_y_mm": 34.0,
   "size_z_mm": 12.0
- }
+ },
+ "order": false
 }

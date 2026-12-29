@@ -1,19 +1,45 @@
 {
- "kind": "sheetmetal",
- "name": "Frame plate",
- "source": "plate.step",
- "qty": 1,
- "options": {
-  "material": "aluminum_5052",
-  "thickness_mm": 3.175,
-  "finish": "none"
- },
- "features": {
-  "flat_x_mm": 300.0,
-  "flat_y_mm": 209.0,
-  "cut_length_mm": 1348.6,
-  "holes": 22,
-  "bends": 0,
-  "countersinks": 0
- }
+  "kind": "cnc",
+  "name": "Frame plate",
+  "source": "plate.dxf",
+  "qty": 1,
+  "options": {
+    "finish": "none",
+    "tolerance": "standard"
+  },
+  "features": {
+    "volume_cm3": 195.298,
+    "area_cm2": 1277.68,
+    "size_x_mm": 300.0,
+    "size_y_mm": 209.0,
+    "size_z_mm": 3.17
+  },
+  "sendcutsend": {
+    "sku": "PLYWOODBIRCH-125",
+    "material": "Plywood Birch",
+    "thickness_in": 0.125,
+    "process": "CO2 Laser",
+    "finish": null,
+    "services": [],
+    "bend_angles": [],
+    "hardware": [],
+    "taps": [],
+    "countersinks": [],
+    "flat": null,
+    "unmapped": [
+      "material Plywood Birch"
+    ],
+    "dfm": {
+      "at": "2026-12-29T22:18:45Z",
+      "pass": 13,
+      "fail": 0,
+      "warn": 0,
+      "failed": [],
+      "source_sha256": "7d24c0e07ec3794e6de573e2dfb09259a3dde343ebfb2181f523607fc9c24215",
+      "flat_sha256": null,
+      "catalog_generated_at": "2026-12-01T19:47:06.809432Z",
+      "specs_generated_at": "2026-12-01T19:47:07.577579Z"
+    }
+  },
+  "order": false
 }

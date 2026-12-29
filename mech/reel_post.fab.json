@@ -1,0 +1,19 @@
+{
+ "kind": "3dp",
+ "name": "Reel post (reel kit)",
+ "source": "reel_post.step",
+ "qty": 2,
+ "options": {
+  "process": "fdm",
+  "material": "pla",
+  "color": "black"
+ },
+ "features": {
+  "volume_cm3": 6.413,
+  "area_cm2": 57.25,
+  "size_x_mm": 47.25,
+  "size_y_mm": 40.0,
+  "size_z_mm": 40.0
+ },
+ "order": false
+}

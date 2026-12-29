@@ -1,0 +1,5 @@
+pyserial>=3.5
+zxing-cpp>=2.2
+Pillow>=10
+# only for scanning bags with a webcam:
+# opencv-python-headless>=4.8

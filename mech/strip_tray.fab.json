@@ -1,0 +1,18 @@
+{
+ "kind": "3dp",
+ "name": "Strip tray",
+ "source": "strip_tray.step",
+ "qty": 1,
+ "options": {
+  "process": "fdm",
+  "material": "pla",
+  "color": "black"
+ },
+ "features": {
+  "volume_cm3": 34.115,
+  "area_cm2": 286.86,
+  "size_x_mm": 80.0,
+  "size_y_mm": 70.0,
+  "size_z_mm": 40.0
+ }
+}

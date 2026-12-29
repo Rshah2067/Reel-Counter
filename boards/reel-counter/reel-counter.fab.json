@@ -1,0 +1,8 @@
+{
+ "kind": "pcb",
+ "name": "Reel counter board",
+ "source": "reel-counter.kicad_pcb",
+ "qty": 5,
+ "options": {"layers": 4, "thickness_mm": 1.6, "color": "green", "copper_oz": 1},
+ "features": {"width_mm": 80.0, "height_mm": 68.0, "min_drill_mm": 0.3}
+}

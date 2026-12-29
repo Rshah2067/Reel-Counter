@@ -1,0 +1,18 @@
+{
+ "kind": "3dp",
+ "name": "Strip chute",
+ "source": "strip_chute.step",
+ "qty": 1,
+ "options": {
+  "process": "fdm",
+  "material": "pla",
+  "color": "black"
+ },
+ "features": {
+  "volume_cm3": 39.767,
+  "area_cm2": 337.12,
+  "size_x_mm": 135.0,
+  "size_y_mm": 70.0,
+  "size_z_mm": 40.0
+ }
+}

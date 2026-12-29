@@ -4,8 +4,8 @@
  "source": "tape_fence.step",
  "qty": 1,
  "options": {
-  "process": "mjf",
-  "material": "pa12",
+  "process": "fdm",
+  "material": "pla",
   "color": "black"
  },
  "features": {

@@ -82,6 +82,9 @@ class Board:
         self.step = Stepper()
         self.m = [PWM(Pin(g), freq=20000, duty_u16=0) for g in (19, 20, 21, 22)]
         self.uart = UART(0, 115200, tx=Pin(16), rx=Pin(17))
+        self.scan = UART(1, 9600, tx=Pin(8), rx=Pin(9), rxbuf=512)      # optional bag scanner on J7
+        self.code = b""
+        self.code_t = 0
         self.poll = select.poll()
         self.poll.register(sys.stdin, select.POLLIN)
         self.line = ""
@@ -156,6 +159,19 @@ class Board:
         return out
 
 
+    def scanned(self):
+        """Pass a bag code from the scanner on J7 to the laptop. It ends with a line end or a pause."""
+        n = self.scan.any()
+        if n:
+            self.code = (self.code + self.scan.read(n))[-400:]
+            self.code_t = time.ticks_ms()
+        elif self.code and (self.code[-1:] in b"\r\n" or time.ticks_diff(time.ticks_ms(), self.code_t) > 100):
+            text = "".join(chr(c) for c in self.code if c < 128).strip("\r\n")
+            self.code = b""
+            if text:
+                self.send({"type": "scan", "code": text})
+
+
 def main():
     hw = Board()
     m = Machine(hw)
@@ -167,6 +183,7 @@ def main():
         m.tick()
         n += 1
         if n % 50 == 0:
+            hw.scanned()
             fast = m.state in ("running", "ejecting")
             hw.led.value(1 if m.state == "error" else (n // (100 if fast else 1000)) & 1)
             if hw.volts() < 6:

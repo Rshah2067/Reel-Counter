@@ -253,7 +253,7 @@ class HoleCounter:
                 flags.append("check_ends")
         return {"holes": None if length is None else int(length / PITCH + 0.5),
                 "length_mm": None if length is None else round(length, 1), "parts": parts,
-                "missing": self.missing, "flags": flags}
+                "cut_mm": round(self.cut_start + self.cut_end, 2), "missing": self.missing, "flags": flags}
 
 
 def _near(phase, x):

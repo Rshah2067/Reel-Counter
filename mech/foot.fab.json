@@ -5,12 +5,12 @@
  "qty": 2,
  "options": {
   "process": "fdm",
-  "material": "asa",
+  "material": "pla",
   "color": "black"
  },
  "features": {
-  "volume_cm3": 55.924,
-  "area_cm2": 198.48,
+  "volume_cm3": 55.876,
+  "area_cm2": 198.46,
   "size_x_mm": 150.0,
   "size_y_mm": 43.0,
   "size_z_mm": 40.0
