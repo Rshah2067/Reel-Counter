@@ -3,7 +3,7 @@
  "title": "Reel Counter Controller",
  "rev": "A",
  "comments": [
-  "RP2354A, two sprocket-hole sensors, three brushed motor drivers, USB-C"
+  "RP2354A, two sprocket-hole sensors, two reel motor drivers, one stepper driver, USB-C"
  ],
  "blocks": [
   {
@@ -1140,11 +1140,27 @@
     },
     {
      "pin": "U1.35",
-     "net": "M3_IN1"
+     "net": "M3_STEP"
     },
     {
      "pin": "U1.36",
-     "net": "M3_IN2"
+     "net": "M3_DIR"
+    },
+    {
+     "pin": "U1.18",
+     "net": "M3_EN"
+    },
+    {
+     "pin": "U1.27",
+     "net": "TMC_TX"
+    },
+    {
+     "pin": "U1.28",
+     "net": "TMC_RX"
+    },
+    {
+     "pin": "U1.29",
+     "net": "M3_DIAG"
     },
     {
      "pin": "U1.12",
@@ -1216,10 +1232,6 @@
     "U1.15",
     "U1.16",
     "U1.17",
-    "U1.18",
-    "U1.27",
-    "U1.28",
-    "U1.29",
     "U1.55",
     "U1.56",
     "U1.57",
@@ -1587,16 +1599,16 @@
     {
      "ref": "R17",
      "lib": "Device:R_Small_US",
-     "value": "68k",
+     "value": "82k",
      "at": [
       14,
       8
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF6802T5E",
+     "mpn": "0603WAF8202T5E",
      "fields": {
       "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C23231"
+      "LCSC": "C23254"
      }
     },
     {
@@ -1736,16 +1748,16 @@
     {
      "ref": "R18",
      "lib": "Device:R_Small_US",
-     "value": "68k",
+     "value": "82k",
      "at": [
       14,
       8
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF6802T5E",
+     "mpn": "0603WAF8202T5E",
      "fields": {
       "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C23231"
+      "LCSC": "C23254"
      }
     },
     {
@@ -1848,53 +1860,53 @@
    "flags": []
   },
   {
-   "title": "MOTOR 3: SPROCKET",
+   "title": "MOTOR 3: SPROCKET STEPPER",
    "color": "green",
    "parts": [
     {
      "ref": "U7",
-     "lib": "Driver_Motor:DRV8871DDA",
-     "value": "DRV8871",
+     "lib": "Driver_Motor:TMC2209-LA",
+     "value": "TMC2209",
      "at": [
       0,
       0
      ],
-     "fp": "Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias",
-     "mpn": "DRV8871DDAR",
+     "fp": "Package_DFN_QFN:VQFN-28-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias",
+     "mpn": "TMC2209-LA-T",
      "fields": {
-      "Manufacturer": "Texas Instruments",
-      "LCSC": "C75864"
+      "Manufacturer": "Analog Devices",
+      "LCSC": "C2150710"
      }
     },
     {
      "ref": "J5",
-     "lib": "Connector_Generic:Conn_01x02",
-     "value": "MOTOR 3",
+     "lib": "Connector_Generic:Conn_01x04",
+     "value": "STEPPER",
      "at": [
-      24,
-      -4
+      34,
+      4
      ],
-     "fp": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-     "mpn": "B2B-XH-A(LF)(SN)",
+     "fp": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+     "mpn": "B4B-XH-A(LF)(SN)",
      "fields": {
       "Manufacturer": "JST",
-      "LCSC": "C158012"
+      "LCSC": "C144395"
      },
      "text": "below"
     },
     {
-     "ref": "R19",
-     "lib": "Device:R_Small_US",
-     "value": "68k",
+     "ref": "C29",
+     "lib": "Device:C_Small",
+     "value": "100nF",
      "at": [
-      14,
-      8
+      4,
+      -26
      ],
-     "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF6802T5E",
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
      "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C23231"
+      "Manufacturer": "YAGEO",
+      "LCSC": "C14663"
      }
     },
     {
@@ -1902,8 +1914,8 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      8,
-      -18
+      16,
+      -26
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
      "mpn": "CC0603KRX7R9BB104",
@@ -1917,8 +1929,8 @@
      "lib": "Device:C_Small",
      "value": "10uF 50V",
      "at": [
-      18,
-      -18
+      26,
+      -26
      ],
      "fp": "Capacitor_SMD:C_1206_3216Metric",
      "mpn": "CL31A106KBHNNNE",
@@ -1926,31 +1938,134 @@
       "Manufacturer": "Samsung",
       "LCSC": "C13585"
      }
+    },
+    {
+     "ref": "C31",
+     "lib": "Device:C_Small",
+     "value": "100nF",
+     "at": [
+      -26,
+      -22
+     ],
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CC0603KRX7R9BB104",
+     "fields": {
+      "Manufacturer": "YAGEO",
+      "LCSC": "C14663"
+     },
+     "text": "left"
+    },
+    {
+     "ref": "C28",
+     "lib": "Device:C_Small",
+     "value": "22nF",
+     "at": [
+      16,
+      -6
+     ],
+     "fp": "Capacitor_SMD:C_0603_1608Metric",
+     "mpn": "CL10B223KB8NNNC",
+     "fields": {
+      "Manufacturer": "Samsung",
+      "LCSC": "C21122"
+     }
+    },
+    {
+     "ref": "C30",
+     "lib": "Device:C_Small",
+     "value": "4.7uF",
+     "at": [
+      24,
+      -14
+     ],
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05A475MP5NRNC",
+     "fields": {
+      "Manufacturer": "Samsung",
+      "LCSC": "C23733"
+     }
+    },
+    {
+     "ref": "R27",
+     "lib": "Device:R_Small_US",
+     "value": "10k",
+     "at": [
+      -24,
+      4
+     ],
+     "fp": "Resistor_SMD:R_0603_1608Metric",
+     "mpn": "0603WAF1002T5E",
+     "fields": {
+      "Manufacturer": "UNI-ROYAL",
+      "LCSC": "C25804"
+     },
+     "text": "left"
+    },
+    {
+     "ref": "R28",
+     "lib": "Device:R_Small_US",
+     "value": "1k",
+     "at": [
+      -20,
+      -10
+     ],
+     "fp": "Resistor_SMD:R_0603_1608Metric",
+     "mpn": "0603WAF1001T5E",
+     "fields": {
+      "Manufacturer": "UNI-ROYAL",
+      "LCSC": "C21190"
+     },
+     "rot": 90,
+     "text": "above"
+    },
+    {
+     "ref": "R19",
+     "lib": "Device:R_Small_US",
+     "value": "0.47",
+     "at": [
+      26,
+      14
+     ],
+     "fp": "Resistor_SMD:R_1206_3216Metric",
+     "mpn": "RTF06KR470FTG",
+     "fields": {
+      "Manufacturer": "Fenghua",
+      "LCSC": "C47119819"
+     }
+    },
+    {
+     "ref": "R26",
+     "lib": "Device:R_Small_US",
+     "value": "0.47",
+     "at": [
+      16,
+      16
+     ],
+     "fp": "Resistor_SMD:R_1206_3216Metric",
+     "mpn": "RTF06KR470FTG",
+     "fields": {
+      "Manufacturer": "Fenghua",
+      "LCSC": "C47119819"
+     }
     }
    ],
    "wires": [
     [
-     "U7.6",
-     "J5.1"
-    ],
-    [
-     "U7.8",
-     "J5.2"
-    ],
-    [
-     "U7.4",
-     [
-      14,
-      4
-     ],
-     "R19.1"
-    ],
-    [
-     "U7.5",
+     "U7.22",
      [
       0,
-      -20
+      -28
+     ]
+    ],
+    [
+     [
+      0,
+      -28
      ],
+     "C29.1"
+    ],
+    [
+     "C29.1",
      "C24.1"
     ],
     [
@@ -1958,15 +2073,147 @@
      "C25.1"
     ],
     [
+     "U7.6",
+     "C29.2"
+    ],
+    [
      "C24.2",
      "C25.2"
+    ],
+    [
+     "U7.15",
+     [
+      -2,
+      -24
+     ],
+     "C31.1"
+    ],
+    [
+     "U7.4",
+     "C28.1"
+    ],
+    [
+     "U7.5",
+     "C28.2"
+    ],
+    [
+     "U7.8",
+     [
+      24,
+      -16
+     ],
+     "C30.1"
+    ],
+    [
+     "U7.24",
+     [
+      26,
+      0
+     ],
+     [
+      26,
+      2
+     ],
+     "J5.1"
+    ],
+    [
+     "U7.21",
+     [
+      22,
+      2
+     ],
+     [
+      22,
+      4
+     ],
+     "J5.2"
+    ],
+    [
+     "U7.26",
+     "J5.3"
+    ],
+    [
+     "U7.1",
+     "J5.4"
+    ],
+    [
+     "U7.23",
+     "R19.1"
+    ],
+    [
+     "U7.27",
+     "R26.1"
+    ],
+    [
+     "U7.14",
+     [
+      -16,
+      -6
+     ]
+    ],
+    [
+     [
+      -16,
+      -6
+     ],
+     [
+      -28,
+      -6
+     ]
+    ],
+    [
+     "R28.2",
+     [
+      -16,
+      -10
+     ],
+     [
+      -16,
+      -6
+     ]
+    ],
+    [
+     "U7.13",
+     [
+      -14,
+      -10
+     ]
+    ],
+    [
+     "U7.2",
+     "R27.2"
+    ],
+    [
+     "R27.2",
+     [
+      -28,
+      6
+     ]
+    ],
+    [
+     "U7.3",
+     [
+      0,
+      22
+     ]
+    ],
+    [
+     "U7.25",
+     [
+      2,
+      22
+     ],
+     [
+      0,
+      22
+     ]
     ]
    ],
    "power": [
     {
      "at": [
       0,
-      -20
+      -28
      ],
      "net": "+12V"
     },
@@ -1975,25 +2222,86 @@
      "net": "GND"
     },
     {
-     "pin": "U7.1",
+     "pin": "C31.1",
+     "net": "+3V3"
+    },
+    {
+     "pin": "C31.2",
+     "net": "GND"
+    },
+    {
+     "pin": "C30.2",
      "net": "GND"
     },
     {
      "pin": "R19.2",
      "net": "GND"
+    },
+    {
+     "pin": "R26.2",
+     "net": "GND"
+    },
+    {
+     "pin": "R27.1",
+     "net": "+3V3"
+    },
+    {
+     "at": [
+      -14,
+      -10
+     ],
+     "net": "GND"
+    },
+    {
+     "at": [
+      0,
+      22
+     ],
+     "net": "GND"
     }
    ],
    "labels": [
     {
-     "pin": "U7.3",
-     "net": "M3_IN1"
+     "pin": "U7.16",
+     "net": "M3_STEP"
     },
     {
-     "pin": "U7.2",
-     "net": "M3_IN2"
+     "pin": "U7.19",
+     "net": "M3_DIR"
+    },
+    {
+     "at": [
+      -28,
+      -6
+     ],
+     "net": "TMC_RX",
+     "dir": "left"
+    },
+    {
+     "pin": "R28.1",
+     "net": "TMC_TX"
+    },
+    {
+     "at": [
+      -28,
+      6
+     ],
+     "net": "M3_EN",
+     "dir": "left"
+    },
+    {
+     "pin": "U7.11",
+     "net": "M3_DIAG"
     }
    ],
-   "nc": [],
+   "nc": [
+    "U7.9",
+    "U7.10",
+    "U7.7",
+    "U7.20",
+    "U7.12",
+    "U7.17"
+   ],
    "flags": []
   },
   {
@@ -2815,17 +3123,18 @@
    "nets": [
     "M1_*",
     "M2_*",
-    "M3_*"
+    "M3_*",
+    "TMC_*"
    ]
   }
  ],
  "notes": [
   "1. USB powers logic and sensors, 12 V powers only the motors.",
-  "2. Motor current limit = 64 kV / 68 k = 0.94 A.",
+  "2. Reel motor limit = 64 kV / 82 k = 0.78 A each. Stepper full scale = 0.47 A RMS (0.47 ohm sense).",
   "3. Sensors sit 13 mm apart (3.25 hole pitches) for quadrature.",
   "4. Q1 blocks a reversed plug; D1 clamps spikes. Use a 12 V supply only.",
   "5. VM_SENSE = 12 V x 10/110 = 1.09 V (about 8% less with the 100k ADC input).",
   "6. L1 dot (pin 1) goes to +1V1. Keep the regulator layout as in Raspberry Pi's RP2350 minimal board.",
-  "7. DRV8871 inputs pull down, so motors stay off until firmware runs."
+  "7. DRV8871 inputs pull down and R27 holds the stepper driver off, so motors stay off until firmware runs."
  ]
 }
