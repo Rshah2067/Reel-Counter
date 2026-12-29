@@ -13,7 +13,7 @@ ANSI_1252
   9
 $HANDSEED
   5
-5D
+5F
   9
 $INSUNITS
  70
@@ -807,13 +807,13 @@ AcDbEntity
 100
 AcDbCircle
  10
-0.0
+56.0
  20
-28.0
+83.37
  30
 0.0
  40
-10.0
+11.2
   0
 CIRCLE
   5
@@ -827,13 +827,13 @@ AcDbEntity
 100
 AcDbCircle
  10
--130.0
- 20
 0.0
+ 20
+28.0
  30
 0.0
  40
-4.0
+10.0
   0
 CIRCLE
   5
@@ -847,9 +847,9 @@ AcDbEntity
 100
 AcDbCircle
  10
-56.0
+-130.0
  20
-83.37
+0.0
  30
 0.0
  40
@@ -1127,9 +1127,9 @@ AcDbEntity
 100
 AcDbCircle
  10
-45.0
+43.0
  20
-104.0
+70.37
  30
 0.0
  40
@@ -1147,9 +1147,9 @@ AcDbEntity
 100
 AcDbCircle
  10
-47.5
+43.0
  20
-83.37
+96.37
  30
 0.0
  40
@@ -1167,9 +1167,9 @@ AcDbEntity
 100
 AcDbCircle
  10
-54.0
+45.0
  20
-104.0
+105.2
  30
 0.0
  40
@@ -1187,9 +1187,9 @@ AcDbEntity
 100
 AcDbCircle
  10
-64.5
+54.0
  20
-83.37
+105.2
  30
 0.0
  40
@@ -1198,6 +1198,46 @@ AcDbCircle
 CIRCLE
   5
 5A
+330
+20
+100
+AcDbEntity
+  8
+0
+100
+AcDbCircle
+ 10
+69.0
+ 20
+70.37
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+5B
+330
+20
+100
+AcDbEntity
+  8
+0
+100
+AcDbCircle
+ 10
+69.0
+ 20
+96.37
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+5C
 330
 20
 100
@@ -1217,7 +1257,7 @@ AcDbCircle
   0
 CIRCLE
   5
-5B
+5D
 330
 20
 100
@@ -1253,7 +1293,7 @@ AcDbDictionary
   3
 ACAD_GROUP
 350
-5C
+5E
   3
 ACAD_LAYOUT
 350
@@ -1265,7 +1305,7 @@ ACAD_PLOTSTYLENAME
   0
 DICTIONARY
   5
-5C
+5E
 102
 {ACAD_REACTORS
 330

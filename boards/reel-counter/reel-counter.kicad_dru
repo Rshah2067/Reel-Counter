@@ -1,0 +1,5 @@
+(version 1)
+# Small gaps at the core regulator, copied from Raspberry Pi's RP2350 minimal board. The fab's 4-layer limit is 0.09 mm.
+(rule "Core regulator"
+  (constraint clearance (min 0.1mm))
+  (condition "A.insideCourtyard('L1') || A.insideCourtyard('C5') || A.insideCourtyard('C27') || A.insideCourtyard('U1')"))

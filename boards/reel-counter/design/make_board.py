@@ -18,6 +18,7 @@ def g(n,k):return [x for x in n if isinstance(x,list) and x and x[0]==k]
 N=sx(open(NET).read())
 b=pn.CreateEmptyBoard() if hasattr(pn,'CreateEmptyBoard') else pn.BOARD()
 b.SetCopperLayerCount(4)
+b.SetLayerType(pn.In1_Cu,pn.LT_POWER);b.SetLayerType(pn.In2_Cu,pn.LT_POWER)
 b.SetLayerName(pn.In1_Cu,"GND.Cu");b.SetLayerName(pn.In2_Cu,"PWR.Cu")
 nets={};pinnet={}
 for n in g(g(N,'nets')[0],'net'):
@@ -64,9 +65,15 @@ u("R11",-.4,7.2,90);u("Y1",-1.0,11.2,0);u("C18",-4.7,12.05,0);u("C19",2.75,10.35
 pl("R7",60.2,39.3,90);pl("R8",58.4,39.3,90);pl("U2",58.4,46,90);pl("R5",54.9,50.4,90);pl("R6",62,50.4,90)
 pl("C3",65.6,55,270);pl("U3",69,55,0);pl("C4",72.4,53.6,270)
 # --- motors
-for i,x in enumerate((10,24,38)):
+for i,x in enumerate((9.5,22.5)):
     pl("U%d"%(5+i),x,31,270);pl("R%d"%(17+i),x-2,24.4,90)
     pl("C%d"%(20+2*i),x-2.6,37.1,270);pl("C%d"%(21+2*i),x-4.75,36.3,270);pl("J%d"%(3+i),x+1.2,42.6,0,True)
+# stepper driver: motor side of the chip faces its connector
+SX,SY=36.5,29.5
+def s(ref,x,y,rot=0,center=False):pl(ref,SX+x,SY+y,rot,center)
+s("U7",0,0,180);pl("J5",SX,42.6,0,True);s("R19",-2.2,7.2,270);s("R26",2.2,7.2,270)
+s("C24",-2.75,4.0,180);s("C25",-7.2,4.6,270);s("C28",4.6,-.25,90);s("C29",4.6,-3.4,90);s("C30",1.6,-4.6,180)
+s("C31",-4.5,-2.7,180);s("R27",6.3,-.25,90);s("R28",-1.0,-4.6,180)
 # --- 12 V input
 pl("F1",24.6,49.6);pl("Q1",31,49.6,180);pl("R1",28.6,53.2,0);pl("R2",32,53.2,180);pl("D1",36.5,52.4,270);pl("C1",43,51.1,270)
 pl("R3",46,37.2,180);pl("R4",46,34.8,0);pl("C2",46,32.6,0)
@@ -109,13 +116,13 @@ tr(AV,[(2.8,-3.45),(2.8,-3.6),(3.6,-4.4),(3.6,-4.93),rp("C26","1")],.15,f=R);tr(
 tr("GND",[rp("C26","2"),(4.2,-4.2),(3.85,-3.85)],.3,f=R);via("GND",3.85,-3.85,.5,.3,R)
 # 12 V input chain, wide
 nj,nq=net("J2","1"),net("F1","2")
-tr(nj,[pad("J2","1"),(14.3,49.6),pad("F1","1")],2.0);tr(nq,[pad("F1","2"),pad("Q1","3")],1.2)
+tr(nj,[pad("J2","1"),(20.6,48.3),(21.9,49.6),pad("F1","1")],2.0);tr(nq,[pad("F1","2"),pad("Q1","3")],1.2)
 S=pad("Q1","2")
 tr("+12V",[S,(33.4,S[1])],1.0);tr("+12V",[(33.4,S[1]),(35.2,S[1]+.2),pad("D1","1")],1.5);tr("+12V",[pad("D1","1"),(41.3,pad("D1","1")[1]),pad("C1","1")],1.5)
 for x in(37.9,38.9,39.9):
     via("+12V",x,48.6,.8,.4);tr("+12V",[(x,48.6),(x,pad("D1","1")[1])],.8)
 # motor supply: pin 5 to both capacitors, then down to the 12 V plane
-for i,x in enumerate((10,24,38)):
+for i,x in enumerate((9.5,22.5)):
     U,Ca,Cb="U%d"%(5+i),"C%d"%(20+2*i),"C%d"%(21+2*i)
     a,c,d=pad(U,"5"),pad(Ca,"1"),pad(Cb,"1")
     tr("+12V",[a,(a[0],c[1]),c],.6);tr("+12V",[c,(d[0],c[1]-.4),d],1.0)
@@ -125,7 +132,21 @@ for i,x in enumerate((10,24,38)):
     J="J%d"%(3+i)
     for up,jp in(("6","1"),("8","2")):
         a,c=pad(U,up),pad(J,jp);n=net(U,up)
-        tr(n,[a,(a[0],a[1]+1.0)],.6);tr(n,[(a[0],a[1]+1.0),(c[0],a[1]+1.0+abs(c[0]-a[0])),c],1.0)
+        tr(n,[a,(a[0],a[1]+1.25)],.6);tr(n,[(a[0],a[1]+1.25),(c[0],a[1]+1.25+abs(c[0]-a[0])),c],1.0)
+# stepper outputs, sense resistors and supply
+def T(x,y):return SX+x,SY+y
+for sg,o1,o2,br,rs,vs,j1,j2 in((-1,"24","21","23","R19","22","2","1"),(1,"26","1","27","R26","28","3","4")):
+    a=pad("U7",o1);c=pad("J5",j1);n=net("U7",o1)
+    tr(n,[a,T(sg*.5,4.7),T(sg*.56,5.2)],.25);tr(n,[T(sg*.56,5.2),T(sg*.56,10.2),(c[0],SY+10.2+abs(c[0]-SX-sg*.56)),c],.8)
+    a=pad("U7",o2);c=pad("J5",j2);n=net("U7",o2)
+    tr(n,[a,T(sg*3.6,1.5)],.25);tr(n,[T(sg*3.6,1.5),T(sg*4.65,2.55)],.5);tr(n,[T(sg*4.65,2.55),T(sg*4.65,10.6),(c[0],SY+10.6+4.65-3.75),c],.8)
+    a=pad("U7",br);c=pad(rs,"1");n=net("U7",br)
+    tr(n,[a,T(sg*1.0,4.4),T(sg*1.5,4.9),(SX+sg*1.7,c[1])],.25)
+    a=pad("U7",vs);tr("+12V",[a,T(sg*1.5,3.3),T(sg*1.95,3.75)],.25)
+    g2=pad(rs,"2")
+    for k in(-.7,0,.7):via("GND",g2[0]+k,g2[1],.6,.3)
+via("+12V",*T(2.2,4.0),.6,.3);tr("+12V",[T(1.95,3.75),T(2.2,4.0)],.4)
+tr("+12V",[T(-1.95,3.75),pad("C24","1")],.4);
 # --- planes
 def zone(net_,layers,pts,pri=0,name="",clr=.2,f=P,conn=None,minw=.2):
     z=pn.ZONE(b);ls=pn.LSET()
@@ -139,7 +160,7 @@ def zone(net_,layers,pts,pri=0,name="",clr=.2,f=P,conn=None,minw=.2):
 e=.5;full=[(e,e),(W-e,e),(W-e,H-e),(e,H-e)]
 zone("GND",[pn.In1_Cu],full,0,"GND plane")
 zone("+3V3",[pn.In2_Cu],full,0,"3V3 plane")
-zone("+12V",[pn.In2_Cu],[(e,33.2),(40.8,33.2),(40.8,36),(48,36),(48,38.4),(41.5,38.4),(41.5,56),(21,56),(21,46),(e,46)],1,"12V plane",clr=.3)
+zone("+12V",[pn.In2_Cu],[(e,32.4),(40.8,32.4),(40.8,36),(48,36),(48,38.4),(41.5,38.4),(41.5,56),(21,56),(21,46),(e,46)],1,"12V plane",clr=.3)
 b.SetFileName(OUT)
 pn.SaveBoard(OUT,b)
 # reports
