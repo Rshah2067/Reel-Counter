@@ -8,13 +8,6 @@ P=lambda x,y:V(mm(OX+x),mm(OY+y))
 F={f.GetReference():f for f in b.GetFootprints()}
 GND=b.FindNet("GND")
 HOLES=[(4,4),(76,4),(4,64),(76,64)]
-# the router's neck beside a USB pad is a hair too close
-for t in b.GetTracks():
-    if t.Type()==pn.PCB_TRACE_T and t.GetNetname() in("Net-(J1-CC1)","Net-(J1-CC2)") and t.GetLayer()==pn.F_Cu:t.SetWidth(mm(.15))
-for t in list(b.GetTracks()):   # these two ended up unused
-    if t.Type()==pn.PCB_VIA_T and t.GetNetname()=='+1V1' and abs(pn.ToMM(t.GetPosition().x)-OX-58.55)<.02:b.Delete(t)
-for t in list(b.GetTracks()):
-    if t.Type()==pn.PCB_TRACE_T and t.GetNetname()=='+1V1' and abs(pn.ToMM(t.GetStart().x)-OX-58.55)<.02 and abs(pn.ToMM(t.GetEnd().x)-OX-58.55)<.02:b.Delete(t)
 b.GetTitleBlock().SetTitle('Reel Counter Controller');b.GetTitleBlock().SetRevision('1');b.GetTitleBlock().SetDate('2026-12-29')
 def poly(z,pts):
     o=z.Outline();o.NewOutline()
@@ -49,7 +42,7 @@ def near(p,x,y):
     q=bbs[k];return q[0]<x<q[2] and q[1]<y<q[3]
 n=0
 def free(x,y):
-    if any(math.hypot(x-a,y-c)<4.4 for a,c in HOLES) or 54<x<59.4 and 29<y<36.2 or 54<x<63 and y>58.5:return False
+    if any(math.hypot(x-a,y-c)<4.4 for a,c in HOLES) or 54<x<59.4 and 29<y<36.2 or 54<x<63 and y>52.5 or 57.4<x<61 and y>40:return False
     q=P(x,y)
     if any(o.Contains(q) or o.Collide(q,mm(.5)) for o in pour):return False
     for i,m in obs:

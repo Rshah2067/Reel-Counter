@@ -60,9 +60,9 @@ blk("USB-C","orange",[
  p("J1",'usb',[0,0],"Connector:USB_C_Receptacle_USB2.0_16P"),p("R6",'5k1',[26,-2]),p("R5",'5k1',[34,-2]),
  p("U2",'esd',[60,-2],"Power_Protection:USBLC6-2SC6"),p("R7",'27',[82,-6],rot=90,text="above"),p("R8",'27',[82,4],rot=90,text="below")],
  [["J1.A5",[34,-8],"R5.1"],["J1.B5",[26,-6],"R6.1"],["J1.A7",[16,-2],[16,0],"J1.B7"],["J1.A6",[16,2],[16,4],"J1.B6"],
-  ["U2.6",[76,-2],[76,-6],"R7.1"],["U2.4",[76,0],[76,4],"R8.1"],["J1.SH",[-6,20],[0,20]],["J1.A1",[0,20]]],
+  ["J1.SH",[-6,20],[0,20]],["J1.A1",[0,20]]],
  [("J1.A4","VBUS"),("R5.2",G),("R6.2",G),("U2.5","VBUS"),("U2.2",G),([0,20],G)],
- [([16,-2],"USB_CN_N",{"dir":"right"}) if 0 else ([16,0],"USB_CN_N",{"dir":"right"}),([16,4],"USB_CN_P",{"dir":"right"}),("U2.1","USB_CN_P"),("U2.3","USB_CN_N"),("R7.2","USB_DP"),("R8.2","USB_DM")],
+ [([16,-2],"USB_CN_N",{"dir":"right"}) if 0 else ([16,0],"USB_CN_N",{"dir":"right"}),([16,4],"USB_CN_P",{"dir":"right"}),("U2.6","USB_CN_P"),("U2.4","USB_CN_N"),("U2.1","USB_PR_P"),("U2.3","USB_PR_N"),("R7.1","USB_PR_P"),("R8.1","USB_PR_N"),("R7.2","USB_DP"),("R8.2","USB_DM")],
  ["J1.A8","J1.B8"])
 # LDO
 blk("3.3 V SUPPLY","red",[p("U3",'ldo',[0,0],"Regulator_Linear:AP2112K-3.3",text="above"),p("C3",'10u',[-18,2],text="left"),p("C4",'10u',[16,2])],
