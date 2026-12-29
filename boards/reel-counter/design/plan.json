@@ -141,16 +141,16 @@
     {
      "ref": "R4",
      "lib": "Device:R_Small_US",
-     "value": "22k",
+     "value": "10k",
      "at": [
       70,
       10
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF2202T5E",
+     "mpn": "0603WAF1002T5E",
      "fields": {
       "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C31850"
+      "LCSC": "C25804"
      }
     },
     {

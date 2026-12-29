@@ -5,7 +5,7 @@ R="Resistor_SMD:R_0603_1608Metric";C="Capacitor_SMD:C_0603_1608Metric"
 P={ # value key: (value, footprint, mpn, manufacturer, stock code)
 '10k':("10k",R,"0603WAF1002T5E","UNI-ROYAL","C25804"),'1k':("1k",R,"0603WAF1001T5E","UNI-ROYAL","C21190"),
 '27':("27",R,"0603WAF270JT5E","UNI-ROYAL","C25190"),'5k1':("5.1k",R,"0603WAF5101T5E","UNI-ROYAL","C23186"),
-'100k':("100k",R,"0603WAF1003T5E","UNI-ROYAL","C25803"),'22k':("22k",R,"0603WAF2202T5E","UNI-ROYAL","C31850"),
+'100k':("100k",R,"0603WAF1003T5E","UNI-ROYAL","C25803"),
 '220':("220",R,"0603WAF2200T5E","UNI-ROYAL","C22962"),'68k':("68k",R,"0603WAF6802T5E","UNI-ROYAL","C23231"),
 '100n':("100nF",C,"CC0603KRX7R9BB104","YAGEO","C14663"),'1u':("1uF 50V",C,"CL10A105KB8NNNC","Samsung","C15849"),
 '15p':("15pF",C,"CL10C150JB8NNNC","Samsung","C1644"),
@@ -47,7 +47,7 @@ blk("12 V MOTOR INPUT","red",[
  p("J2",'jack',[0,0],"Connector:Barrel_Jack_Switch",text="above"),p("F1",'fuse',[14,-2],"Device:Polyfuse_Small",rot=90),
  p("Q1",'pfet',[26,0],"Transistor_FET:AO3401A",rot=90,text="above"),p("R1",'100k',[26,10],text="left"),p("R2",'68k',[34,2]),
  p("D1",'tvs',[44,2],"Device:D_Zener_Small",rot=270,text="right"),p("C1",'100u',[56,2],"Device:C_Polarized_Small",text="right"),
- p("R3",'100k',[70,2]),p("R4",'22k',[70,10]),p("C2",'100n',[78,10])],
+ p("R3",'100k',[70,2]),p("R4",'10k',[70,10]),p("C2",'100n',[78,10])],
  [["J2.1","F1.1"],["F1.2","Q1.3"],["Q1.1",[26,4],"R1.1"],["R2.2",[34,6],[26,6]],["Q1.2",[34,-2],"R2.1"],[[34,-2],[44,-2],"D1.1"],[[44,-2],[56,-2],"C1.1"],[[56,-2],[70,-2],"R3.1"],
   ["R3.2","R4.1"],[[70,6],[78,6],"C2.1"],[[78,6],[82,6]],["J2.3",[10,0],[10,2]],["J2.2",[10,2]],[[10,2],[10,6]]],
  [([50,-2],"+12V"),("R1.2",G),("D1.2",G),("C1.2",G),("R4.2",G),("C2.2",G),([10,6],G)],[([82,6],"VM_SENSE",{"dir":"right"})],flags=[[62,-2]])
