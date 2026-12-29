@@ -26,7 +26,7 @@ items=[]
 for f in b.GetFootprints():
     for p in f.Pads():
         if p.GetAttribute()==pn.PAD_ATTRIB_NPTH:
-            items.append([-1,3,3,p.GetDrillSize().x/2e6,[pn.VECTOR2I(p.GetPosition().x,p.GetPosition().y)],p]);continue
+            items.append([-1,3,3,3.35 if p.GetDrillSize().x>3e6 else p.GetDrillSize().x/2e6,[pn.VECTOR2I(p.GetPosition().x,p.GetPosition().y)],p]);continue
         ly=3 if p.GetAttribute()==pn.PAD_ATTRIB_PTH else (1 if p.GetLayerSet().Contains(pn.F_Cu) else 0)|(2 if p.GetLayerSet().Contains(pn.B_Cu) else 0)
         if not ly:continue
         poly=pn.SHAPE_POLY_SET();p.TransformShapeToPolygon(poly,pn.F_Cu if ly&1 else pn.B_Cu,0,mm(.005),pn.ERROR_OUTSIDE);o=poly.Outline(0)
