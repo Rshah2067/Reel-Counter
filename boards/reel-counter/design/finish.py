@@ -8,6 +8,9 @@ P=lambda x,y:V(mm(OX+x),mm(OY+y))
 F={f.GetReference():f for f in b.GetFootprints()}
 GND=b.FindNet("GND")
 HOLES=[(4,4),(76,4),(4,64),(76,64)]
+at=lambda v:58.4<pn.ToMM(v.x)-OX<58.6 and 32<pn.ToMM(v.y)-OY<33.2
+for t in list(b.GetTracks()):   # two regulator vias the router did not need
+    if t.GetNetname()=='+1V1' and (at(t.GetStart()) or at(t.GetEnd())):b.Delete(t)
 b.GetTitleBlock().SetTitle('Reel Counter Controller');b.GetTitleBlock().SetRevision('1');b.GetTitleBlock().SetDate('2026-12-29')
 def poly(z,pts):
     o=z.Outline();o.NewOutline()
