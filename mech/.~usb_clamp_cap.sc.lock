@@ -1,0 +1,10 @@
+{
+  "host": "gauss-server",
+  "user": "gauss",
+  "app": "0.76.0",
+  "pid": 16227,
+  "opened": 1798578616,
+  "refreshed": 1798579015,
+  "process_started": 1798575403,
+  "process_exe": "solidcraft"
+}
