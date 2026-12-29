@@ -42,7 +42,7 @@ G="GND"
 # 12 V input
 blk("12 V MOTOR INPUT","red",[
  p("J2",'jack',[0,0],"Connector:Barrel_Jack_Switch",text="above"),p("F1",'fuse',[14,-2],"Device:Polyfuse_Small",rot=90),
- p("Q1",'pfet',[26,0],"Transistor_FET:AO3401A",rot=90,text="above"),p("R1",'100k',[26,10],text="left"),p("R2",'100k',[34,2]),
+ p("Q1",'pfet',[26,0],"Transistor_FET:AO3401A",rot=90,text="above"),p("R1",'100k',[26,10],text="left"),p("R2",'68k',[34,2]),
  p("D1",'tvs',[44,2],"Device:D_Zener_Small",rot=270,text="right"),p("C1",'100u',[56,2],"Device:C_Polarized_Small",text="right"),
  p("R3",'100k',[70,2]),p("R4",'22k',[70,10]),p("C2",'100n',[78,10])],
  [["J2.1","F1.1"],["F1.2","Q1.3"],["Q1.1",[26,4],"R1.1"],["R2.2",[34,6],[26,6]],["Q1.2",[34,-2],"R2.1"],[[34,-2],[44,-2],"D1.1"],[[44,-2],[56,-2],"C1.1"],[[56,-2],[70,-2],"R3.1"],
@@ -58,7 +58,7 @@ blk("USB-C","orange",[
  [([16,-2],"USB_CN_N",{"dir":"right"}) if 0 else ([16,0],"USB_CN_N",{"dir":"right"}),([16,4],"USB_CN_P",{"dir":"right"}),("U2.1","USB_CN_P"),("U2.3","USB_CN_N"),("R7.2","USB_DP"),("R8.2","USB_DM")],
  ["J1.A8","J1.B8"])
 # LDO
-blk("3.3 V SUPPLY","red",[p("U3",'ldo',[0,0],"Regulator_Linear:AP2112K-3.3"),p("C3",'10u',[-18,2],text="left"),p("C4",'10u',[16,2])],
+blk("3.3 V SUPPLY","red",[p("U3",'ldo',[0,0],"Regulator_Linear:AP2112K-3.3",text="above"),p("C3",'10u',[-18,2],text="left"),p("C4",'10u',[16,2])],
  [["C3.1",[-18,-2],"U3.1"],[[-10,-2],[-10,0],"U3.3"],["U3.5",[16,-2],"C4.1"],["C3.2",[-18,8]],["U3.2",[0,8],[-18,8]],["C4.2",[16,8],[0,8]]],
  [([-18,-2],"VBUS"),([16,-2],"+3V3"),([0,8],G)],flags=[[-10,-2],[-10,8]])
 # MCU
@@ -72,9 +72,9 @@ blk("RP2040 MICROCONTROLLER","blue",[p("U1",'rp',[0,0],"MCU_RaspberryPi:RP2040")
  [("U1.%d"%k,v) for k,v in gp.items()],["U1.%d"%k for k in (2,3,13,14,15,16,17,27,28,29,30,31,32,34,35,36)])
 # decoupling
 cs=[("C5",'10u')]+[("C%d"%i,'100n') for i in range(6,13)]+[("C13",'1u')]
-parts=[p(r,k,[10*i,0]) for i,(r,k) in enumerate(cs)];n=len(cs)
-c2=[("C14",'1u'),("C15",'100n'),("C16",'100n')];x0=10*n+6
-parts+=[p(r,k,[x0+10*i,0]) for i,(r,k) in enumerate(c2)]
+parts=[p(r,k,[12*i,0]) for i,(r,k) in enumerate(cs)];n=len(cs)
+c2=[("C14",'1u'),("C15",'100n'),("C16",'100n')];x0=12*n+6
+parts+=[p(r,k,[x0+12*i,0]) for i,(r,k) in enumerate(c2)]
 w=[]
 for g in (cs,c2):
     for a,b in zip(g,g[1:]): w+=[[a[0]+".1",b[0]+".1"],[a[0]+".2",b[0]+".2"]]
@@ -96,12 +96,12 @@ for u,rl,rp,s in [("U8","R20","R22","A"),("U9","R21","R23","B")]:
      [[rl+".2",u+".1"],[u+".3",[18,2],rp+".2"],[[18,2],[22,2]],[u+".4",[10,-2],[10,6]]],
      [(rl+".1","VBUS",{"stub":2}),(u+".2",G),(rp+".1","+3V3"),([10,6],G)],[([22,2],"SNS_"+s,{"dir":"right"})])
 blk("POCKET SENSOR HEAD","teal",[p("J6",'xh4',[20,0],"Connector_Generic:Conn_01x04","POCKET HEAD",text="below"),p("R24",'220',[10,-2],rot=90,text="above"),p("R25",'10k',[-2,-2],text="left")],
- [["R24.2","J6.1"],["J6.2",[-2,0],"R25.2"],[[-2,0],[-6,0]],["J6.3",[12,2],[12,4],"J6.4"],[[12,4],[12,6]]],
- [([4,-2],"VBUS"),("R25.1","+3V3"),([12,6],G)],[([-6,0],"SNS_POCKET",{"dir":"left"})])
+ [["R24.2","J6.1"],["J6.2",[-2,0],"R25.2"],[[-2,0],[-12,0]],["J6.3",[12,2],[12,4],"J6.4"],[[12,4],[12,6]]],
+ [([4,-2],"VBUS"),("R25.1","+3V3"),([12,6],G)],[([-12,0],"SNS_POCKET",{"dir":"left"})])
 B[-1]["wires"].append([[4,-2],"R24.1"])
-blk("BAG SCANNER PORT (OPTIONAL)","teal",[p("J7",'xh4',[20,0],"Connector_Generic:Conn_01x04","SCANNER",text="below"),p("R15",'1k',[4,4],rot=90,text="below")],
- [["R15.2","J7.4"],["J7.1",[12,-2],[12,-6]],["J7.2",[8,0]],["J7.3",[0,2]]],[([12,-6],"VBUS"),([8,0],G)],
- [("R15.1","SCAN_RX"),([0,2],"SCAN_TX",{"dir":"left"}),([10,4],"SCAN_RX_IN",{"dir":"bottom"})])
+blk("BAG SCANNER PORT (OPTIONAL)","teal",[p("J7",'xh4',[20,0],"Connector_Generic:Conn_01x04","SCANNER",text="below"),p("R15",'1k',[4,2],rot=90,text="below")],
+ [["R15.2","J7.3"],["J7.1",[12,-2]],["J7.2",[0,0]],["J7.4",[14,4],[14,6]]],[([12,-2],"VBUS"),([14,6],G)],
+ [("R15.1","SCAN_RX"),([0,0],"SCAN_TX",{"dir":"left"})])
 # buttons + LEDs + test points
 S="Switch:SW_Push"
 blk("BUTTONS, LEDS, DEBUG","brown",[p("R10",'1k',[-12,0],rot=90,text="above"),p("SW1",'sw',[0,0],S,"BOOTSEL",text="above"),
@@ -113,5 +113,5 @@ blk("BUTTONS, LEDS, DEBUG","brown",[p("R10",'1k',[-12,0],rot=90,text="above"),p(
  [("R10.1","QSPI_SS"),([-14,14],"RUN",{"dir":"left"}),("SW3.1","BTN_START"),("R14.1","LED_STAT"),([28,28],"SWCLK",{"dir":"right"}),([42,28],"SWDIO",{"dir":"right"})])
 plan=dict(paper="A2",title="Reel Counter Controller",rev="A",comments=["RP2040, two sprocket-hole sensors, three brushed motor drivers, USB-C"],blocks=B,
  netclasses=[dict(name="Motor 12V",color="red",nets=["+12V"]),dict(name="USB 5V",color="orange",nets=["VBUS"]),dict(name="3V3",color="magenta",nets=["+3V3"]),dict(name="USB data",color="green",nets=["USB_*"]),dict(name="Flash",color="purple",nets=["QSPI_*"]),dict(name="Sensors",color="teal",nets=["SNS_*"]),dict(name="Motor control",color="blue",nets=["M1_*","M2_*","M3_*"])],
- notes=["1. USB powers logic and sensors, 12 V powers only the motors.","2. Motor current limit = 64 kV / 68 k = 0.94 A.","3. Sensors sit 13 mm apart (3.25 hole pitches) for quadrature.","4. Q1 blocks a reversed 12 V plug.","5. VM_SENSE = 12 V x 22/122 = 2.16 V.","6. DRV8871 inputs pull down, so motors stay off until firmware runs."])
+ notes=["1. USB powers logic and sensors, 12 V powers only the motors.","2. Motor current limit = 64 kV / 68 k = 0.94 A.","3. Sensors sit 13 mm apart (3.25 hole pitches) for quadrature.","4. Q1 blocks a reversed plug; D1 clamps spikes. Use a 12 V supply only.","5. VM_SENSE = 12 V x 22/122 = 2.16 V.","6. DRV8871 inputs pull down, so motors stay off until firmware runs."])
 json.dump(plan,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"plan.json"),"w"),indent=1)

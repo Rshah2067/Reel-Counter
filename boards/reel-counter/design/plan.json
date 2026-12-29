@@ -78,16 +78,16 @@
     {
      "ref": "R2",
      "lib": "Device:R_Small_US",
-     "value": "100k",
+     "value": "68k",
      "at": [
       34,
       2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1003T5E",
+     "mpn": "0603WAF6802T5E",
      "fields": {
       "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C25803"
+      "LCSC": "C23231"
      }
     },
     {
@@ -615,7 +615,8 @@
      "fields": {
       "Manufacturer": "Diodes Incorporated",
       "LCSC": "C51118"
-     }
+     },
+     "text": "above"
     },
     {
      "ref": "C3",
@@ -1102,7 +1103,7 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      10,
+      12,
       0
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
@@ -1117,7 +1118,7 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      20,
+      24,
       0
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
@@ -1132,7 +1133,7 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      30,
+      36,
       0
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
@@ -1147,7 +1148,7 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      40,
+      48,
       0
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
@@ -1162,7 +1163,7 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      50,
+      60,
       0
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
@@ -1177,7 +1178,7 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      60,
+      72,
       0
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
@@ -1192,7 +1193,7 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      70,
+      84,
       0
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
@@ -1207,7 +1208,7 @@
      "lib": "Device:C_Small",
      "value": "1uF 50V",
      "at": [
-      80,
+      96,
       0
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
@@ -1222,7 +1223,7 @@
      "lib": "Device:C_Small",
      "value": "1uF 50V",
      "at": [
-      96,
+      114,
       0
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
@@ -1237,7 +1238,7 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      106,
+      126,
       0
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
@@ -1252,7 +1253,7 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      116,
+      138,
       0
      ],
      "fp": "Capacitor_SMD:C_0603_1608Metric",
@@ -2270,7 +2271,7 @@
       0
      ],
      [
-      -6,
+      -12,
       0
      ]
     ],
@@ -2327,7 +2328,7 @@
    "labels": [
     {
      "at": [
-      -6,
+      -12,
       0
      ],
      "net": "SNS_POCKET",
@@ -2363,7 +2364,7 @@
      "value": "1k",
      "at": [
       4,
-      4
+      2
      ],
      "fp": "Resistor_SMD:R_0603_1608Metric",
      "mpn": "0603WAF1001T5E",
@@ -2378,31 +2379,31 @@
    "wires": [
     [
      "R15.2",
-     "J7.4"
+     "J7.3"
     ],
     [
      "J7.1",
      [
       12,
       -2
-     ],
-     [
-      12,
-      -6
      ]
     ],
     [
      "J7.2",
      [
-      8,
+      0,
       0
      ]
     ],
     [
-     "J7.3",
+     "J7.4",
      [
-      0,
-      2
+      14,
+      4
+     ],
+     [
+      14,
+      6
      ]
     ]
    ],
@@ -2410,14 +2411,14 @@
     {
      "at": [
       12,
-      -6
+      -2
      ],
      "net": "VBUS"
     },
     {
      "at": [
-      8,
-      0
+      14,
+      6
      ],
      "net": "GND"
     }
@@ -2430,18 +2431,10 @@
     {
      "at": [
       0,
-      2
+      0
      ],
      "net": "SCAN_TX",
      "dir": "left"
-    },
-    {
-     "at": [
-      10,
-      4
-     ],
-     "net": "SCAN_RX_IN",
-     "dir": "bottom"
     }
    ],
    "nc": [],
@@ -2793,7 +2786,7 @@
   "1. USB powers logic and sensors, 12 V powers only the motors.",
   "2. Motor current limit = 64 kV / 68 k = 0.94 A.",
   "3. Sensors sit 13 mm apart (3.25 hole pitches) for quadrature.",
-  "4. Q1 blocks a reversed 12 V plug.",
+  "4. Q1 blocks a reversed plug; D1 clamps spikes. Use a 12 V supply only.",
   "5. VM_SENSE = 12 V x 22/122 = 2.16 V.",
   "6. DRV8871 inputs pull down, so motors stay off until firmware runs."
  ]
