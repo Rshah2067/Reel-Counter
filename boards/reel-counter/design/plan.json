@@ -3,7 +3,7 @@
  "title": "Reel Counter Controller",
  "rev": "A",
  "comments": [
-  "RP2040, two sprocket-hole sensors, three brushed motor drivers, USB-C"
+  "RP2354A, two sprocket-hole sensors, three brushed motor drivers, USB-C"
  ],
  "blocks": [
   {
@@ -745,22 +745,22 @@
    ]
   },
   {
-   "title": "RP2040 MICROCONTROLLER",
+   "title": "RP2354A MICROCONTROLLER (2 MB FLASH INSIDE)",
    "color": "blue",
    "parts": [
     {
      "ref": "U1",
-     "lib": "MCU_RaspberryPi:RP2040",
-     "value": "RP2040",
+     "lib": "MCU_RaspberryPi:RP2354A",
+     "value": "RP2354A",
      "at": [
       0,
       0
      ],
-     "fp": "Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm",
-     "mpn": "RP2040",
+     "fp": "Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_ThermalVias",
+     "mpn": "RP2354A",
      "fields": {
       "Manufacturer": "Raspberry Pi",
-      "LCSC": "C2040"
+      "LCSC": "C41378174"
      }
     },
     {
@@ -830,11 +830,75 @@
      },
      "rot": 90,
      "text": "below"
+    },
+    {
+     "ref": "R16",
+     "lib": "Device:R_Small_US",
+     "value": "33",
+     "at": [
+      -36,
+      -44
+     ],
+     "fp": "Resistor_SMD:R_0603_1608Metric",
+     "mpn": "0603WAF330JT5E",
+     "fields": {
+      "Manufacturer": "UNI-ROYAL",
+      "LCSC": "C23140"
+     },
+     "rot": 90,
+     "text": "above"
+    },
+    {
+     "ref": "C26",
+     "lib": "Device:C_Small",
+     "value": "4.7uF",
+     "at": [
+      -26,
+      -42
+     ],
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05A475MP5NRNC",
+     "fields": {
+      "Manufacturer": "Samsung",
+      "LCSC": "C23733"
+     }
+    },
+    {
+     "ref": "L1",
+     "lib": "Device:L_Small",
+     "value": "3.3uH",
+     "at": [
+      10,
+      -44
+     ],
+     "fp": "Inductor_SMD:L_0806_2016Metric",
+     "mpn": "AOTA-B201610S3R3-101-T",
+     "fields": {
+      "Manufacturer": "Abracon",
+      "LCSC": "C42411119"
+     },
+     "rot": 90,
+     "text": "above"
+    },
+    {
+     "ref": "C27",
+     "lib": "Device:C_Small",
+     "value": "4.7uF",
+     "at": [
+      26,
+      -42
+     ],
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05A475MP5NRNC",
+     "fields": {
+      "Manufacturer": "Samsung",
+      "LCSC": "C23733"
+     }
     }
    ],
    "wires": [
     [
-     "U1.20",
+     "U1.21",
      [
       -34,
       12
@@ -849,7 +913,7 @@
      ]
     ],
     [
-     "U1.21",
+     "U1.22",
      "R11.2"
     ],
     [
@@ -887,7 +951,7 @@
      ]
     ],
     [
-     "U1.48",
+     "U1.53",
      [
       -10,
       -38
@@ -896,12 +960,19 @@
       2,
       -38
      ],
-     "U1.44"
+     "U1.49"
     ],
     [
-     "U1.43",
+     "U1.44",
      [
       -8,
+      -38
+     ]
+    ],
+    [
+     "U1.54",
+     [
+      -4,
       -38
      ]
     ],
@@ -913,16 +984,99 @@
      ]
     ],
     [
-     "U1.45",
+     "R16.2",
      [
-      6,
+      -26,
+      -44
+     ],
+     "C26.1"
+    ],
+    [
+     [
+      -26,
+      -44
+     ],
+     [
+      -14,
+      -44
+     ],
+     "U1.46"
+    ],
+    [
+     "U1.48",
+     [
+      4,
+      -44
+     ],
+     "L1.1"
+    ],
+    [
+     "L1.2",
+     [
+      16,
+      -44
+     ]
+    ],
+    [
+     [
+      16,
+      -44
+     ],
+     [
+      26,
+      -44
+     ],
+     "C27.1"
+    ],
+    [
+     [
+      16,
+      -44
+     ],
+     [
+      16,
       -38
      ],
      [
       10,
       -38
+     ]
+    ],
+    [
+     [
+      10,
+      -38
      ],
-     "U1.23"
+     [
+      6,
+      -38
+     ],
+     "U1.50"
+    ],
+    [
+     "U1.6",
+     [
+      10,
+      -38
+     ]
+    ],
+    [
+     "U1.47",
+     [
+      -2,
+      38
+     ],
+     [
+      0,
+      38
+     ]
+    ],
+    [
+     "U1.61",
+     [
+      0,
+      38
+     ]
     ]
    ],
    "power": [
@@ -941,20 +1095,30 @@
      "net": "+3V3"
     },
     {
+     "pin": "R16.1",
+     "net": "+3V3"
+    },
+    {
+     "pin": "C26.2",
+     "net": "GND"
+    },
+    {
+     "pin": "C27.2",
+     "net": "GND"
+    },
+    {
      "at": [
-      8,
-      -38
+      16,
+      -44
      ],
      "net": "+1V1"
     },
     {
-     "pin": "U1.57",
+     "at": [
+      0,
+      38
+     ],
      "net": "GND"
-    },
-    {
-     "pin": "U1.19",
-     "net": "GND",
-     "stub": 10
     }
    ],
    "labels": [
@@ -967,31 +1131,31 @@
      "net": "M1_IN2"
     },
     {
-     "pin": "U1.6",
+     "pin": "U1.7",
      "net": "M2_IN1"
     },
     {
-     "pin": "U1.7",
+     "pin": "U1.8",
      "net": "M2_IN2"
     },
     {
-     "pin": "U1.8",
+     "pin": "U1.9",
      "net": "M3_IN1"
     },
     {
-     "pin": "U1.9",
+     "pin": "U1.10",
      "net": "M3_IN2"
     },
     {
-     "pin": "U1.11",
+     "pin": "U1.12",
      "net": "SCAN_TX"
     },
     {
-     "pin": "U1.12",
+     "pin": "U1.13",
      "net": "SCAN_RX"
     },
     {
-     "pin": "U1.18",
+     "pin": "U1.19",
      "net": "BTN_START"
     },
     {
@@ -999,19 +1163,19 @@
      "net": "LED_STAT"
     },
     {
-     "pin": "U1.38",
+     "pin": "U1.40",
      "net": "SNS_A"
     },
     {
-     "pin": "U1.39",
+     "pin": "U1.41",
      "net": "SNS_B"
     },
     {
-     "pin": "U1.40",
+     "pin": "U1.42",
      "net": "SNS_POCKET"
     },
     {
-     "pin": "U1.41",
+     "pin": "U1.43",
      "net": "VM_SENSE"
     },
     {
@@ -1019,36 +1183,16 @@
      "net": "RUN"
     },
     {
-     "pin": "U1.46",
+     "pin": "U1.51",
      "net": "USB_DM"
     },
     {
-     "pin": "U1.47",
+     "pin": "U1.52",
      "net": "USB_DP"
     },
     {
-     "pin": "U1.56",
+     "pin": "U1.60",
      "net": "QSPI_SS"
-    },
-    {
-     "pin": "U1.52",
-     "net": "QSPI_SCLK"
-    },
-    {
-     "pin": "U1.53",
-     "net": "QSPI_SD0"
-    },
-    {
-     "pin": "U1.55",
-     "net": "QSPI_SD1"
-    },
-    {
-     "pin": "U1.54",
-     "net": "QSPI_SD2"
-    },
-    {
-     "pin": "U1.51",
-     "net": "QSPI_SD3"
     },
     {
      "pin": "U1.24",
@@ -1062,40 +1206,54 @@
    "nc": [
     "U1.2",
     "U1.3",
-    "U1.13",
     "U1.14",
     "U1.15",
     "U1.16",
     "U1.17",
+    "U1.18",
     "U1.27",
     "U1.28",
     "U1.29",
-    "U1.30",
     "U1.31",
     "U1.32",
+    "U1.33",
     "U1.34",
     "U1.35",
-    "U1.36"
+    "U1.36",
+    "U1.55",
+    "U1.56",
+    "U1.57",
+    "U1.58",
+    "U1.59"
    ],
-   "flags": []
+   "flags": [
+    [
+     22,
+     -44
+    ],
+    [
+     -20,
+     -44
+    ]
+   ]
   },
   {
-   "title": "RP2040 DECOUPLING",
+   "title": "RP2354A DECOUPLING",
    "color": "blue",
    "parts": [
     {
      "ref": "C5",
      "lib": "Device:C_Small",
-     "value": "10uF 25V",
+     "value": "4.7uF",
      "at": [
       0,
       0
      ],
-     "fp": "Capacitor_SMD:C_0805_2012Metric",
-     "mpn": "CL21A106KAYNNNE",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05A475MP5NRNC",
      "fields": {
       "Manufacturer": "Samsung",
-      "LCSC": "C15850"
+      "LCSC": "C23733"
      }
     },
     {
@@ -1103,14 +1261,14 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      12,
+      10,
       0
      ],
-     "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CC0603KRX7R9BB104",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05B104KO5NNNC",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "Samsung",
+      "LCSC": "C1525"
      }
     },
     {
@@ -1118,14 +1276,14 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      24,
+      20,
       0
      ],
-     "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CC0603KRX7R9BB104",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05B104KO5NNNC",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "Samsung",
+      "LCSC": "C1525"
      }
     },
     {
@@ -1133,14 +1291,14 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      36,
+      30,
       0
      ],
-     "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CC0603KRX7R9BB104",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05B104KO5NNNC",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "Samsung",
+      "LCSC": "C1525"
      }
     },
     {
@@ -1148,14 +1306,14 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      48,
+      40,
       0
      ],
-     "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CC0603KRX7R9BB104",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05B104KO5NNNC",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "Samsung",
+      "LCSC": "C1525"
      }
     },
     {
@@ -1163,14 +1321,14 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      60,
+      50,
       0
      ],
-     "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CC0603KRX7R9BB104",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05B104KO5NNNC",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "Samsung",
+      "LCSC": "C1525"
      }
     },
     {
@@ -1178,14 +1336,14 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      72,
+      60,
       0
      ],
-     "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CC0603KRX7R9BB104",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05B104KO5NNNC",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "Samsung",
+      "LCSC": "C1525"
      }
     },
     {
@@ -1193,44 +1351,59 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      84,
+      70,
       0
      ],
-     "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CC0603KRX7R9BB104",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05B104KO5NNNC",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "Samsung",
+      "LCSC": "C1525"
      }
     },
     {
      "ref": "C13",
      "lib": "Device:C_Small",
-     "value": "1uF 50V",
+     "value": "100nF",
      "at": [
-      96,
+      80,
       0
      ],
-     "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CL10A105KB8NNNC",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05B104KO5NNNC",
      "fields": {
       "Manufacturer": "Samsung",
-      "LCSC": "C15849"
+      "LCSC": "C1525"
+     }
+    },
+    {
+     "ref": "C17",
+     "lib": "Device:C_Small",
+     "value": "100nF",
+     "at": [
+      90,
+      0
+     ],
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05B104KO5NNNC",
+     "fields": {
+      "Manufacturer": "Samsung",
+      "LCSC": "C1525"
      }
     },
     {
      "ref": "C14",
      "lib": "Device:C_Small",
-     "value": "1uF 50V",
+     "value": "100nF",
      "at": [
-      114,
+      106,
       0
      ],
-     "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CL10A105KB8NNNC",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05B104KO5NNNC",
      "fields": {
       "Manufacturer": "Samsung",
-      "LCSC": "C15849"
+      "LCSC": "C1525"
      }
     },
     {
@@ -1238,14 +1411,14 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      126,
+      116,
       0
      ],
-     "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CC0603KRX7R9BB104",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05B104KO5NNNC",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "Samsung",
+      "LCSC": "C1525"
      }
     },
     {
@@ -1253,14 +1426,14 @@
      "lib": "Device:C_Small",
      "value": "100nF",
      "at": [
-      138,
+      126,
       0
      ],
-     "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CC0603KRX7R9BB104",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05B104KO5NNNC",
      "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
+      "Manufacturer": "Samsung",
+      "LCSC": "C1525"
      }
     }
    ],
@@ -1330,6 +1503,14 @@
      "C13.2"
     ],
     [
+     "C13.1",
+     "C17.1"
+    ],
+    [
+     "C13.2",
+     "C17.2"
+    ],
+    [
      "C14.1",
      "C15.1"
     ],
@@ -1365,143 +1546,6 @@
     }
    ],
    "labels": [],
-   "nc": [],
-   "flags": []
-  },
-  {
-   "title": "16 MB FLASH",
-   "color": "purple",
-   "parts": [
-    {
-     "ref": "U4",
-     "lib": "Memory_Flash:W25Q128JVS",
-     "value": "W25Q128JVSIQ",
-     "at": [
-      0,
-      0
-     ],
-     "fp": "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm",
-     "mpn": "W25Q128JVSIQ",
-     "fields": {
-      "Manufacturer": "Winbond",
-      "LCSC": "C97521"
-     }
-    },
-    {
-     "ref": "C17",
-     "lib": "Device:C_Small",
-     "value": "100nF",
-     "at": [
-      18,
-      -8
-     ],
-     "fp": "Capacitor_SMD:C_0603_1608Metric",
-     "mpn": "CC0603KRX7R9BB104",
-     "fields": {
-      "Manufacturer": "YAGEO",
-      "LCSC": "C14663"
-     }
-    },
-    {
-     "ref": "R9",
-     "lib": "Device:R_Small_US",
-     "value": "10k",
-     "at": [
-      -26,
-      -10
-     ],
-     "fp": "Resistor_SMD:R_0603_1608Metric",
-     "mpn": "0603WAF1002T5E",
-     "fields": {
-      "Manufacturer": "UNI-ROYAL",
-      "LCSC": "C25804"
-     },
-     "text": "left"
-    }
-   ],
-   "wires": [
-    [
-     "U4.8",
-     [
-      0,
-      -12
-     ],
-     [
-      18,
-      -12
-     ],
-     "C17.1"
-    ],
-    [
-     "U4.1",
-     [
-      -26,
-      -6
-     ],
-     "R9.2"
-    ],
-    [
-     [
-      -26,
-      -6
-     ],
-     [
-      -30,
-      -6
-     ]
-    ]
-   ],
-   "power": [
-    {
-     "at": [
-      10,
-      -12
-     ],
-     "net": "+3V3"
-    },
-    {
-     "pin": "C17.2",
-     "net": "GND"
-    },
-    {
-     "pin": "R9.1",
-     "net": "+3V3"
-    },
-    {
-     "pin": "U4.4",
-     "net": "GND"
-    }
-   ],
-   "labels": [
-    {
-     "at": [
-      -30,
-      -6
-     ],
-     "net": "QSPI_SS",
-     "dir": "left"
-    },
-    {
-     "pin": "U4.6",
-     "net": "QSPI_SCLK"
-    },
-    {
-     "pin": "U4.5",
-     "net": "QSPI_SD0"
-    },
-    {
-     "pin": "U4.2",
-     "net": "QSPI_SD1"
-    },
-    {
-     "pin": "U4.3",
-     "net": "QSPI_SD2"
-    },
-    {
-     "pin": "U4.7",
-     "net": "QSPI_SD3"
-    }
-   ],
    "nc": [],
    "flags": []
   },
@@ -2759,13 +2803,6 @@
    ]
   },
   {
-   "name": "Flash",
-   "color": "purple",
-   "nets": [
-    "QSPI_*"
-   ]
-  },
-  {
    "name": "Sensors",
    "color": "teal",
    "nets": [
@@ -2788,6 +2825,7 @@
   "3. Sensors sit 13 mm apart (3.25 hole pitches) for quadrature.",
   "4. Q1 blocks a reversed plug; D1 clamps spikes. Use a 12 V supply only.",
   "5. VM_SENSE = 12 V x 22/122 = 2.16 V.",
-  "6. DRV8871 inputs pull down, so motors stay off until firmware runs."
+  "6. L1 orientation matters: pin 1 (dot) as in Raspberry Pi hardware design with RP2350.",
+  "7. DRV8871 inputs pull down, so motors stay off until firmware runs."
  ]
 }

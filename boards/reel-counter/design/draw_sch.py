@@ -187,7 +187,7 @@ def place(b,ops,segs,js,ext,bx,by,bw,bh):
         elif o[0]=="nc":add('(no_connect (at %s %s) (uuid "%s"))'%(f((o[1]+ox)*U),f((o[2]+oy)*U),uid()))
 blocks={b["title"]:b for b in plan["blocks"]}
 T=list(blocks)
-cols=[["12 V MOTOR INPUT","USB-C","3.3 V SUPPLY","BUTTONS, LEDS, DEBUG"],["RP2040 MICROCONTROLLER","16 MB FLASH","RP2040 DECOUPLING"],[t for t in T if t.startswith("MOTOR")],["SPROCKET HOLE SENSOR A","SPROCKET HOLE SENSOR B","POCKET SENSOR HEAD","BAG SCANNER PORT (OPTIONAL)"]]
+cols=[["12 V MOTOR INPUT","USB-C","3.3 V SUPPLY","BUTTONS, LEDS, DEBUG"],["RP2354A MICROCONTROLLER (2 MB FLASH INSIDE)","RP2354A DECOUPLING"],[t for t in T if t.startswith("MOTOR")],["SPROCKET HOLE SENSOR A","SPROCKET HOLE SENSOR B","POCKET SENSOR HEAD","BAG SCANNER PORT (OPTIONAL)"]]
 assert sorted(sum(cols,[]))==sorted(T)
 x=16;bottoms=[]
 for c in cols:
