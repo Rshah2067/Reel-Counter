@@ -22,6 +22,11 @@ class Slicer:
         self.lo = None
         self.state = True
 
+    def learn(self, other):
+        """Before tape reaches this sensor: expect the same contrast as the other sensor sees."""
+        if other.lo is not None and self.hi is not None:
+            self.lo = self.hi - max(2 * self.min_span, other.hi - other.lo)
+
     def feed(self, raw):
         v = 65535 - raw
         if self.hi is None:
@@ -44,28 +49,38 @@ class Slicer:
 
 
 class HoleCounter:
-    """Counts the holes that pass each sensor and finds where the tape starts and ends."""
+    """Follows the tape with both sensors together, like a quadrature encoder, and measures its length.
+
+    Phase = position of the tape past sensor A, measured from a hole centre. Because the sensors are 3.25 holes
+    apart, A opens at -0.75 mm, B at +0.25, A closes at +0.75 and B at +1.75, and again every 4 mm. The order of
+    these edges gives the direction, so shaking or pulling back does not add holes.
+    Both sensors are covered from the moment the front end reaches B until the back end leaves A. The tape moves
+    (length - 13 mm) in that time.
+    mm (optional) is the motor position. It only helps to choose between whole holes, so a torn hole is not lost.
+    """
+    #           sensor, opens: (phase going forward, phase going back)
+    PHASE = {("a", True): (-0.75, 0.75), ("a", False): (0.75, -0.75), ("b", True): (0.25, 1.75), ("b", False): (1.75, 0.25)}
+    MID = {(True, False): -0.25, (True, True): 0.5, (False, True): 1.25, (False, False): 2.5}
 
     def __init__(self):
         self.reset()
 
     def reset(self):
-        self.a = self.b = True          # True: open
-        self.na = self.nb = 0           # holes counted at A and B
-        self.in_a = self.in_b = False   # tape is in the sensor
+        self.a = self.b = True                  # True: open
+        self.in_a = self.in_b = False           # tape has reached the sensor
         self.gone_a = self.gone_b = False
-        self.missing = 0                # holes that one sensor should have seen and did not
+        self.phase = 0.0
+        self.missing = 0                        # torn or filled holes, counted per sensor
         self.reversals = 0
-        self.t_in_a = self.t_in_b = self.t_out_a = None
-        self.last_edge = None           # time of the last edge at either sensor
-        self._a_rise = self._b_rise = None
-        self._b_since_a = self._a_since_b = 0   # rises of one sensor since the last edge of the other
-        self._b_at_a_rise = 0
-        self._head = []                 # first hole centres at A: time
-        self._bt = []                   # recent hole centres at B: (time, index)
-        self._after_out = []            # B hole centres after the tape left A
-        self._marks = []
-        self.c0 = None                  # leading edge to first hole centre, mm
+        self.edges = 0
+        self.last_edge = self.last_mm = None    # time and motor position of the last edge
+        self.start = self.end = None            # phase when the front end reached B, and when the back end left A
+        self._e2 = None                         # (time, mm) of the front end at B, until the next edge
+        self._pre = None                        # what was known before A last opened
+        self._after = None                      # first edge at B after A last opened
+        self._rise_a = self._rise_b = None
+        self.cut_start = self.cut_end = False   # an end lies in a hole, or too close behind one to see
+        self.tail = None                        # motor travel from the back end leaving A to leaving B
 
     # --- state
     @property
@@ -78,173 +93,167 @@ class HoleCounter:
 
     @property
     def travelled(self):
-        """Tape that has passed sensor A so far, mm (to about a quarter hole)."""
+        """Tape that has passed sensor A so far, mm."""
         if not self.in_a:
             return 0.0
-        n = max(self.na, self.nb + 3 if self.gone_a else 0)
-        return (self.c0 if self.c0 is not None else 2.0) + (n - 1) * PITCH if n else 0.0
+        if self.start is None:
+            return SPACING if self.in_b else 0.0
+        return SPACING + (self.end if self.end is not None else self.phase) - self.start
 
     # --- input
-    def feed(self, t, a, b):
-        """t: ms, a and b: True when that slot is open. Call for every sample."""
+    def feed(self, t, a, b, mm=None):
+        """t: ms. a, b: True when that slot is open. mm: motor position, or None when the tape is fed by hand."""
         if a != self.a:
-            self.a = a
-            self.last_edge = t
-            self._edge_a(t, a)
+            self._edge("a", a, t, mm)
         if b != self.b:
-            self.b = b
-            self.last_edge = t
-            self._edge_b(t, b)
-
-    def _edge_a(self, t, open_):
-        b_known = self.in_b and not self.gone_b
-        self._b_since_a = 0
-        if open_:
-            if not self.in_a or self.gone_a:
-                return
-            self._a_rise = t
-            self._b_at_a_rise = self.nb
-            self._u = 0
-            if not b_known or not self.b:
-                self.na += 1
-                self._a_since_b += 1
-                self._check_b_dark(t)
+            self._edge("b", b, t, mm)
+        if self.in_a and not self.gone_a and self.a:
+            r = self._rise_a
+            if r[1] is not None and mm is not None:
+                away = mm - r[1] > 3.2                      # a hole is open for 1.5 mm only
             else:
-                self.reversals += 1         # opened from the far side: tape is moving back
+                away = self.b and t - r[0] > 2500 and t - self.last_edge > 2500
+            if away and self.in_b:
+                self._left_a()
+            elif away:
+                self.reset()                                # taken out again before it reached B
+                self.a, self.b = a, b
+                return
+        if self.gone_a and self.in_b and not self.gone_b and self.b:
+            r = self._rise_b
+            if mm is None or r[1] is None or mm - r[1] > 3.2:
+                self.gone_b = True
+                if mm is not None and r[1] is not None and self._rise_a[1] is not None:
+                    self.tail = r[1] - self._rise_a[1]
+
+    def _edge(self, which, open_, t, mm):
+        other = self.b if which == "a" else self.a
+        if which == "a":
+            self.a = open_
         else:
-            if not self.in_a:
-                self.in_a = True
-                self.t_in_a = t
-                return
-            if self.gone_a:
-                return
-            if b_known and not self.b and self.na > 0 and self._a_rise is not None and self._phase_back(t):
-                self.na -= 1
-                self.reversals += 1
-                return
-            if self._a_rise is not None and len(self._head) < 8:
-                self._head.append((self._a_rise + t) / 2)
-
-    def _phase_back(self, t):
-        # closing while B is blocked happens only when a hole leaves A backwards, unless B lost a hole
-        return self._a_since_b <= 2
-
-    def _edge_b(self, t, open_):
-        a_known = self.in_a and not self.gone_a
-        self._a_since_b = 0
-        if open_:
-            if not self.in_b or self.gone_b:
-                return
-            self._b_rise = t
-            if not a_known or self.a:
-                self.nb += 1
-                self._b_since_a += 1
-                self._check_a(t)
+            self.b = open_
+        first_b = False
+        if which == "a" and not self.in_a:
+            self.in_a = True
+            self._mark(t, mm)
+            return
+        if which == "b" and not self.in_b:
+            if open_ or not self.in_a:
+                return                                      # touched from the wrong side: ignored
+            self.in_b = first_b = True
+        if which == "a" and open_:
+            self._rise_a = (t, mm)
+            self._pre = (self.phase, self.last_edge, self.last_mm, self.b, self.missing, self.reversals)
+            self._after = None
+        if which == "b":
+            if open_:
+                self._rise_b = (t, mm)
+            if self._after is None:
+                self._after = (t, mm)
+        if self.gone_a:
+            self._mark(t, mm)
+            return
+        if first_b:
+            self._e2 = (self.phase, self.last_edge, self.last_mm, t, mm)
+            if mm is not None and self.last_mm is not None:
+                self.phase += mm - self.last_mm
             else:
-                self.reversals += 1
+                self.phase = self.MID[(self.a, False)]
+            self._mark(t, mm)
+            return
+        fwd, back = self.PHASE[(which, open_)]
+        if not self.in_b:                                   # only A has tape: no direction yet
+            self.phase = fwd
+            self._mark(t, mm)
+            return
+        ahead = (which == "a") == (open_ != other)          # direction told by the other sensor
+        known = mm is not None and self.last_mm is not None
+        guess = self.phase + (mm - self.last_mm) if known else self._middle(which, open_, other)
+        good, odd = (fwd, back) if ahead else (back, fwd)
+        good = _near(good, guess)
+        if known:
+            odd = _near(odd, guess)
+            if abs(odd - guess) + 1.2 < abs(good - guess):  # only fits when the other sensor missed a hole
+                good = odd
+                ahead = not ahead
+                if open_:
+                    self.missing += 1
+        if not ahead:
+            self.reversals += 1
+        if self._e2 is not None:
+            p, t0, m0, t2, m2 = self._e2
+            u = (m2 - m0) / (mm - m0) if None not in (m0, m2, mm) and mm > m0 else (t2 - t0) / max(1e-9, t - t0)
+            while p < good - 4:
+                p += 4
+            while p > good:
+                p -= 4
+            s = p + (good - p) * min(1, max(0, u))
+            if -0.3 < s - _near(1.75, s) < 0.12:               # cut through a hole: B saw only the far rim of it
+                self.cut_start = True
+                s -= HOLE / 2
+            self.start = s
+            self._e2 = None
+        self.phase = good
+        self._mark(t, mm)
+
+    def _middle(self, which, open_, other):
+        """Middle of the state before this edge, in the hole we are at."""
+        st = (not open_, other) if which == "a" else (other, not open_)
+        return _near(self.MID[st], self.phase)
+
+    def _mark(self, t, mm):
+        self.last_edge, self.last_mm = t, mm
+        self.edges += 1
+
+    def _left_a(self):
+        """The opening that A saw last was the back end of the tape. Work out where that was."""
+        self.gone_a = True
+        p, t0, m0, b_open, self.missing, self.reversals = self._pre
+        t3, m3 = self._rise_a
+        nxt = 1.75 if b_open else 0.25
+        k = _near(nxt, p)
+        while k <= p + 0.01:
+            k += 4
+        if m0 is not None and m3 is not None:
+            e = min(k, p + m3 - m0)
+        elif self._after is not None and self._after[0] > t0:
+            e = p + (k - p) * (t3 - t0) / (self._after[0] - t0)
         else:
-            if not self.in_b:
-                self.in_b = True
-                self.t_in_b = t
-                return
-            if self.gone_b or self._b_rise is None:
-                return
-            c = (self._b_rise + t) / 2
-            if a_known and self.a and self._b_since_a == 0 and self.nb > 0:
-                self.nb -= 1
-                self.reversals += 1
-                return
-            self._bt.append((c, self.nb))
-            if len(self._bt) > 8:
-                self._bt.pop(0)
+            e = p
+        if -0.12 < e - _near(-0.75, e) < 0.3:                  # cut through a hole: A opened at its near rim
+            self.cut_end = True
+            e += HOLE / 2
+        self.end = e
 
-    def _check_a(self, t):
-        """B has seen another hole. If A has not changed for two of them, A is past the end or lost a hole."""
-        if self._b_since_a < 2 or not self.in_a or self.gone_a:
-            return
-        if self.a:                              # open all the time: the tape has left A
-            self.gone_a = True
-            self.t_out_a = self._a_rise
-            self.na -= 1                        # that last opening was the end of the tape, not a hole
-        else:                                   # blocked all the time: a hole is torn, filled or missing
-            self.na += 1
-            self.missing += 1
-            self._b_since_a = 1
-
-    def _check_b_dark(self, t):
-        if self._a_since_b >= 2 and self.in_b and not self.gone_b:
-            if not self.b:
-                self.nb += 1
-                self.missing += 1
-                self._a_since_b = 1
-
-    def tick(self, t, period):
-        """Call regularly. period: ms per hole at the present speed (or a guess when fed by hand)."""
-        if self.last_edge is None:
-            return
-        quiet = t - self.last_edge
-        if self.in_b and not self.gone_b and self.b and quiet > 1.6 * period and (self.gone_a or self.a):
-            if self.in_a and not self.gone_a:   # short piece: both slots empty at once
-                self.gone_a = True
-                self.t_out_a = self._a_rise
-                if self._a_rise is not None:
-                    self.na -= 1
-            self.gone_b = True
-            self.t_out_b = self._b_rise
-            self.nb -= 1
-        elif self.in_a and not self.gone_a and not self.in_b and self.a and quiet > 4 * period:
-            self.reset()                        # pulled back out before it reached B
-
-    # --- length
-    def first_hole(self):
-        """Distance from the leading edge to the centre of the first whole hole, mm, or None.
-        When the edge reaches B, A is looking at the tape 13 mm behind it."""
-        h = self._head
-        if self.t_in_b is None or len(h) < 4:
-            return None
-        for k in range(len(h) - 1):
-            if h[k] <= self.t_in_b < h[k + 1]:
-                f = (self.t_in_b - h[k]) / (h[k + 1] - h[k])
-                c = SPACING - PITCH * (k + f)
-                if 0 < c < 6:
-                    # an edge cut through a hole looks blocked only from the rim of that hole on
-                    return min(PITCH, c + HOLE / 2) if c > 2.9 else max(HOLE / 2, c)
-        return None
-
-    def last_hole(self):
-        """Distance from the centre of the last whole hole to the trailing edge, mm, or None."""
-        if self.t_out_a is None:
-            return None
-        b = [x for x in self._bt]
-        for k in range(len(b) - 1):
-            if b[k][0] <= self.t_out_a < b[k + 1][0]:
-                f = (self.t_out_a - b[k][0]) / (b[k + 1][0] - b[k][0])
-                # hole number b[k][1] at B; the tape's last hole is number nb
-                c = SPACING - PITCH * (self.nb - b[k][1] - f)
-                if 0 < c < 6:
-                    return min(PITCH, c + HOLE / 2) if c > 2.9 else max(HOLE / 2, c)
-        return None
-
+    # --- answer
     def result(self, part_pitch):
         """Call when done. parts is None when the length does not make sense."""
-        n = max(self.na, self.nb)
-        first, last = self.first_hole(), self.last_hole()
         flags = []
-        if self.na != self.nb:
-            flags.append("sensors_disagree")
+        length = parts = None
+        if self.start is not None and self.end is not None:
+            length = SPACING + self.end - self.start
+            if part_pitch < 3:      # these strips are cut 1 mm past a hole; the sliver left is too thin to see
+                length += self.cut_start + self.cut_end
         if self.missing:
             flags.append("missing_holes")
-        if first is None or last is None:
+        if self.tail is not None and abs(self.tail - SPACING) > 2:
             flags.append("ends_unclear")
-        length = (n - 1) * PITCH + (first if first is not None else 2.0) + (last if last is not None else 2.0)
-        parts = None
-        if n > 0 and part_pitch > 0:
+        if length is None or length <= 0 or part_pitch <= 0:
+            flags.append("too_short")
+        else:
             q = length / part_pitch
             parts = int(q + 0.5)
-            if abs(q - parts) * part_pitch > 1.3 or (part_pitch > 2.5 and abs(q - parts) > 0.35):
+            if abs(q - parts) * part_pitch > 1.2 or (part_pitch > 2.5 and abs(q - parts) > 0.35):
                 flags.append("check_ends")
-        return {"holes_a": self.na, "holes_b": self.nb, "length_mm": round(length, 1), "parts": parts,
+        return {"holes": None if length is None else int(length / PITCH + 0.5),
+                "length_mm": None if length is None else round(length, 1), "parts": parts,
                 "missing": self.missing, "flags": flags}
+
+
+def _near(phase, x):
+    """The value phase + 4 k closest to x."""
+    k = (x - phase) / PITCH
+    return phase + PITCH * int(k + 0.5 if k >= 0 else k - 0.5)
 
 
 class PocketCheck:
@@ -278,6 +287,12 @@ class PocketCheck:
                 self.swings += 1
             elif self._up is not False and v < self._lo + 0.35 * span:
                 self._up = False
+
+    def finish(self):
+        """Call once at the end, so the last pocket is included."""
+        if self._cur is not None:
+            self.levels.append(self._cur)
+            self._cur = None
 
     def empties(self):
         """Empty pockets let more light through. None when all pockets look alike, because then

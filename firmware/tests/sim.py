@@ -32,20 +32,22 @@ class Tape:
         return int(65535 - 60000 * v)
 
 
-def run(tape, speed=lambda x: 60.0, dt=1.0, counter=None, slicers=None, wobble=None, start=-5.0):
-    """Pull the tape past both sensors. speed(x) in mm/s, wobble(t_ms) extra position in mm."""
+def run(tape, speed=lambda x: 60.0, dt=1.0, counter=None, slicers=None, wobble=None, start=-5.0, hand=0.0, slip=1.004):
+    """Pull the tape past both sensors. speed(x) in mm/s, wobble(t_ms) extra position in mm.
+    hand: fed by hand up to this x, so no motor position. slip: motor travel per tape travel."""
     from counter import HoleCounter, Slicer
     c = counter or HoleCounter()
     sa, sb = slicers or (Slicer(), Slicer())
     sa.calibrate(5535); sb.calibrate(5535)
     x, t = start, 0.0
-    while x < tape.length + SPACING + 25 and t < 4e6:
+    while x < tape.length + SPACING + (25 if hand < 1e6 else 300) and t < 4e6:
         v = speed(x)
         x += v * dt / 1000
         t += dt
         p = x + (wobble(t) if wobble else 0)
-        c.feed(t, sa.feed(tape.raw(p)), sb.feed(tape.raw(p - SPACING)))
-        c.tick(t, 4000 / max(5.0, abs(v)))
+        if c.in_a and not c.in_b:
+            sb.learn(sa)
+        c.feed(t, sa.feed(tape.raw(p)), sb.feed(tape.raw(p - SPACING)), None if x < hand else x * slip)
         if c.done:
             break
     return c

@@ -90,14 +90,14 @@ int main(int c,char**v){ifstream f(v[1]);ofstream o(v[2]);int maxit=atoi(v[3]);s
        int k=own[tree.back()];for(int u:tree)if(own[u]>=0&&!in[own[u]]){k=own[u];break;}addc(k);}}
   }
   // conflicts
-  int conf=0;vector<uint8_t> hit(S,0);for(int n:order)if(bad[n]){redo[n]=1;}
+  static int confl=99;int conf=0;vector<uint8_t> hit(S,0);for(int n:order)if(bad[n]){redo[n]=1;}
   for(size_t a=0;a<order.size();a++)for(auto&i:rt[order[a]].tr){int n=order[a];for(size_t b=a+1;b<order.size();b++){int m=order[b];double cl=clr2(nets[n],m);for(auto&j:rt[m].tr){if(!(i.layers&j.layers))continue;
       double need=cl+i.r+j.r-.004;auto D=[&](const Item&A,const Item&B){double d=1e9;Item z=B;z.r=0;for(auto&q:A.p)d=min(d,dist(z,q));return d;};
       double d=min(D(i,j),D(j,i));if(i.p.size()==2&&j.p.size()==2){auto cr=[](Pt a,Pt b,Pt c){return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);};if(cr(i.p[0],i.p[1],j.p[0])*cr(i.p[0],i.p[1],j.p[1])<0&&cr(j.p[0],j.p[1],i.p[0])*cr(j.p[0],j.p[1],i.p[1])<0)d=0;}
       if(i.kind==2&&j.kind==2)need=max(need,.55);
-      if(d<need){conf++;redo[n]=redo[m]=1;rc[n].insert(i.cl);rc[m].insert(j.cl);for(int l=0;l<2;l++)if(i.layers&j.layers&(1<<l)){Item z=i;raster(z,.2,[&](int x,int y){if(dist(j,{x*G,y*G})<.35)hit[id(x,y,l)]=1;});}}}}}
+      if(d<need){conf++;if(confl<8)cerr<<"  conflict "<<nets[n].name<<" "<<nets[m].name<<" at "<<i.p[0].x<<","<<i.p[0].y<<"\n";redo[n]=redo[m]=1;rc[n].insert(i.cl);rc[m].insert(j.cl);for(int l=0;l<2;l++)if(i.layers&j.layers&(1<<l)){Item z=i;raster(z,.2,[&](int x,int y){if(dist(j,{x*G,y*G})<.35)hit[id(x,y,l)]=1;});}}}}}
   for(int q=0;q<S;q++)if(hit[q])hist[q]+=.6;
-  if(iter%10==9||conf<6)for(int n:order)for(int k:rc[n])cerr<<"  "<<nets[n].name<<" "<<k<<"\n";cerr<<clock()/1000000<<"s iter "<<iter<<" conflicts "<<conf<<" fails "<<fails<<"\n";
+  confl=conf;cerr<<clock()/1000000<<"s iter "<<iter<<" conflicts "<<conf<<" fails "<<fails<<"\n";
   fails=0;for(int n:order)fails+=bad[n];int score=conf+fails*5;if(score<best){best=score;o.close();o.open(v[2]);for(int n:order)for(auto&i:rt[n].tr){if(i.kind==2)o<<"via "<<nets[n].name<<" "<<i.p[0].x<<" "<<i.p[0].y<<" "<<i.r*2<<"\n";else o<<"track "<<nets[n].name<<" "<<(i.layers==1?0:1)<<" "<<i.p[0].x<<" "<<i.p[0].y<<" "<<i.p[1].x<<" "<<i.p[1].y<<" "<<i.r*2<<"\n";}o.flush();}
   if(!score)break;pf=min(pf*1.35f,60.f);
  }
