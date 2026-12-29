@@ -13,6 +13,8 @@ for t in b.GetTracks():
     if t.Type()==pn.PCB_TRACE_T and t.GetNetname() in("Net-(J1-CC1)","Net-(J1-CC2)") and t.GetLayer()==pn.F_Cu:t.SetWidth(mm(.15))
 for t in list(b.GetTracks()):   # these two ended up unused
     if t.Type()==pn.PCB_VIA_T and t.GetNetname()=='+1V1' and abs(pn.ToMM(t.GetPosition().x)-OX-58.55)<.02:b.Delete(t)
+for t in list(b.GetTracks()):
+    if t.Type()==pn.PCB_TRACE_T and t.GetNetname()=='+1V1' and abs(pn.ToMM(t.GetStart().x)-OX-58.55)<.02 and abs(pn.ToMM(t.GetEnd().x)-OX-58.55)<.02:b.Delete(t)
 b.GetTitleBlock().SetTitle('Reel Counter Controller');b.GetTitleBlock().SetRevision('1');b.GetTitleBlock().SetDate('2026-12-29')
 def poly(z,pts):
     o=z.Outline();o.NewOutline()
@@ -34,7 +36,7 @@ FULL=pn.ZONE_CONNECTION_FULL
 for r,pads in(("J1","A1"),("J1","A12"),("J1","B1"),("J1","B12"),("C15","2"),("U1","61"),("U5","9"),("U6","9"),("U7","29")):
     for p in F[r].Pads():
         if p.GetNumber()==pads:p.SetLocalZoneConnection(FULL)
-# stitching vias on a loose grid wherever nothing is near
+# stitching vias on a loose 11 mm grid wherever nothing is near
 obs=[]
 for f in F.values():
     for p in f.Pads():obs.append((p,.5))
@@ -57,9 +59,9 @@ def free(x,y):
             if i.IsOnLayer(l) and i.GetEffectiveShape(l).Collide(c,0):return False
         if i.Type()==pn.PCB_PAD_T and i.GetDrillSize().x and math.hypot(pn.ToMM(i.GetPosition().x)-OX-x,pn.ToMM(i.GetPosition().y)-OY-y)<pn.ToMM(i.GetDrillSize().x)/2+.6:return False
     return True
-g=4.6;y=1.2
+g=11.0;y=1.5
 while y<H-.8:
-    x=1.2
+    x=1.5
     while x<W-.8:
         for dx,dy in((0,0),(.6,0),(-.6,0),(0,.6),(0,-.6),(1.1,1.1),(-1.1,1.1),(1.1,-1.1),(-1.1,-1.1)):
             a,c=x+dx,y+dy
