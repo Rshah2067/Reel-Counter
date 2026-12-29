@@ -7003,7 +7003,7 @@
 		)
 		(uuid "93027e5c-bc6c-596b-b222-1fdf3a84a560")
 	)
-	(text "5. VM_SENSE = 12 V x 22/122 = 2.16 V."
+	(text "5. VM_SENSE = 12 V x 10/110 = 1.09 V (about 8% less with the 100k ADC input)."
 		(exclude_from_sim no)
 		(at 350.52 257.048 0)
 		(effects
