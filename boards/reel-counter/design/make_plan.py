@@ -13,7 +13,7 @@ P={ # value key: (value, footprint, mpn, manufacturer, stock code)
 '10u50':("10uF 50V","Capacitor_SMD:C_1206_3216Metric","CL31A106KBHNNNE","Samsung","C13585"),
 '100u':("100uF 25V","Capacitor_SMD:CP_Elec_6.3x7.7","RVT1E101M0607","Honor Elec","C3338"),
 'rp':("RP2354A","Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_ThermalVias","RP2354A","Raspberry Pi","C41378174"),
-'ind':("3.3uH","Inductor_SMD:L_0806_2016Metric","AOTA-B201610S3R3-101-T","Abracon","C42411119"),
+'ind':("3.3uH","Inductor_SMD:L_Abracon_AOTA-B201610S","AOTA-B201610S3R3-101-T","Abracon","C42411119"),
 '33':("33",R,"0603WAF330JT5E","UNI-ROYAL","C23140"),
 '4u7':("4.7uF","Capacitor_SMD:C_0402_1005Metric","CL05A475MP5NRNC","Samsung","C23733"),
 '100n4':("100nF","Capacitor_SMD:C_0402_1005Metric","CL05B104KO5NNNC","Samsung","C1525"),
