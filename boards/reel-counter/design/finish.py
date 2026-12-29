@@ -11,6 +11,9 @@ HOLES=[(4,4),(76,4),(4,64),(76,64)]
 # the router's neck beside a USB pad is a hair too close
 for t in b.GetTracks():
     if t.Type()==pn.PCB_TRACE_T and t.GetNetname() in("Net-(J1-CC1)","Net-(J1-CC2)") and t.GetLayer()==pn.F_Cu:t.SetWidth(mm(.15))
+for t in list(b.GetTracks()):   # these two ended up unused
+    if t.Type()==pn.PCB_VIA_T and t.GetNetname()=='+1V1' and abs(pn.ToMM(t.GetPosition().x)-OX-58.55)<.02:b.Delete(t)
+b.GetTitleBlock().SetTitle('Reel Counter Controller');b.GetTitleBlock().SetRevision('1');b.GetTitleBlock().SetDate('2026-12-29')
 def poly(z,pts):
     o=z.Outline();o.NewOutline()
     for q in pts:o.Append(P(*q))
@@ -28,7 +31,7 @@ for l,n in((pn.F_Cu,"GND top"),(pn.B_Cu,"GND bottom")):
     z=pn.ZONE(b);layers(z,[l]);z.SetNet(GND);z.SetZoneName(n);z.SetAssignedPriority(0);z.SetLocalClearance(mm(.2));z.SetMinThickness(mm(.2))
     z.SetThermalReliefGap(mm(.25));z.SetThermalReliefSpokeWidth(mm(.35));z.SetIslandRemovalMode(pn.ISLAND_REMOVAL_MODE_ALWAYS);e=.4;poly(z,[(e,e),(W-e,e),(W-e,H-e),(e,H-e)]);b.Add(z)
 FULL=pn.ZONE_CONNECTION_FULL
-for r,pads in(("U1","61"),("U5","9"),("U6","9"),("U7","29")):
+for r,pads in(("J1","A1"),("J1","A12"),("J1","B1"),("J1","B12"),("C15","2"),("U1","61"),("U5","9"),("U6","9"),("U7","29")):
     for p in F[r].Pads():
         if p.GetNumber()==pads:p.SetLocalZoneConnection(FULL)
 # stitching vias on a loose grid wherever nothing is near
@@ -98,7 +101,7 @@ for r,f in F.items():
     xs=[rect(p) for p in f.Pads()]+[rect(d) for d in f.GraphicalItems() if d.GetLayer()==S]
     B=(min(q[0] for q in xs),min(q[1] for q in xs),max(q[2] for q in xs),max(q[3] for q in xs))
     c=[];hd=[s for s in hard if s[0]<B[2]+6 and s[2]>B[0]-6 and s[1]<B[3]+6 and s[3]>B[1]-6]
-    w,h=.72*len(r)*SZ+.15,SZ+.12
+    w,h=.86*len(r)*SZ+.1,SZ+.12
     for rot,(tw,th) in((0,(w,h)),(90,(h,w))):
         for ga in(.12,.25,.45,.7,1.0,1.4,1.9,2.5):
             for k in(0,-.25,.25,-.5,.5,-.75,.75,-1,1):

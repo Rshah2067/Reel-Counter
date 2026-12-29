@@ -1,7 +1,7 @@
 {
  "paper": "A2",
  "title": "Reel Counter Controller",
- "rev": "A",
+ "rev": "1",
  "comments": [
   "RP2354A, two sprocket-hole sensors, two reel motor drivers, one stepper driver, USB-C"
  ],
