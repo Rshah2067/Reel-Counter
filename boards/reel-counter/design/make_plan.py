@@ -65,21 +65,21 @@ blk("3.3 V SUPPLY","red",[p("U3",'ldo',[0,0],"Regulator_Linear:AP2112K-3.3",text
  [["C3.1",[-18,-2],"U3.1"],[[-10,-2],[-10,0],"U3.3"],["U3.5",[16,-2],"C4.1"],["C3.2",[-18,8]],["U3.2",[0,8],[-18,8]],["C4.2",[16,8],[0,8]]],
  [([-18,-2],"VBUS"),([16,-2],"+3V3"),([0,8],G)],flags=[[-10,-2],[-10,8]])
 # MCU
-gp={4:"M1_IN1",5:"M1_IN2",7:"M2_IN1",8:"M2_IN2",9:"M3_IN1",10:"M3_IN2",12:"SCAN_TX",13:"SCAN_RX",19:"BTN_START",37:"LED_STAT",40:"SNS_A",41:"SNS_B",42:"SNS_POCKET",43:"VM_SENSE",
+gp={31:"M1_IN1",32:"M1_IN2",33:"M2_IN1",34:"M2_IN2",35:"M3_IN1",36:"M3_IN2",12:"SCAN_TX",13:"SCAN_RX",19:"BTN_START",37:"LED_STAT",40:"SNS_A",41:"SNS_B",42:"SNS_POCKET",43:"VM_SENSE",
  26:"RUN",51:"USB_DM",52:"USB_DP",60:"QSPI_SS",24:"SWCLK",25:"SWDIO"}
 blk("RP2354A MICROCONTROLLER (2 MB FLASH INSIDE)","blue",[p("U1",'rp',[0,0],"MCU_RaspberryPi:RP2354A"),p("Y1",'xtal',[-34,16],"Device:Crystal_GND24_Small",rot=270,text="right"),
  p("R11",'1k',[-26,20],rot=90,text="below"),p("C18",'15p',[-40,12],rot=90,text="above"),p("C19",'15p',[-40,20],rot=90,text="below"),
- p("R16",'33',[-36,-44],rot=90,text="above"),p("C26",'4u7',[-26,-42]),p("L1",'ind',[10,-44],"Device:L_Small",rot=90,text="above"),p("C27",'4u7',[26,-42])],
+ p("R16",'33',[-36,-44],rot=90,text="above"),p("C26",'4u7',[-26,-42]),p("L1",'ind',[10,-44],"Device:L_Small",rot=270,text="above"),p("C27",'4u7',[26,-42])],
  [["U1.21",[-34,12],"Y1.1"],["C18.2",[-34,12]],["U1.22","R11.2"],["R11.1",[-34,20],"Y1.3"],["C19.2",[-34,20]],["C18.1",[-46,12],[-46,20],"C19.1"],["Y1.2",[-46,16]],
   ["U1.53",[-10,-38],[2,-38],"U1.49"],["U1.44",[-8,-38]],["U1.54",[-4,-38]],["U1.1",[-2,-38]],
-  ["R16.2",[-26,-44],"C26.1"],[[-26,-44],[-14,-44],"U1.46"],["U1.48",[4,-44],"L1.1"],["L1.2",[16,-44]],[[16,-44],[26,-44],"C27.1"],[[16,-44],[16,-38],[10,-38]],[[10,-38],[6,-38],"U1.50"],["U1.6",[10,-38]],
+  ["R16.2",[-26,-44],"C26.1"],[[-26,-44],[-14,-44],"U1.46"],["U1.48",[4,-44],"L1.2"],["L1.1",[16,-44]],[[16,-44],[26,-44],"C27.1"],[[16,-44],[16,-38],[10,-38]],[[10,-38],[6,-38],"U1.50"],["U1.6",[10,-38]],
   ["U1.47",[-2,38],[0,38]],["U1.61",[0,38]]],
  [([-46,20],G),([-6,-38],"+3V3"),("R16.1","+3V3"),("C26.2",G),("C27.2",G),([16,-44],"+1V1"),([0,38],G)],
- [("U1.%d"%k,v) for k,v in gp.items()],["U1.%d"%k for k in (2,3,14,15,16,17,18,27,28,29,31,32,33,34,35,36,55,56,57,58,59)],flags=[[22,-44],[-20,-44]])
+ [("U1.%d"%k,v) for k,v in gp.items()],["U1.%d"%k for k in (2,3,4,5,7,8,9,10,14,15,16,17,18,27,28,29,55,56,57,58,59)],flags=[[22,-44],[-20,-44]])
 # decoupling
 cs=[("C5",'4u7')]+[("C%d"%i,'100n4') for i in range(6,14)]+[("C17",'100n4')]
 parts=[p(r,k,[10*i,0]) for i,(r,k) in enumerate(cs)];n=len(cs)
-c2=[("C14",'100n4'),("C15",'100n4'),("C16",'100n4')];x0=10*n+6
+c2=[("C14",'100n4'),("C15",'100n4'),("C16",'4u7')];x0=10*n+6
 parts+=[p(r,k,[x0+10*i,0]) for i,(r,k) in enumerate(c2)]
 w=[]
 for g in (cs,c2):
@@ -114,5 +114,5 @@ blk("BUTTONS, LEDS, DEBUG","brown",[p("R10",'1k',[-12,0],rot=90,text="above"),p(
  [("R10.1","QSPI_SS"),([-14,14],"RUN",{"dir":"left"}),("SW3.1","BTN_START"),("R14.1","LED_STAT"),([28,28],"SWCLK",{"dir":"right"}),([42,28],"SWDIO",{"dir":"right"})])
 plan=dict(paper="A2",title="Reel Counter Controller",rev="A",comments=["RP2354A, two sprocket-hole sensors, three brushed motor drivers, USB-C"],blocks=B,
  netclasses=[dict(name="Motor 12V",color="red",nets=["+12V"]),dict(name="USB 5V",color="orange",nets=["VBUS"]),dict(name="3V3",color="magenta",nets=["+3V3"]),dict(name="USB data",color="green",nets=["USB_*"]),dict(name="Sensors",color="teal",nets=["SNS_*"]),dict(name="Motor control",color="blue",nets=["M1_*","M2_*","M3_*"])],
- notes=["1. USB powers logic and sensors, 12 V powers only the motors.","2. Motor current limit = 64 kV / 68 k = 0.94 A.","3. Sensors sit 13 mm apart (3.25 hole pitches) for quadrature.","4. Q1 blocks a reversed plug; D1 clamps spikes. Use a 12 V supply only.","5. VM_SENSE = 12 V x 10/110 = 1.09 V (about 8% less with the 100k ADC input).","6. L1 orientation matters: pin 1 (dot) as in Raspberry Pi hardware design with RP2350.","7. DRV8871 inputs pull down, so motors stay off until firmware runs."])
+ notes=["1. USB powers logic and sensors, 12 V powers only the motors.","2. Motor current limit = 64 kV / 68 k = 0.94 A.","3. Sensors sit 13 mm apart (3.25 hole pitches) for quadrature.","4. Q1 blocks a reversed plug; D1 clamps spikes. Use a 12 V supply only.","5. VM_SENSE = 12 V x 10/110 = 1.09 V (about 8% less with the 100k ADC input).","6. L1 dot (pin 1) goes to +1V1. Keep the regulator layout as in Raspberry Pi's RP2350 minimal board.","7. DRV8871 inputs pull down, so motors stay off until firmware runs."])
 json.dump(plan,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"plan.json"),"w"),indent=1)

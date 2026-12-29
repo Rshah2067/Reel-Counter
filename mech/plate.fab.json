@@ -11,8 +11,8 @@
  "features": {
   "flat_x_mm": 300.0,
   "flat_y_mm": 209.0,
-  "cut_length_mm": 1302.1,
-  "holes": 19,
+  "cut_length_mm": 1348.6,
+  "holes": 22,
   "bends": 0,
   "countersinks": 0
  }

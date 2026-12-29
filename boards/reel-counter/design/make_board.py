@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Places the board and draws the tracks that must not be left to the autorouter. Usage: make_board.py netlist out.kicad_pcb
+Board X = machine x + 40, board Y = 107 - machine z. (0,0) is the top left corner seen from the operator."""
+import pcbnew as pn,sys,re
+from pcbnew import FromMM as mm,VECTOR2I as V
+NET,OUT=sys.argv[1:3]
+OX,OY=100,60; W,H=80,62
+def P(x,y):return V(mm(OX+x),mm(OY+y))
+# --- netlist
+def sx(s):
+    st=[[]]
+    for t in re.findall(r'"(?:\\.|[^"\\])*"|[()]|[^\s()]+',s):
+        if t=='(':st.append([])
+        elif t==')':x=st.pop();st[-1].append(x)
+        else:st[-1].append(t[1:-1].replace('\\"','"') if t[0]=='"' else t)
+    return st[0][0]
+def g(n,k):return [x for x in n if isinstance(x,list) and x and x[0]==k]
+N=sx(open(NET).read())
+b=pn.CreateEmptyBoard() if hasattr(pn,'CreateEmptyBoard') else pn.BOARD()
+b.SetCopperLayerCount(4)
+b.SetLayerName(pn.In1_Cu,"GND.Cu");b.SetLayerName(pn.In2_Cu,"PWR.Cu")
+nets={};pinnet={}
+for n in g(g(N,'nets')[0],'net'):
+    name=g(n,'name')[0][1];it=pn.NETINFO_ITEM(b,name);b.Add(it);nets[name]=it
+    for q in g(n,'node'):pinnet[(g(q,'ref')[0][1],g(q,'pin')[0][1])]=name
+F={}
+for c in g(g(N,'components')[0],'comp'):
+    ref=g(c,'ref')[0][1];lib,fp=g(c,'footprint')[0][1].split(':')
+    f=pn.FootprintLoad("/usr/share/kicad/footprints/%s.pretty"%lib,fp)
+    f.SetFPID(pn.LIB_ID(lib,fp));f.SetReference(ref);f.SetValue(g(c,'value')[0][1])
+    f.SetPath(pn.KIID_PATH(g(g(c,'sheetpath')[0:1][0],'tstamps')[0][1]+g(c,'tstamps')[0][1]))
+    for x in g(g(c,'fields')[0],'field') if g(c,'fields') else []:
+        nm=g(x,'name')[0][1]
+        if nm in('Footprint','Datasheet','Description'):continue
+        v=[y for y in x[1:] if not isinstance(y,list)]
+        f.SetField(nm,v[0] if v else '');fl=f.GetField(nm);fl.SetVisible(False);fl.SetLayer(pn.F_Fab)
+    for p in f.Pads():
+        n=pinnet.get((ref,p.GetNumber()))
+        if n:p.SetNet(nets[n])
+    b.Add(f);F[ref]=f
+def pl(ref,x,y,rot=0,center=False):
+    f=F[ref];f.SetOrientationDegrees(rot);f.SetPosition(P(x,y))
+    if center:
+        c=f.GetCourtyard(pn.F_CrtYd).BBox().GetCenter();q=P(x,y);f.Move(V(q.x-c.x,q.y-c.y))
+# --- fixed by the mechanics
+for r,x in(("U8",33.5),("U9",46.5)):
+    f=F[r];f.SetOrientationDegrees(90);f.SetPosition(P(x-1.27,12+5))
+pl("J2",13,48.3,90);pl("J1",58.4,58.35)
+holes=[(4,4),(76,4),(4,58),(76,58)]
+for i,(x,y) in enumerate(holes):
+    f=pn.FootprintLoad("/usr/share/kicad/footprints/MountingHole.pretty","MountingHole_3.2mm_M3");f.SetFPID(pn.LIB_ID("MountingHole","MountingHole_3.2mm_M3"))
+    f.SetReference("H%d"%(i+1));f.SetPosition(P(x,y));f.Reference().SetVisible(False);f.Value().SetVisible(False)
+    f.SetAttributes(f.GetAttributes()|pn.FP_BOARD_ONLY|pn.FP_EXCLUDE_FROM_BOM|pn.FP_EXCLUDE_FROM_POS_FILES);b.Add(f)
+# --- microcontroller: Raspberry Pi's RP2350A minimal layout, turned 180 degrees
+UX,UY=59,27
+pl("U1",UX,UY,180)
+def u(ref,x,y,rot):pl(ref,UX-x,UY-y,(rot+180)%360)   # x,y as in the reference layout
+u("C5",2.0,-4.61,0);u("C27",2.0,-5.55,0);u("L1",2.0,-7.2,0);u("C26",4.2,-5.05,270);u("R16",4.2,-7.6,270)
+u("C6",-6.485,-3.4,180);u("C7",-6.485,1.4,180);u("C8",-1.8,6.08,270);u("C9",5.685,4.0,0);u("C10",7.085,.45,0)
+u("C11",6.485,-3.0,0);u("C17",6.485,-4.1,0);u("C12",-1.3,-5.6,90);u("C13",-2.4,-5.6,90)
+u("C14",-6.48,-1.0,180);u("C15",7.08,-.6,0);u("C16",.95,6.9,270)
+u("R11",-.4,7.2,90);u("Y1",-1.0,11.2,0);u("C18",-4.7,12.05,0);u("C19",2.75,10.35,180)
+# --- USB and 3.3 V
+pl("R7",60.2,39.3,90);pl("R8",58.4,39.3,90);pl("U2",58.4,46,90);pl("R5",54.9,50.4,90);pl("R6",62,50.4,90)
+pl("C3",65.6,55,270);pl("U3",69,55,0);pl("C4",72.4,53.6,270)
+# --- motors
+for i,x in enumerate((10,24,38)):
+    pl("U%d"%(5+i),x,31,270);pl("R%d"%(17+i),x-2,24.4,90)
+    pl("C%d"%(20+2*i),x-2.6,37.1,270);pl("C%d"%(21+2*i),x-4.75,36.3,270);pl("J%d"%(3+i),x+1.2,42.6,0,True)
+# --- 12 V input
+pl("F1",24.6,49.6);pl("Q1",31,49.6,180);pl("R1",28.6,53.2,0);pl("R2",32,53.2,180);pl("D1",36.5,52.4,270);pl("C1",43,51.1,270)
+pl("R3",46,37.2,180);pl("R4",46,34.8,0);pl("C2",46,32.6,0)
+# --- sensors, connectors, buttons, LEDs
+pl("R20",27.7,17);pl("R22",40,7,180);pl("R21",40,17);pl("R23",52.4,7,180)
+pl("J6",72,38.2,0,True);pl("R25",69.5,31.6,180);pl("R24",73.8,31.6,180);pl("J7",72,46.2,0,True);pl("R15",63.6,45,90)
+pl("SW1",47.6,43.4,90);pl("SW2",49.7,52,90);pl("SW3",27.8,58,0);pl("R10",52.6,42.8,90);pl("R12",55,42.8,90)
+pl("D3",48.8,58.6,180);pl("R14",48.8,60.3);pl("D2",42.6,58.6,180);pl("R13",42.6,60.3)
+pl("TP1",67.5,20);pl("TP2",70.5,20)
+# --- outline
+r=2.0
+def seg(a,c):
+    s=pn.PCB_SHAPE(b,pn.SHAPE_T_SEGMENT);s.SetStart(P(*a));s.SetEnd(P(*c));s.SetLayer(pn.Edge_Cuts);s.SetWidth(mm(.1));b.Add(s)
+def arc(c,s0,ang):
+    s=pn.PCB_SHAPE(b,pn.SHAPE_T_ARC);s.SetCenter(P(*c));s.SetStart(P(*s0));s.SetArcAngleAndEnd(pn.EDA_ANGLE(ang,pn.DEGREES_T));s.SetLayer(pn.Edge_Cuts);s.SetWidth(mm(.1));b.Add(s)
+seg((r,0),(W-r,0));seg((W,r),(W,H-r));seg((W-r,H),(r,H));seg((0,H-r),(0,r))
+arc((r,r),(0,r),90);arc((W-r,r),(W-r,0),90);arc((W-r,H-r),(W,H-r),90);arc((r,H-r),(r,H),90)
+# --- tracks
+def tr(net,pts,w,layer=pn.F_Cu,f=P):
+    for a,c in zip(pts,pts[1:]):
+        t=pn.PCB_TRACK(b);t.SetStart(f(*a));t.SetEnd(f(*c));t.SetWidth(mm(w));t.SetLayer(layer);t.SetNet(nets[net]);t.SetLocked(True);b.Add(t)
+def via(net,x,y,d=.6,h=.3,f=P):
+    v=pn.PCB_VIA(b);v.SetPosition(f(x,y));v.SetWidth(mm(d));v.SetDrill(mm(h));v.SetNet(nets[net]);v.SetLocked(True);b.Add(v)
+R=lambda x,y:P(UX-x,UY-y)
+def net(ref,pin):return pinnet[(ref,pin)]
+def pad(ref,pin):
+    q=[p for p in F[ref].Pads() if p.GetNumber()==pin][0].GetPosition();return pn.ToMM(q.x)-OX,pn.ToMM(q.y)-OY
+def rp(ref,pin):x,y=pad(ref,pin);return UX-x,UY-y
+LX,AV=net("U1","48"),net("U1","46")
+tr(LX,[(2,-3.45),(2,-6.1),(2.4,-6.5),rp("L1","2")],.2,f=R)
+tr("+3V3",[(1.6,-2.45),(1.6,-4.2),rp("C5","1")],.2,f=R);tr("+3V3",[(1.6,-2.45),(2.2,-2.45)],.3,f=R)
+via("+3V3",1.6,-2.45,.5,.3,R);via("+3V3",2.2,-2.45,.5,.3,R)
+tr("GND",[(2.4,-3.45),(2.4,-4.4),rp("C5","2"),rp("C27","2")],.2,f=R)
+tr("GND",[rp("C5","2"),(3.05,-4.75)],.4,f=R);tr("GND",[rp("C27","2"),(3.05,-5.45)],.4,f=R);tr("GND",[(3.05,-4.75),(3.05,-5.45)],.4,f=R)
+via("GND",3.05,-4.75,.5,.3,R);via("GND",3.05,-5.45,.5,.3,R)
+tr("+1V1",[(1.2,-3.45),(1.2,-4.05),(.9,-4.35),(.9,-5.1),rp("C27","1")],.15,f=R)
+tr("+1V1",[rp("C27","1"),(1.3,-6.2),rp("L1","1")],.5,f=R)
+tr("+1V1",[rp("C27","1"),(.55,-5.5)],.4,f=R);via("+1V1",.45,-5.25,.5,.3,R);via("+1V1",.45,-5.9,.5,.3,R);tr("+1V1",[(.45,-5.25),(.45,-5.9)],.4,f=R)
+tr(AV,[(2.8,-3.45),(2.8,-3.6),(3.6,-4.4),(3.6,-4.93),rp("C26","1")],.15,f=R);tr(AV,[rp("C26","1"),rp("R16","2")],.2,f=R)
+tr("GND",[rp("C26","2"),(4.2,-4.2),(3.85,-3.85)],.3,f=R);via("GND",3.85,-3.85,.5,.3,R)
+# 12 V input chain, wide
+nj,nq=net("J2","1"),net("F1","2")
+tr(nj,[pad("J2","1"),(14.3,49.6),pad("F1","1")],2.0);tr(nq,[pad("F1","2"),pad("Q1","3")],1.2)
+S=pad("Q1","2")
+tr("+12V",[S,(33.4,S[1])],1.0);tr("+12V",[(33.4,S[1]),(35.2,S[1]+.2),pad("D1","1")],1.5);tr("+12V",[pad("D1","1"),(41.3,pad("D1","1")[1]),pad("C1","1")],1.5)
+for x in(37.9,38.9,39.9):
+    via("+12V",x,48.6,.8,.4);tr("+12V",[(x,48.6),(x,pad("D1","1")[1])],.8)
+# motor supply: pin 5 to both capacitors, then down to the 12 V plane
+for i,x in enumerate((10,24,38)):
+    U,Ca,Cb="U%d"%(5+i),"C%d"%(20+2*i),"C%d"%(21+2*i)
+    a,c,d=pad(U,"5"),pad(Ca,"1"),pad(Cb,"1")
+    tr("+12V",[a,(a[0],c[1]),c],.6);tr("+12V",[c,(d[0],c[1]-.4),d],1.0)
+    for k in(-1.0,0,1.0):
+        via("+12V",d[0]+k*.95,d[1]-1.75,.8,.4)
+    tr("+12V",[(d[0]-.95,d[1]-1.75),(d[0]+.95,d[1]-1.75)],.8);tr("+12V",[(d[0],d[1]-1.75),d],1.5)
+    J="J%d"%(3+i)
+    for up,jp in(("6","1"),("8","2")):
+        a,c=pad(U,up),pad(J,jp);n=net(U,up)
+        tr(n,[a,(a[0],a[1]+1.0)],.6);tr(n,[(a[0],a[1]+1.0),(c[0],a[1]+1.0+abs(c[0]-a[0])),c],1.0)
+# --- planes
+def zone(net_,layers,pts,pri=0,name="",clr=.2,f=P,conn=None,minw=.2):
+    z=pn.ZONE(b);ls=pn.LSET()
+    for l in layers:ls.AddLayer(l)
+    z.SetLayerSet(ls);z.SetNet(nets[net_]);z.SetAssignedPriority(pri);z.SetZoneName(name);z.SetLocalClearance(mm(clr));z.SetMinThickness(mm(minw))
+    o=z.Outline();o.NewOutline()
+    for q in pts:o.Append(f(*q))
+    z.SetThermalReliefGap(mm(.25));z.SetThermalReliefSpokeWidth(mm(.4))
+    if conn is not None:z.SetPadConnection(conn)
+    b.Add(z);return z
+e=.5;full=[(e,e),(W-e,e),(W-e,H-e),(e,H-e)]
+zone("GND",[pn.In1_Cu],full,0,"GND plane")
+zone("+3V3",[pn.In2_Cu],full,0,"3V3 plane")
+zone("+12V",[pn.In2_Cu],[(e,33.2),(40.8,33.2),(40.8,36),(48,36),(48,38.4),(41.5,38.4),(41.5,56),(21,56),(21,46),(e,46)],1,"12V plane",clr=.3)
+b.SetFileName(OUT)
+pn.SaveBoard(OUT,b)
+# reports
+bad=[]
+L=[(r,f.GetCourtyard(pn.F_CrtYd)) for r,f in F.items()]
+for i,(r1,c1) in enumerate(L):
+    for r2,c2 in L[i+1:]:
+        x=pn.SHAPE_POLY_SET(c1);x.BooleanIntersection(c2)
+        if x.Area()>1e6:bad.append((r1,r2,round(x.Area()/1e12,3)))
+print("courtyard overlaps:",bad);print("nets",len(nets),[n for n in nets if n.startswith('Net')])

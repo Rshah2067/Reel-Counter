@@ -877,7 +877,7 @@
       "Manufacturer": "Abracon",
       "LCSC": "C42411119"
      },
-     "rot": 90,
+     "rot": 270,
      "text": "above"
     },
     {
@@ -1008,10 +1008,10 @@
       4,
       -44
      ],
-     "L1.1"
+     "L1.2"
     ],
     [
-     "L1.2",
+     "L1.1",
      [
       16,
       -44
@@ -1123,27 +1123,27 @@
    ],
    "labels": [
     {
-     "pin": "U1.4",
+     "pin": "U1.31",
      "net": "M1_IN1"
     },
     {
-     "pin": "U1.5",
+     "pin": "U1.32",
      "net": "M1_IN2"
     },
     {
-     "pin": "U1.7",
+     "pin": "U1.33",
      "net": "M2_IN1"
     },
     {
-     "pin": "U1.8",
+     "pin": "U1.34",
      "net": "M2_IN2"
     },
     {
-     "pin": "U1.9",
+     "pin": "U1.35",
      "net": "M3_IN1"
     },
     {
-     "pin": "U1.10",
+     "pin": "U1.36",
      "net": "M3_IN2"
     },
     {
@@ -1206,6 +1206,12 @@
    "nc": [
     "U1.2",
     "U1.3",
+    "U1.4",
+    "U1.5",
+    "U1.7",
+    "U1.8",
+    "U1.9",
+    "U1.10",
     "U1.14",
     "U1.15",
     "U1.16",
@@ -1214,12 +1220,6 @@
     "U1.27",
     "U1.28",
     "U1.29",
-    "U1.31",
-    "U1.32",
-    "U1.33",
-    "U1.34",
-    "U1.35",
-    "U1.36",
     "U1.55",
     "U1.56",
     "U1.57",
@@ -1424,16 +1424,16 @@
     {
      "ref": "C16",
      "lib": "Device:C_Small",
-     "value": "100nF",
+     "value": "4.7uF",
      "at": [
       126,
       0
      ],
      "fp": "Capacitor_SMD:C_0402_1005Metric",
-     "mpn": "CL05B104KO5NNNC",
+     "mpn": "CL05A475MP5NRNC",
      "fields": {
       "Manufacturer": "Samsung",
-      "LCSC": "C1525"
+      "LCSC": "C23733"
      }
     }
    ],
@@ -2825,7 +2825,7 @@
   "3. Sensors sit 13 mm apart (3.25 hole pitches) for quadrature.",
   "4. Q1 blocks a reversed plug; D1 clamps spikes. Use a 12 V supply only.",
   "5. VM_SENSE = 12 V x 10/110 = 1.09 V (about 8% less with the 100k ADC input).",
-  "6. L1 orientation matters: pin 1 (dot) as in Raspberry Pi hardware design with RP2350.",
+  "6. L1 dot (pin 1) goes to +1V1. Keep the regulator layout as in Raspberry Pi's RP2350 minimal board.",
   "7. DRV8871 inputs pull down, so motors stay off until firmware runs."
  ]
 }

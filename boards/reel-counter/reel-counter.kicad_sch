@@ -7051,7 +7051,7 @@
 		)
 		(uuid "c5b80553-189c-523a-9b32-3a0680d95ccf")
 	)
-	(text "6. L1 orientation matters: pin 1 (dot) as in Raspberry Pi hardware design with RP2350."
+	(text "6. L1 dot (pin 1) goes to +1V1. Keep the regulator layout as in Raspberry Pi's RP2350 minimal board."
 		(exclude_from_sim no)
 		(at 350.52 260.35 0)
 		(effects
@@ -7512,15 +7512,15 @@
 		(uuid "0475160e-9ec0-5c1d-b6f4-28773d470690")
 	)
 	(no_connect
-		(at 254 114.3)
+		(at 254 99.06)
 		(uuid "088c4889-c0d5-51a1-8d85-f8e4190d29c7")
 	)
 	(no_connect
-		(at 254 101.6)
+		(at 254 83.82)
 		(uuid "1e22cf23-ab80-5606-bb1c-8fc74575d7f8")
 	)
 	(no_connect
-		(at 254 88.9)
+		(at 254 68.58)
 		(uuid "20e3dee4-cf35-502c-b43f-9c6acdad7483")
 	)
 	(no_connect
@@ -7528,11 +7528,11 @@
 		(uuid "36c91f4a-8268-5cbe-ad22-2521474c8e0b")
 	)
 	(no_connect
-		(at 254 104.14)
+		(at 254 86.36)
 		(uuid "3aa16c89-b70b-5dad-83bc-95b1675e5613")
 	)
 	(no_connect
-		(at 254 96.52)
+		(at 254 73.66)
 		(uuid "3b51a584-e845-5bd7-af31-7924992860a6")
 	)
 	(no_connect
@@ -7540,7 +7540,7 @@
 		(uuid "5b57edfa-a49d-5bb2-927c-027287058af8")
 	)
 	(no_connect
-		(at 254 91.44)
+		(at 254 71.12)
 		(uuid "609b6cd9-7434-5d16-a2f1-cd0d5509f12d")
 	)
 	(no_connect
@@ -7548,7 +7548,7 @@
 		(uuid "65bd7a33-3f25-599c-ad47-7c8db4368cf9")
 	)
 	(no_connect
-		(at 254 111.76)
+		(at 254 96.52)
 		(uuid "7312ab24-0bf0-5198-ac0c-9d7e1f88f297")
 	)
 	(no_connect
@@ -7556,15 +7556,15 @@
 		(uuid "88ea7b99-720f-5719-bab6-843e02736139")
 	)
 	(no_connect
-		(at 254 81.28)
+		(at 254 60.96)
 		(uuid "8f030bd3-7540-5c14-a1a0-f18a0e257ae9")
 	)
 	(no_connect
-		(at 254 86.36)
+		(at 254 66.04)
 		(uuid "91cf77bd-958a-5e89-8e2f-2c571a05cc75")
 	)
 	(no_connect
-		(at 254 83.82)
+		(at 254 63.5)
 		(uuid "a6b1da12-aadb-5c77-b0d0-ccae11adc1a0")
 	)
 	(no_connect
@@ -7572,11 +7572,11 @@
 		(uuid "b9afda8f-2b63-5ace-b9d5-8b53b10e3653")
 	)
 	(no_connect
-		(at 254 106.68)
+		(at 254 88.9)
 		(uuid "ba71a808-ffa1-5b98-b78f-8ae537290925")
 	)
 	(no_connect
-		(at 254 99.06)
+		(at 254 81.28)
 		(uuid "bbe90379-d315-5f71-bdd6-68e907fa59b1")
 	)
 	(no_connect
@@ -7588,11 +7588,11 @@
 		(uuid "d6bf2a9a-d836-5d49-a7cb-50754c687f2d")
 	)
 	(no_connect
-		(at 254 116.84)
+		(at 254 101.6)
 		(uuid "dcc51242-4508-5d1f-8133-34b1637d0ea8")
 	)
 	(no_connect
-		(at 254 109.22)
+		(at 254 91.44)
 		(uuid "f20639dd-1a34-5efc-a60d-99c80813b75a")
 	)
 	(wire
@@ -7837,7 +7837,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 71.12) (xy 256.54 71.12)
+			(xy 254 114.3) (xy 256.54 114.3)
 		)
 		(stroke
 			(width 0)
@@ -8367,7 +8367,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 68.58) (xy 256.54 68.58)
+			(xy 254 111.76) (xy 256.54 111.76)
 		)
 		(stroke
 			(width 0)
@@ -8447,7 +8447,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 66.04) (xy 256.54 66.04)
+			(xy 254 109.22) (xy 256.54 109.22)
 		)
 		(stroke
 			(width 0)
@@ -8807,7 +8807,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 73.66) (xy 256.54 73.66)
+			(xy 254 116.84) (xy 256.54 116.84)
 		)
 		(stroke
 			(width 0)
@@ -9287,7 +9287,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 60.96) (xy 256.54 60.96)
+			(xy 254 104.14) (xy 256.54 104.14)
 		)
 		(stroke
 			(width 0)
@@ -9717,7 +9717,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 63.5) (xy 256.54 63.5)
+			(xy 254 106.68) (xy 256.54 106.68)
 		)
 		(stroke
 			(width 0)
@@ -9916,7 +9916,7 @@
 		(uuid "ffe7c631-bff8-5f93-b790-bb7b6f65fe80")
 	)
 	(label "M1_IN1"
-		(at 256.54 60.96 0)
+		(at 256.54 104.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9996,7 +9996,7 @@
 		(uuid "22a81947-2b31-5657-b293-27103cc8fe05")
 	)
 	(label "M3_IN1"
-		(at 256.54 71.12 0)
+		(at 256.54 114.3 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10036,7 +10036,7 @@
 		(uuid "3b28c68e-52aa-5201-95f8-18c4c09792c1")
 	)
 	(label "M3_IN2"
-		(at 256.54 73.66 0)
+		(at 256.54 116.84 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10276,7 +10276,7 @@
 		(uuid "dbdbf83e-8d03-558c-8831-ce7efcdbb5cb")
 	)
 	(label "M2_IN1"
-		(at 256.54 66.04 0)
+		(at 256.54 109.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10296,7 +10296,7 @@
 		(uuid "ecc69421-dd65-5037-85ef-3b8f985976a0")
 	)
 	(label "M2_IN2"
-		(at 256.54 68.58 0)
+		(at 256.54 111.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10336,7 +10336,7 @@
 		(uuid "f5a1aefd-e307-5497-8c35-5eb9fa2e2b4b")
 	)
 	(label "M1_IN2"
-		(at 256.54 63.5 0)
+		(at 256.54 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12939,7 +12939,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "4.7uF"
 			(at 335.7245 176.403 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12982,7 +12982,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KO5NNNC"
+		(property "MPN" "CL05A475MP5NRNC"
 			(at 330.2 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -13004,7 +13004,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1525"
+		(property "LCSC" "C23733"
 			(at 330.2 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -17116,7 +17116,7 @@
 	)
 	(symbol
 		(lib_id "Device:L_Small")
-		(at 241.3 38.1 90)
+		(at 241.3 38.1 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)

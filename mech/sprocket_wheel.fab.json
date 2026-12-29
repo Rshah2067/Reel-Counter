@@ -1,0 +1,18 @@
+{
+ "kind": "3dp",
+ "name": "Sprocket wheel",
+ "source": "sprocket_wheel.step",
+ "qty": 1,
+ "options": {
+  "process": "sla",
+  "material": "tough_resin",
+  "color": "green"
+ },
+ "features": {
+  "volume_cm3": 2.545,
+  "area_cm2": 17.75,
+  "size_x_mm": 27.26,
+  "size_y_mm": 27.26,
+  "size_z_mm": 12.6
+ }
+}
