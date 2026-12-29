@@ -84,7 +84,7 @@ for x,y in HOLES:hard.append((x-3.5,y-3.5,x+3.5,y+3.5))
 soft=[rect(t) for t in b.GetTracks() if t.Type()==pn.PCB_VIA_T]
 hit=lambda r,s:r[0]<s[2] and s[0]<r[2] and r[1]<s[3] and s[1]<r[3]
 def label(s,x,y,h=.9,rot=0,th=None):
-    t=pn.PCB_TEXT(b);t.SetText(s);t.SetLayer(S);t.SetTextSize(V(mm(h),mm(h)));t.SetTextThickness(mm(th or h*.15));t.SetTextAngleDegrees(rot);t.SetPosition(P(x,y));b.Add(t)
+    t=pn.PCB_TEXT(b);t.SetText(s);t.SetLayer(S);t.SetTextSize(V(mm(h),mm(h)));t.SetTextThickness(mm(th or max(.15,h*.15)));t.SetTextAngleDegrees(rot);t.SetPosition(P(x,y));b.Add(t)
     r=rect(t,.05);bad=[q for q in hard if hit(r,q)]
     if bad:print("label",s,"touches",len(bad),bad[0])
     if r[0]<.3 or r[1]<.3 or r[2]>W-.3 or r[3]>H-.3:print("label",s,"near edge",r)
