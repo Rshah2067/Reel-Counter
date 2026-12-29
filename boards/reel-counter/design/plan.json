@@ -1546,8 +1546,8 @@
       24,
       -4
      ],
-     "fp": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-     "mpn": "B2B-XH-A",
+     "fp": "Connector_JST:JST_XH_S2B-XH-A-1_1x02_P2.50mm_Horizontal",
+     "mpn": "S2B-XH-A-1",
      "fields": {
       "Manufacturer": "JST"
      },
@@ -1690,8 +1690,8 @@
       24,
       -4
      ],
-     "fp": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-     "mpn": "B2B-XH-A",
+     "fp": "Connector_JST:JST_XH_S2B-XH-A-1_1x02_P2.50mm_Horizontal",
+     "mpn": "S2B-XH-A-1",
      "fields": {
       "Manufacturer": "JST"
      },
@@ -1834,8 +1834,8 @@
       34,
       4
      ],
-     "fp": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-     "mpn": "B4B-XH-A",
+     "fp": "Connector_JST:JST_XH_S4B-XH-A-1_1x04_P2.50mm_Horizontal",
+     "mpn": "S4B-XH-A-1",
      "fields": {
       "Manufacturer": "JST"
      },

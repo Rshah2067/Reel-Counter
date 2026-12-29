@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exports the placed board to route.cpp and brings its tracks back. Usage: route.py out board.kicad_pcb geo.txt | route.py in board.kicad_pcb routes.txt"""
 import pcbnew as pn,sys
-OX,OY,W,H=100,60,80,62
+OX,OY,W,H=100,60,80,68
 mode,B,F=sys.argv[1:4];b=pn.LoadBoard(B);mm=pn.FromMM
 X=lambda v:round(pn.ToMM(v.x)-OX,4);Y=lambda v:round(pn.ToMM(v.y)-OY,4)
 if mode=="in":
@@ -73,8 +73,10 @@ for i in items:out.append("item %d %d %d %d %g %d %s"%(i[0],i[1],i[2],i[7] if i[
 # keep other nets out of the core regulator (both sides)
 kx=[(54.4,29.9),(58.9,29.9),(58.9,35.7),(54.4,35.7)]
 reg=[ix[k] for k in nets if k in("+1V1","GND","+3V3") or "VREG" in k]
-out.append("plane 11 "+" ".join("%g %g"%q for q in[(.5,32.4),(40.8,32.4),(40.8,36),(48,36),(48,38.4),(41.5,38.4),(41.5,56),(21,56),(21,46),(.5,46),(.5,46)]))
+PL12=[z for z in b.Zones() if z.GetZoneName()=="12V plane"][0].Outline().Outline(0)
+pp=[(X(PL12.CPoint(i)),Y(PL12.CPoint(i))) for i in range(PL12.PointCount())]
+out.append("plane %d "%len(pp)+" ".join("%g %g"%q for q in pp))
 # the USB connector hangs over the edge; nothing may run between its shell and the edge
-out.append("item -1 3 4 0 0 4 54 59 63 59 63 62 54 62")
+out.append("item -1 3 4 0 0 4 54 65 63 65 63 68 54 68")
 out.append("item -1 2 4 0 0 4 55 30.6 58.2 30.6 58.2 35.6 55 35.6")
 open(F,"w").write("\n".join(out)+"\n");print("clusters",sum(max(0,len({i[7] for i in L})-1) for L in by.values()))

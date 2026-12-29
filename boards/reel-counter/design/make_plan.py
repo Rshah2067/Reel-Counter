@@ -30,8 +30,9 @@ P={ # value key: (value, footprint, mpn, manufacturer). Chosen for DigiKey/Mouse
 '82k':("82k",R,"RC0603FR-0782KL","YAGEO"),'22n':("22nF 50V",C,"CC0603KRX7R9BB223","YAGEO"),
 'r47':("0.47",R.replace("0603_1608","1206_3216"),"RL1206FR-070R47L","YAGEO"),
 'tmc':("TMC2209","Package_DFN_QFN:VQFN-28-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias","TMC2209-LA-T","Analog Devices"),
-'xh2':("","Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical","B2B-XH-A","JST"),
 'xh4':("","Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical","B4B-XH-A","JST"),
+'xh2r':("","Connector_JST:JST_XH_S2B-XH-A-1_1x02_P2.50mm_Horizontal","S2B-XH-A-1","JST"),
+'xh4r':("","Connector_JST:JST_XH_S4B-XH-A-1_1x04_P2.50mm_Horizontal","S4B-XH-A-1","JST"),
 'sw':("","Button_Switch_SMD:SW_SPST_TL3342","TL3342F160QG","E-Switch"),
 'led':("RED","LED_SMD:LED_0603_1608Metric","LTST-C191KRKT","Lite-On"),
 }
@@ -90,11 +91,11 @@ for g in (cs,c2):
 blk("RP2354A DECOUPLING","blue",parts,w,[("C5.1","+3V3"),("C5.2",G),("C14.1","+1V1"),("C14.2",G)])
 # motors
 for i,(u,j,r,ca,cb,nm) in enumerate([("U5","J3","R17","C20","C21","SUPPLY REEL"),("U6","J4","R18","C22","C23","TAKE-UP REEL")],1):
-    blk("MOTOR %d: %s"%(i,nm),"green",[p(u,'drv',[0,0],"Driver_Motor:DRV8871DDA"),p(j,'xh2',[24,-4],"Connector_Generic:Conn_01x02","MOTOR %d"%i,text="below"),p(r,'82k',[14,8]),
+    blk("MOTOR %d: %s"%(i,nm),"green",[p(u,'drv',[0,0],"Driver_Motor:DRV8871DDA"),p(j,'xh2r',[24,-4],"Connector_Generic:Conn_01x02","MOTOR %d"%i,text="below"),p(r,'82k',[14,8]),
      p(ca,'100n',[8,-18]),p(cb,'10u50',[18,-18])],
      [[u+".6",j+".1"],[u+".8",j+".2"],[u+".4",[14,4],r+".1"],[u+".5",[0,-20],ca+".1"],[ca+".1",cb+".1"],[ca+".2",cb+".2"]],
      [([0,-20],"+12V"),(ca+".2",G),(u+".1",G),(r+".2",G)],[(u+".3","M%d_IN1"%i),(u+".2","M%d_IN2"%i)])
-blk("MOTOR 3: SPROCKET STEPPER","green",[p("U7",'tmc',[0,0],"Driver_Motor:TMC2209-LA"),p("J5",'xh4',[34,4],"Connector_Generic:Conn_01x04","STEPPER",text="below"),
+blk("MOTOR 3: SPROCKET STEPPER","green",[p("U7",'tmc',[0,0],"Driver_Motor:TMC2209-LA"),p("J5",'xh4r',[34,4],"Connector_Generic:Conn_01x04","STEPPER",text="below"),
   p("C29",'100n',[4,-26]),p("C24",'100n',[16,-26]),p("C25",'10u50',[26,-26]),p("C31",'100n',[-26,-22],text="left"),p("C28",'22n',[16,-6]),p("C30",'4u7b',[24,-14]),
   p("R27",'10k',[-24,4],text="left"),p("R28",'1k',[-20,-10],rot=90,text="above"),p("R19",'r47',[26,14]),p("R26",'r47',[16,16])],
  [["U7.22",[0,-28]],[[0,-28],"C29.1"],["C29.1","C24.1"],["C24.1","C25.1"],["U7.6","C29.2"],["C24.2","C25.2"],["U7.15",[-2,-24],"C31.1"],["U7.4","C28.1"],["U7.5","C28.2"],["U7.8",[24,-16],"C30.1"],

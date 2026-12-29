@@ -4,7 +4,7 @@ Board X = machine x + 40, board Y = 107 - machine z. (0,0) is the top left corne
 import pcbnew as pn,sys,re,os
 from pcbnew import FromMM as mm,VECTOR2I as V
 NET,OUT=sys.argv[1:3];HERE=os.path.dirname(os.path.abspath(__file__))
-OX,OY=100,60; W,H=80,62
+OX,OY=100,60; W,H=80,68
 def P(x,y):return V(mm(OX+x),mm(OY+y))
 # --- netlist
 def sx(s):
@@ -46,8 +46,8 @@ def pl(ref,x,y,rot=0,center=False):
 # --- fixed by the mechanics
 for r,x in(("U8",33.5),("U9",46.5)):
     f=F[r];f.SetOrientationDegrees(90);f.SetPosition(P(x-1.27,12+4.5))
-pl("J2",13,48.3,0);pl("J1",58.4,58.35)
-holes=[(4,4),(76,4),(4,58),(76,58)]
+pl("J2",13,54.3,0);pl("J1",58.4,64.35)
+holes=[(4,4),(76,4),(4,64),(76,64)]
 for i,(x,y) in enumerate(holes):
     f=pn.FootprintLoad("/usr/share/kicad/footprints/MountingHole.pretty","MountingHole_3.2mm_M3");f.SetFPID(pn.LIB_ID("MountingHole","MountingHole_3.2mm_M3"))
     f.SetReference("H%d"%(i+1));f.SetPosition(P(x,y));f.Reference().SetVisible(False);f.Value().SetVisible(False)
@@ -62,27 +62,28 @@ u("C11",6.4,-2.5,0);u("C17",6.4,-4.15,0);u("C12",-1.35,-5.75,90);u("C13",-2.9,-5
 u("C14",-6.7,-1.0,180);u("C15",6.4,-.75,0);u("C16",1.2,6.9,270)
 u("R11",-.4,7.2,90);u("Y1",-1.0,11.2,0);u("C18",-4.7,12.05,0);u("C19",2.75,10.35,180)
 # --- USB and 3.3 V
-pl("R7",60.2,39.3,90);pl("R8",58.4,39.3,90);pl("U2",58.4,46,90);pl("R5",54.9,50.4,90);pl("R6",62,50.4,90)
-pl("C3",65.6,55,270);pl("U3",69,55,0);pl("C4",72.2,52.2,270)
+pl("R7",60.2,39.3,90);pl("R8",58.4,39.3,90);pl("U2",58.4,48,90);pl("R5",55.2,56.6,90);pl("R6",61.8,56.6,90)
+pl("C3",65.6,60,270);pl("U3",69,59,0);pl("C4",72.2,56.5,270)
 # --- motors
-for i,x in enumerate((9.5,22.5)):
+for i,x in enumerate((16.3,25.2)):
     pl("U%d"%(5+i),x,31,270);pl("R%d"%(17+i),x-2,24.4,90)
-    pl("C%d"%(20+2*i),x-2.6,37.1,270);pl("C%d"%(21+2*i),x-4.75,36.3,270);pl("J%d"%(3+i),x+1.2,42.6,0,True)
+    pl("C%d"%(20+2*i),x-2.6,37.1,270);pl("C%d"%(21+2*i),x-4.75,36.3,270);pl("J%d"%(3+i),22.5+8.7*i,60.4,0)
 # stepper driver: motor side of the chip faces its connector
-SX,SY=36.5,29.5
+SX,SY=40.1,29.5
 def s(ref,x,y,rot=0,center=False):pl(ref,SX+x,SY+y,rot,center)
-s("U7",0,0,180);pl("J5",SX,42.6,0,True);s("R19",-2.2,7.2,270);s("R26",2.2,7.2,270)
+s("U7",0,0,180);pl("J5",39.8,60.4,0);s("R19",-2.2,7.2,270);s("R26",2.2,7.2,270)
 s("C24",-2.75,4.0,180);s("C25",-7.2,4.6,270);s("C28",4.6,-.25,90);s("C29",4.6,-3.4,90);s("C30",1.65,-4.6,180)
 s("C31",-4.5,-2.7,180);s("R27",6.3,-.25,90);s("R28",-1.5,-4.6,180)
 # --- 12 V input
-pl("F1",24.6,49.6);pl("Q1",31,49.6,180);pl("R1",28.6,53.2,0);pl("R2",32,53.2,180);pl("D1",36.5,52.4,270);pl("C1",43,51.1,270)
-pl("R3",46,37.2,180);pl("R4",46,34.8,0);pl("C2",46,32.6,0)
+# jack, fuse, Q1, D1 run up the left side to the inner 12 V plane; C1 beside them
+pl("F1",5.5,44.6,180);pl("Q1",4.5,38.9,270);pl("R1",7.7,39.1,0);pl("R2",7.7,37.3,180);pl("D1",3.3,31.6,90);pl("C1",13.6,42.9,0)
+pl("R3",29.8,33.6,0);pl("R4",29.8,31.6,180);pl("C2",29.8,29.6,0)
 # --- sensors, connectors, buttons, LEDs
 pl("R20",27.7,17);pl("R22",40,7,180);pl("R21",40,17);pl("R23",52.4,7,180)
 pl("J6",72,38.2,0,True);pl("R25",69.5,31.6,180);pl("R24",73.8,31.6,180);pl("J7",72,46.2,0,True);pl("R15",63.6,45,90)
-pl("SW1",47.6,43.0,90);pl("SW2",49.7,52,90);pl("SW3",27.8,58,0);pl("R10",52.6,42.8,90);pl("R12",55,42.8,90)
+pl("SW1",50.6,36.6,90);pl("SW2",50.6,45.4,90);pl("SW3",14.2,49.45,0);pl("R10",55.2,41.2,90);pl("R12",55.2,45.2,90)
 # power and status LEDs: a 2 x 2 grid, each resistor above its LED
-for q,(rr,dd) in enumerate((("R13","D2"),("R14","D3"))):pl(rr,45.5+4*q,58.5,0);pl(dd,45.5+4*q,60.5,180)
+for q,(rr,dd) in enumerate((("R13","D2"),("R14","D3"))):pl(rr,27.0+2.3*q,47.3,270);pl(dd,27.0+2.3*q,50.5,90)
 pl("TP1",67.5,20);pl("TP2",70.5,20)
 # --- outline
 r=2.0
@@ -120,14 +121,16 @@ tr("/USB_DM",[(58.2,30.45),(58.2,30.95),(59.05,31.8)],.15);tr("/USB_DP",[(58.6,3
 tr("/USB_DM",[(59.05,31.8),(59.05,33.5),(58.4,34.15),pad("R8","2")],.2);tr("/USB_DP",[(59.4,31.7),(59.4,35),(60.2,35.8),pad("R7","2")],.2)
 # 12 V input chain, wide
 nj,nq=net("J2","1"),net("F1","2")
-for x in(38.3,39.2,40.1,41.0):
-    for y in(47.2,48.2):via("+12V",x,y,.8,.4)
-for q in("D1","C1"):
-    gx,gy=pad(q,"2")
-    for k in(-1,0,1):via("GND",gx+k*.8,gy+(2.0 if q=="D1" else 2.5),.8,.4)
-    tr("GND",[(gx-.8,gy+(2.0 if q=="D1" else 2.5)),(gx+.8,gy+(2.0 if q=="D1" else 2.5))],.8);tr("GND",[(gx,gy),(gx,gy+(2.0 if q=="D1" else 2.5))],1.5)
+for x in(6.0,7.0,8.0,9.0):
+    for y in(33.2,34.3):via("+12V",x,y,.8,.4)
+via("+12V",9.6,40.6,.8,.4);via("+12V",10.6,40.6,.8,.4);via("+12V",11.6,40.6,.8,.4)
+for y in(28.4,29.4,30.4):via("GND",6.3,y,.8,.4)
+tr("GND",[pad("D1","2"),(6.3,29.4)],1.5);tr("GND",[(6.3,28.4),(6.3,30.4)],.8)
+gx,gy=pad("C1","2")
+for k in(-1,0,1):via("GND",gx+k,gy+1.7,.8,.4)
+tr("GND",[(gx-1,gy+1.7),(gx+1,gy+1.7)],.8);tr("GND",[(gx,gy),(gx,gy+1.7)],1.5)
 # motor supply: pin 5 to both capacitors, then down to the 12 V plane
-for i,x in enumerate((9.5,22.5)):
+for i,x in enumerate((16.3,25.2)):
     U,Ca,Cb="U%d"%(5+i),"C%d"%(20+2*i),"C%d"%(21+2*i)
     a,c,d=pad(U,"5"),pad(Ca,"1"),pad(Cb,"1")
     tr("+12V",[a,(a[0],c[1]),c],.6);tr("+12V",[c,(d[0],c[1]-.4),d],1.0)
@@ -137,14 +140,15 @@ for i,x in enumerate((9.5,22.5)):
     J="J%d"%(3+i)
     for up,jp in(("6","1"),("8","2")):
         a,c=pad(U,up),pad(J,jp);n=net(U,up)
-        tr(n,[a,(a[0],a[1]+1.25)],.6);tr(n,[(a[0],a[1]+1.25),(c[0],a[1]+1.25+abs(c[0]-a[0])),c],1.0)
+        tr(n,[a,(a[0],a[1]+1.25)],.6);yt=(38.1,35.6)[i];tr(n,[(a[0],a[1]+1.25),(a[0],yt),(c[0],yt+abs(c[0]-a[0])),c],1.0)
 # stepper outputs, sense resistors and supply
 def T(x,y):return SX+x,SY+y
+YS={"21":13.4,"24":12.4,"26":11.6,"1":10.6}
 for sg,o1,o2,br,rs,vs,j1,j2 in((-1,"24","21","23","R19","22","2","1"),(1,"26","1","27","R26","28","3","4")):
     a=pad("U7",o1);c=pad("J5",j1);n=net("U7",o1)
-    tr(n,[a,T(sg*.5,4.7),T(sg*.56,5.2)],.25);tr(n,[T(sg*.56,5.2),T(sg*.56,10.2),(c[0],SY+10.2+abs(c[0]-SX-sg*.56)),c],.8)
+    tr(n,[a,T(sg*.5,4.7),T(sg*.56,5.2)],.25);tr(n,[T(sg*.56,5.2),T(sg*.56,YS[o1]),(c[0],SY+YS[o1]+abs(c[0]-SX-sg*.56)),c],.8)
     a=pad("U7",o2);c=pad("J5",j2);n=net("U7",o2)
-    tr(n,[a,T(sg*3.6,1.5)],.25);tr(n,[T(sg*3.6,1.5),T(sg*4.65,2.55)],.5);tr(n,[T(sg*4.65,2.55),T(sg*4.65,10.6),(c[0],SY+10.6+4.65-3.75),c],.8)
+    tr(n,[a,T(sg*3.6,1.5)],.25);tr(n,[T(sg*3.6,1.5),T(sg*4.65,2.55)],.5);tr(n,[T(sg*4.65,2.55),T(sg*4.65,YS[o2]),(c[0],SY+YS[o2]+abs(c[0]-SX-sg*4.65)),c],.8)
     a=pad("U7",br);c=pad(rs,"1");n=net("U7",br)
     tr(n,[a,T(sg*1.0,4.4),T(sg*1.5,4.9),(SX+sg*1.7,c[1])],.25)
     a=pad("U7",vs);tr("+12V",[a,T(sg*1.5,3.3),T(sg*1.95,3.75)],.25)
@@ -167,10 +171,12 @@ zone("GND",[pn.In1_Cu],full,0,"GND plane")
 zone("+3V3",[pn.In2_Cu],full,0,"3V3 plane")
 # 12 V input path as copper pours: jack, fuse, Q1, then D1, C1 and the vias to the inner 12 V plane
 FULL=pn.ZONE_CONNECTION_FULL
-zone(nj,[pn.F_Cu],[(10.9,46.3),(23.5,46.3),(23.5,51.9),(10.9,51.9)],5,"12V jack",clr=.25,conn=FULL)
-zone(nq,[pn.F_Cu],[(25.7,46.6),(30.95,46.6),(30.95,51.9),(25.7,51.9)],5,"12V fused",clr=.25,conn=FULL)
-zone("+12V",[pn.F_Cu],[(31.25,46.3),(44.4,46.3),(44.4,51.7),(34.8,51.7),(34.8,53.9),(32.2,53.9),(32.2,52.4),(33.1,52.4),(33.1,49.6),(31.25,49.2)],5,"12V input",clr=.25,conn=FULL)
-zone("+12V",[pn.In2_Cu],[(e,32.4),(40.8,32.4),(40.8,36),(48,36),(48,38.4),(41.5,38.4),(41.5,56),(21,56),(21,46),(e,46)],1,"12V plane",clr=.3)
+zone(nj,[pn.F_Cu],[(7.0,42.4),(8.9,42.4),(8.9,47.4),(9.5,52.6),(14.6,52.6),(14.6,55.9),(7.0,55.9)],5,"12V jack",clr=.25,conn=FULL)
+zone(nq,[pn.F_Cu],[(.6,39.2),(5.3,39.2),(5.3,42.3),(4.3,42.8),(4.3,46.9),(.6,46.9)],5,"12V fused",clr=.25,conn=FULL)
+zone("+12V",[pn.F_Cu],[(.6,32.0),(9.8,32.0),(9.8,37.0),(9.0,38.0),(7.9,38.0),(7.9,36.2),(4.4,36.2),(4.4,38.5),(.6,38.5)],5,"12V input",clr=.25,conn=FULL)
+zone("+12V",[pn.F_Cu],[(9.2,39.9),(13.6,39.9),(13.6,44.6),(9.2,44.6)],5,"12V bulk",clr=.25,conn=FULL)
+PLANE12=[(e,32.0),(44.4,32.0),(44.4,39.6),(28,39.6),(28,46),(e,46)]
+zone("+12V",[pn.In2_Cu],PLANE12,1,"12V plane",clr=.3)
 b.SetFileName(OUT)
 pn.SaveBoard(OUT,b)
 # reports
