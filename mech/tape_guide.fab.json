@@ -1,0 +1,18 @@
+{
+ "kind": "3dp",
+ "name": "Tape guide",
+ "source": "tape_guide.step",
+ "qty": 1,
+ "options": {
+  "process": "mjf",
+  "material": "pa12",
+  "color": "black"
+ },
+ "features": {
+  "volume_cm3": 17.942,
+  "area_cm2": 117.49,
+  "size_x_mm": 124.0,
+  "size_y_mm": 52.0,
+  "size_z_mm": 27.0
+ }
+}

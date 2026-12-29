@@ -1,0 +1,18 @@
+{
+ "kind": "3dp",
+ "name": "Pocket sensor head",
+ "source": "pocket_head.step",
+ "qty": 1,
+ "options": {
+  "process": "mjf",
+  "material": "pa12",
+  "color": "black"
+ },
+ "features": {
+  "volume_cm3": 4.638,
+  "area_cm2": 28.3,
+  "size_x_mm": 31.0,
+  "size_y_mm": 21.0,
+  "size_z_mm": 14.0
+ }
+}
