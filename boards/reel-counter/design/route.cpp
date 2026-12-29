@@ -99,6 +99,8 @@ int main(int c,char**v){ifstream f(v[1]);ofstream o(v[2]);int maxit=atoi(v[3]);s
   for(int q=0;q<S;q++)if(hit[q])hist[q]+=.6;
   confl=conf;cerr<<clock()/1000000<<"s iter "<<iter<<" conflicts "<<conf<<" fails "<<fails<<"\n";
   fails=0;for(int n:order)fails+=bad[n];int score=conf+fails*5;if(score<best){best=score;o.close();o.open(v[2]);for(int n:order)for(auto&i:rt[n].tr){if(i.kind==2)o<<"via "<<nets[n].name<<" "<<i.p[0].x<<" "<<i.p[0].y<<" "<<i.r*2<<"\n";else o<<"track "<<nets[n].name<<" "<<(i.layers==1?0:1)<<" "<<i.p[0].x<<" "<<i.p[0].y<<" "<<i.p[1].x<<" "<<i.p[1].y<<" "<<i.r*2<<"\n";}o.flush();}
+  // stuck: take up a random third of the nets as well and try again
+  static int still=0,low=1e9;static mt19937 rng(c>4?atoi(v[4]):1);if(score<low){low=score;still=0;}else if(++still>=5){still=0;low=1e9;pf=2;for(int n:order)if(!nets[n].plane&&rng()%3==0){redo[n]=1;for(auto&i:rt[n].tr)rc[n].insert(i.cl);}}
   if(!score)break;pf=min(pf*1.35f,60.f);
  }
  cerr<<"best "<<best<<"\n";return best?1:0;}
