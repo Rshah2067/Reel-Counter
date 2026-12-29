@@ -1,0 +1,19 @@
+{
+ "kind": "sheetmetal",
+ "name": "Frame plate",
+ "source": "plate.step",
+ "qty": 1,
+ "options": {
+  "material": "aluminum_5052",
+  "thickness_mm": 3.175,
+  "finish": "none"
+ },
+ "features": {
+  "flat_x_mm": 300.0,
+  "flat_y_mm": 209.0,
+  "cut_length_mm": 1302.1,
+  "holes": 19,
+  "bends": 0,
+  "countersinks": 0
+ }
+}
