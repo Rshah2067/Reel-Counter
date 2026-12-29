@@ -108,7 +108,7 @@ def pad(ref,pin):
     q=[p for p in F[ref].Pads() if p.GetNumber()==pin][0].GetPosition();return pn.ToMM(q.x)-OX,pn.ToMM(q.y)-OY
 def rp(ref,pin):x,y=pad(ref,pin);return UX-x,UY-y
 LX,AV=net("U1","48"),net("U1","46")
-tr(LX,[(2,-3.45),(2,-6.1)],.14,f=R);tr(LX,[(2,-6.1),(2.4,-6.5),rp("L1","2")],.2,f=R)
+tr(LX,[(2,-3.45),(2,-6.1)],.15,f=R);tr(LX,[(2,-6.1),(2.4,-6.5),rp("L1","2")],.2,f=R)
 tr("+3V3",[(1.6,-2.45),(1.6,-4.2),rp("C5","1")],.2,f=R);tr("+3V3",[(1.6,-2.45),(2.2,-2.45)],.3,f=R)
 via("+3V3",1.6,-2.45,.5,.3,R);via("+3V3",2.2,-2.45,.5,.3,R)
 tr("GND",[(2.4,-3.45),(2.4,-4.4),rp("C5","2"),rp("C27","2")],.2,f=R)
