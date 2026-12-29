@@ -143,11 +143,17 @@ def build(b):
         ops.append(("lab",a["net"],x,y,D[d]))
     for a in b["flags"]:ops.append(("flag",a[0],a[1]));g(a[0],a[1]-4)
     for a in b["nc"]:x,y,_=pin(a);ops.append(("nc",x,y))
-    # junctions
+    # split wires at every point something attaches in mid-run, then place junctions
+    marks=set(pinpts)|{z for sg in segs for z in sg}|{(o[2],o[3]) for o in ops if o[0] in("pwr","lab")}|{(o[1],o[2]) for o in ops if o[0]=="flag"}
+    ns=[]
+    for a,c in segs:
+        on=sorted({z for z in marks if min(a[0],c[0])<=z[0]<=max(a[0],c[0]) and min(a[1],c[1])<=z[1]<=max(a[1],c[1])})
+        ns+=list(zip(on,on[1:]))
+    segs=ns;att=[(o[2],o[3]) for o in ops if o[0]=="pwr"]+[(o[1],o[2]) for o in ops if o[0]=="flag"]
     cnt={}
     for a,c in segs:
         for z in(a,c):cnt[z]=cnt.get(z,0)+1
-    for z in pinpts:
+    for z in pinpts+att:
         if z in cnt:cnt[z]+=1
     for z in list(cnt):
         for a,c in segs:
